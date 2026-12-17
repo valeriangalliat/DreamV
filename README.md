@@ -17,6 +17,6 @@ make install
 Run `downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe` in the `Grand Theft Auto V` bottle and install in order:
 
 1. `downloads/DriveV/Install.oiv`
-2. `downloads/DriveV/Optional AI improvements/DriveV-Optional-AI.oiv`
+2. `downloads/DriveV-Optional-AI.oiv` ([details](drivev-optional-ai/README.md))
 3. `downloads/DriveV-BikeTC.oiv` ([details](drivev-bike-tc/README.md))
 4. `downloads/VisualV/installation via modPackage/VisualV.oiv`

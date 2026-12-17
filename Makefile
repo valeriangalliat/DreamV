@@ -11,6 +11,7 @@ all: downloads/ScriptHookV \
 	downloads/Persistence2 \
 	downloads/OIVPackageInstaller \
 	downloads/DriveV \
+	downloads/DriveV-Optional-AI.oiv \
 	downloads/DriveV-BikeTC.oiv \
 	downloads/VisualV
 
@@ -121,11 +122,11 @@ downloads/Persistence2:
 # ================
 
 .PHONY: oiv
-oiv: downloads/OIVPackageInstaller downloads/DriveV downloads/DriveV-BikeTC.oiv downloads/VisualV
+oiv: downloads/OIVPackageInstaller downloads/DriveV downloads/DriveV-Optional-AI.oiv downloads/DriveV-BikeTC.oiv downloads/VisualV
 	@echo ""
 	@echo "Manual step — run downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe in the GTA V bottle and install in order:"
 	@echo "  1. downloads/DriveV/Install.oiv"
-	@echo "  2. downloads/DriveV/Optional AI improvements/DriveV-Optional-AI.oiv"
+	@echo "  2. downloads/DriveV-Optional-AI.oiv"
 	@echo "  3. downloads/DriveV-BikeTC.oiv"
 	@echo "  4. downloads/VisualV/installation via modPackage/VisualV.oiv"
 
@@ -138,6 +139,13 @@ downloads/DriveV:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/drive-v-realistic-driving-car-handling/655b1c-DriveV%207.4.zip -o $@.zip
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+downloads/DriveV-Optional-AI.oiv: downloads/DriveV drivev-optional-ai/assembly.xml
+	rm -rf $@ $@.tmp && mkdir -p $@.tmp/content
+	cp drivev-optional-ai/assembly.xml $@.tmp/
+	cp "$</Optional AI improvements/vehicleaihandlinginfo.meta" $@.tmp/content/
+	cd $@.tmp && zip -q -r ../$(notdir $@) assembly.xml content
+	rm -rf $@.tmp
 
 downloads/DriveV-BikeTC.oiv: downloads/DriveV drivev-bike-tc/patch.py drivev-bike-tc/assembly.xml
 	python3 drivev-bike-tc/patch.py $</Install.oiv $@
