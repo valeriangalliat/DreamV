@@ -4,13 +4,13 @@
 <name>Drive V bike traction control</name>
 <version>
 <major>7</major>
-<minor>4</minor>
+<minor>5</minor>
 <tag>bike-tc</tag>
 </version>
 <author>
 <displayName>local patch</displayName>
 </author>
-<description><![CDATA[Drive V 7.4 motorcycle physics kept. Clears HF_FORCE_NO_TC_OR_SC (0x2000000) so bike traction control is on. Install after Drive V.]]></description>
+<description><![CDATA[Drive V 7.5 motorcycle physics kept. Clears HF_FORCE_NO_TC_OR_SC (0x2000000) so bike traction control is on. Install after Drive V.]]></description>
 </metadata>
 <colors>
 <headerBackground useBlackTextColor="False">$FF0000A0</headerBackground>

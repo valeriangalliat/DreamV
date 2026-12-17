@@ -36,7 +36,9 @@ downloads/ScriptHookV:
 
 .PHONY: shvdn
 shvdn: downloads/ScriptHookVDotNet
-	cp $</ScriptHookVDotNet.asi \
+	cp $</ScriptHookVDotNet-Loader.asi \
+		$</ScriptHookVDotNet-Loader.pdb \
+		$</ScriptHookVDotNet.dll \
 		$</ScriptHookVDotNet.pdb \
 		$</ScriptHookVDotNet2.dll \
 		$</ScriptHookVDotNet2.pdb \
@@ -48,7 +50,7 @@ shvdn: downloads/ScriptHookVDotNet
 
 downloads/ScriptHookVDotNet:
 	mkdir -p downloads
-	curl -fsSL https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases/download/v3.7.0-nightly.189/ScriptHookVDotNet-v3.7.0-nightly.189.zip -o $@.zip
+	curl -fsSL https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases/download/v3.7.0-nightly.220/ScriptHookVDotNet-v3.7.0-nightly.220.zip -o $@.zip
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
 .PHONY: rageopenv
@@ -137,7 +139,7 @@ downloads/OIVPackageInstaller:
 
 downloads/DriveV:
 	mkdir -p downloads
-	curl -fsSL https://files.gta5-mods.com/uploads/drive-v-realistic-driving-car-handling/655b1c-DriveV%207.4.zip -o $@.zip
+	curl -fsSL https://files.gta5-mods.com/uploads/drive-v-realistic-driving-car-handling/6b9a30-DriveV%207.5.zip -o $@.zip
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
 downloads/DriveV-Optional-AI.oiv: downloads/DriveV drivev-optional-ai/assembly.xml
