@@ -1,22 +1,23 @@
 # GTA V Mods
 
-> My GTA V mod setup.
+> My GTA V Legacy mod setup.
 
 Requires `unar` (`brew install unar`).
 
 ```sh
-# Download & extract all mods/OIVs and build DriveV-BikeTC.oiv
+# Download & extract all mods/OIVs and build custom OIV patches
 make
 
-# Install script/ASI mods (with config tweaks) into the GTA V bottle
+# Install all script/ASI mods (with config tweaks) + OIV packages
 make install
+
+# Manage OIV packages separately
+make oiv-list
+make oiv-uninstall
+make oiv
 ```
 
-## OIV install order
+## Custom OIV patches
 
-Run `downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe` in the `Grand Theft Auto V` bottle and install in order:
-
-1. `downloads/DriveV/Install.oiv`
-2. `downloads/DriveV-Optional-AI.oiv` ([details](drivev-optional-ai/README.md))
-3. `downloads/DriveV-BikeTC.oiv` ([details](drivev-bike-tc/README.md))
-4. `downloads/VisualV/installation via modPackage/VisualV.oiv`
+- [drivev-optional-ai](drivev-optional-ai/README.md) — wraps Drive V's optional AI `vehicleaihandlinginfo.meta` for OIV Installer
+- [drivev-bike-tc](drivev-bike-tc/README.md) — re-enables motorcycle traction control on top of Drive V

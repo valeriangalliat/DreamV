@@ -1,4 +1,8 @@
-GAME ?= $(HOME)/Library/Application Support/CrossOver/Bottles/Grand Theft Auto V/drive_c/Program Files/Rockstar Games/Grand Theft Auto V Legacy
+BOTTLE   ?= Grand Theft Auto V
+GAME     ?= $(HOME)/Library/Application Support/CrossOver/Bottles/$(BOTTLE)/drive_c/Program Files/Rockstar Games/Grand Theft Auto V Legacy
+GAME_WIN ?= C:\Program Files\Rockstar Games\Grand Theft Auto V Legacy
+WINE     ?= /Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine
+OIV      := "$(WINE)" --bottle "$(BOTTLE)" downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe --game "$(GAME_WIN)"
 
 .PHONY: all
 all: downloads/ScriptHookV \
@@ -120,17 +124,37 @@ downloads/Persistence2:
 
 # }}}
 
-# OIV (manual) {{{
-# ================
+# OIV {{{
+# =======
 
 .PHONY: oiv
-oiv: downloads/OIVPackageInstaller downloads/DriveV downloads/DriveV-Optional-AI.oiv downloads/DriveV-BikeTC.oiv downloads/VisualV
-	@echo ""
-	@echo "Manual step — run downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe in the GTA V bottle and install in order:"
-	@echo "  1. downloads/DriveV/Install.oiv"
-	@echo "  2. downloads/DriveV-Optional-AI.oiv"
-	@echo "  3. downloads/DriveV-BikeTC.oiv"
-	@echo "  4. downloads/VisualV/installation via modPackage/VisualV.oiv"
+oiv: drivev drivev-optional-ai drivev-bike-tc visualv
+
+.PHONY: oiv-list
+oiv-list: downloads/OIVPackageInstaller
+	$(OIV) --list
+
+.PHONY: oiv-uninstall
+oiv-uninstall: downloads/OIVPackageInstaller
+	ls -1t "$(GAME)/OIV_CW_Uninstall_Data" 2>/dev/null | sed 's/_[0-9]\{8\}_[0-9]\{6\}$$//' | while IFS= read -r pkg; do \
+		$(OIV) --uninstall "$$pkg"; \
+	done
+
+.PHONY: drivev
+drivev: downloads/OIVPackageInstaller downloads/DriveV
+	$(OIV) --force --install "Z:$(PWD)/downloads/DriveV/Install.oiv"
+
+.PHONY: drivev-optional-ai
+drivev-optional-ai: downloads/OIVPackageInstaller downloads/DriveV-Optional-AI.oiv
+	$(OIV) --force --install "Z:$(PWD)/downloads/DriveV-Optional-AI.oiv"
+
+.PHONY: drivev-bike-tc
+drivev-bike-tc: downloads/OIVPackageInstaller downloads/DriveV-BikeTC.oiv
+	$(OIV) --force --install "Z:$(PWD)/downloads/DriveV-BikeTC.oiv"
+
+.PHONY: visualv
+visualv: downloads/OIVPackageInstaller downloads/VisualV
+	$(OIV) --force --install "Z:$(PWD)/downloads/VisualV/installation via modPackage/VisualV.oiv"
 
 downloads/OIVPackageInstaller:
 	mkdir -p downloads
