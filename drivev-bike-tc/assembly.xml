@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package version="2.0" id="{B7E4C201-9A55-4D3E-8F12-0C6A1D2E8B70}" target="Five">
+<metadata>
+<name>Drive V bike traction control</name>
+<version>
+<major>7</major>
+<minor>4</minor>
+<tag>bike-tc</tag>
+</version>
+<author>
+<displayName>local patch</displayName>
+</author>
+<description><![CDATA[Drive V 7.4 motorcycle physics kept. Clears HF_FORCE_NO_TC_OR_SC (0x2000000) so bike traction control is on. Install after Drive V.]]></description>
+</metadata>
+<colors>
+<headerBackground useBlackTextColor="False">$FF0000A0</headerBackground>
+<iconBackground>$FFFF00FF</iconBackground>
+</colors>
+<content>
+<archive path="update\update.rpf" createIfNotExist="True" type="RPF7">
+<add source="handling.meta">\common\data\handling.meta</add>
+<add source="mp25\handling.meta">\dlc_patch\mp2025_01\common\data\handling.meta</add>
+</archive>
+</content>
+</package>

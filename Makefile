@@ -1,0 +1,150 @@
+GAME ?= $(HOME)/Library/Application Support/CrossOver/Bottles/Grand Theft Auto V/drive_c/Program Files/Rockstar Games/Grand Theft Auto V Legacy
+
+.PHONY: all
+all: downloads/ScriptHookV \
+	downloads/ScriptHookVDotNet \
+	downloads/RageOpenV \
+	downloads/SkipIntro \
+	downloads/EnhancedNativeTrainer \
+	downloads/InversePower \
+	downloads/All-MP-Vehicles-in-SP \
+	downloads/Persistence2 \
+	downloads/OIVPackageInstaller \
+	downloads/DriveV \
+	downloads/DriveV-BikeTC.oiv \
+	downloads/VisualV
+
+.PHONY: install
+install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles persistence2 oiv
+
+# Script / ASI {{{
+# ================
+
+.PHONY: scripthookv
+scripthookv: downloads/ScriptHookV
+	cp $</bin/ScriptHookV.dll \
+		$</bin/dinput8.dll \
+		$</bin/xinput1_4.dll \
+		$</bin/args.txt \
+		"$(GAME)/"
+
+downloads/ScriptHookV:
+	mkdir -p downloads
+	curl -fsSL -e https://www.dev-c.com/gtav/scripthookv/ https://www.dev-c.com/files/ScriptHookV_3889.0_1158.13.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+.PHONY: shvdn
+shvdn: downloads/ScriptHookVDotNet
+	cp $</ScriptHookVDotNet.asi \
+		$</ScriptHookVDotNet.pdb \
+		$</ScriptHookVDotNet2.dll \
+		$</ScriptHookVDotNet2.pdb \
+		$</ScriptHookVDotNet3.dll \
+		$</ScriptHookVDotNet3.pdb \
+		"$(GAME)/"
+	sed 's/^ConsoleKeyBinding=.*/ConsoleKeyBinding=None/' \
+		$</ScriptHookVDotNet.ini > "$(GAME)/ScriptHookVDotNet.ini"
+
+downloads/ScriptHookVDotNet:
+	mkdir -p downloads
+	curl -fsSL https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases/download/v3.7.0-nightly.189/ScriptHookVDotNet-v3.7.0-nightly.189.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+.PHONY: rageopenv
+rageopenv: downloads/RageOpenV
+	cp $</RageOpenV.asi "$(GAME)/"
+
+downloads/RageOpenV:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/rageopenv/01f55f-RageOpenV.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+.PHONY: skipintro
+skipintro: downloads/SkipIntro
+	cp $</SkipIntro.asi "$(GAME)/"
+
+downloads/SkipIntro:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/skip-intro-legal-messages-service-upload/f6e350-SkipIntro.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+.PHONY: ent
+ent: downloads/EnhancedNativeTrainer
+	cp $</EnhancedNativeTrainer.asi "$(GAME)/"
+	rsync -a --exclude=.DS_Store "$</Enhanced Native Trainer/" "$(GAME)/Enhanced Native Trainer/"
+	sed 's/function="KEY_TOGGLE_AIRBRAKE" button1="[^"]*" button2="[^"]*"/function="KEY_TOGGLE_AIRBRAKE" button1="NONE" button2="NONE"/' \
+		"$</Enhanced Native Trainer/ent-config.xml" > "$(GAME)/Enhanced Native Trainer/ent-config.xml"
+
+downloads/EnhancedNativeTrainer:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/enhanced-native-trainer-zemanez-and-others/2dd841-EnhancedNativeTrainer-58.0-hotfix%201.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+.PHONY: inversepower
+inversepower: downloads/InversePower
+	cp $</InversePower.asi "$(GAME)/"
+	sed -e 's/^AngleEnd = .*/AngleEnd = 15.0/' \
+		-e 's/^AngleEndTorqueMod = .*/AngleEndTorqueMod = 2.5/' \
+		$</InversePower.ini > "$(GAME)/InversePower.ini"
+
+downloads/InversePower:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/inversepower/cae8c0-InversePower_Release-2.0.0.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+.PHONY: all-mp-vehicles
+all-mp-vehicles: downloads/All-MP-Vehicles-in-SP
+	mkdir -p "$(GAME)/scripts"
+	rsync -a --exclude=.DS_Store $</scripts/ "$(GAME)/scripts/"
+	sed -e 's/^blips = .*/blips = 0/' \
+		-e 's/^traffic_cars_blips = .*/traffic_cars_blips = 0/' \
+		$</scripts/AllMpVehiclesInSp.ini > "$(GAME)/scripts/AllMpVehiclesInSp.ini"
+
+downloads/All-MP-Vehicles-in-SP:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/all-mp-vehicles-in-sp/a7e45e-All-MP-Vehicles-in-SP-4.0.1.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+.PHONY: persistence2
+persistence2: downloads/Persistence2
+	mkdir -p "$(GAME)/scripts"
+	rsync -a --exclude=.DS_Store "$</To your scripts folder, create one if you don't have/" "$(GAME)/scripts/"
+
+downloads/Persistence2:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/i-m-not-mental-s-persistance-mod/5d4883-Persistence2_1.6.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+# }}}
+
+# OIV (manual) {{{
+# ================
+
+.PHONY: oiv
+oiv: downloads/OIVPackageInstaller downloads/DriveV downloads/DriveV-BikeTC.oiv downloads/VisualV
+	@echo ""
+	@echo "Manual step — run downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe in the GTA V bottle and install in order:"
+	@echo "  1. downloads/DriveV/Install.oiv"
+	@echo "  2. downloads/DriveV/Optional AI improvements/DriveV-Optional-AI.oiv"
+	@echo "  3. downloads/DriveV-BikeTC.oiv"
+	@echo "  4. downloads/VisualV/installation via modPackage/VisualV.oiv"
+
+downloads/OIVPackageInstaller:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/oiv-package-installer/37bcff-OIVPackageInstaller.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+downloads/DriveV:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/drive-v-realistic-driving-car-handling/655b1c-DriveV%207.4.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+downloads/DriveV-BikeTC.oiv: downloads/DriveV drivev-bike-tc/patch.py drivev-bike-tc/assembly.xml
+	python3 drivev-bike-tc/patch.py $</Install.oiv $@
+
+downloads/VisualV:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/visualv/e3b71c-VisualV%201.0.630.7z -o $@.7z
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.7z
+
+# }}}
