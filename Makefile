@@ -13,6 +13,8 @@ all: downloads/ScriptHookV \
 	downloads/InversePower \
 	downloads/All-MP-Vehicles-in-SP \
 	downloads/Persistence2 \
+	downloads/BlipLimitFix \
+	downloads/CollectiblesOnMap \
 	downloads/OIVPackageInstaller \
 	downloads/DriveV \
 	downloads/DriveV-Optional-AI.oiv \
@@ -20,7 +22,7 @@ all: downloads/ScriptHookV \
 	downloads/VisualV
 
 .PHONY: install
-install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles persistence2 oiv
+install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles persistence2 blip-limit-fix collectibles-on-map oiv
 
 # Script / ASI {{{
 # ================
@@ -120,6 +122,24 @@ persistence2: downloads/Persistence2
 downloads/Persistence2:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/i-m-not-mental-s-persistance-mod/5d4883-Persistence2_1.6.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+.PHONY: blip-limit-fix
+blip-limit-fix: downloads/BlipLimitFix
+	cp $</BlipLimitFix.asi $</BlipLimitFix.ini "$(GAME)/"
+
+downloads/BlipLimitFix:
+	mkdir -p downloads
+	curl -fsSL https://github.com/rootBrz/gtav-blip-limit-fix/releases/download/v1.4.2/BlipLimitFix-Enhanced.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+.PHONY: collectibles-on-map
+collectibles-on-map: downloads/CollectiblesOnMap
+	cp $</CollectiblesOnMap.asi $</CollectiblesOnMap.ini "$(GAME)/"
+
+downloads/CollectiblesOnMap:
+	mkdir -p downloads
+	curl -fsSL https://github.com/rootBrz/collectibles-on-map-gta-5/releases/download/v1.1/Release.zip -o $@.zip
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
 # }}}
