@@ -51,7 +51,8 @@ shvdn: downloads/ScriptHookVDotNet
 		$</ScriptHookVDotNet3.dll \
 		$</ScriptHookVDotNet3.pdb \
 		"$(GAME)/"
-	sed 's/^ConsoleKeyBinding=.*/ConsoleKeyBinding=None/' \
+	sed -e 's/^ReloadKeyBinding=.*/ReloadKeyBinding=OemCloseBrackets/' \
+		-e 's/^ConsoleKeyBinding=.*/ConsoleKeyBinding=None/' \
 		$</ScriptHookVDotNet.ini > "$(GAME)/ScriptHookVDotNet.ini"
 
 downloads/ScriptHookVDotNet:
