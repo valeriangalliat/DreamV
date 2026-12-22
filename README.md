@@ -2,10 +2,10 @@
 
 > My GTA V Legacy mod setup.
 
-Requires `unar` (`brew install unar`).
+Requires CrossOver for macOS and `unar` (`brew install unar`).
 
 ```sh
-# Download & extract all mods/OIVs and build custom OIV patches
+# Download & extract all mods/OIVs and build custom OIV patches and script DLLs
 make
 
 # Install all script/ASI mods (with config tweaks) + OIV packages
@@ -16,6 +16,10 @@ make oiv-list
 make oiv-uninstall
 make oiv
 ```
+
+Make uses the .NET Framework compiler (`csc.exe`) in the existing `Grand Theft Auto V` CrossOver bottle to compile both scripts against the pinned ScriptHookVDotNet 3 nightly. Each DLL sits beside its source. Make recompiles it when the source or ScriptHookVDotNet3.dll changes.
+
+After editing a script, run `make ammunation` or `make persistence3` to build and install it. Press `]` in Story Mode to reload all .NET scripts.
 
 ## Custom patches & scripts
 

@@ -9,4 +9,4 @@ Persistence3 ties its built-in blips to `StreamDistance` (only creating them whe
 - Keeps `IsShortRange = true` so blips stay on the pause map without cluttering the minimap edge
 - Automatically cleans up blips when vehicles are unlocked or scripts are reloaded
 
-Installed by `make persistence3`, which also sets `ShowBlips = False` in `Persistence3.ini` to avoid duplicate blips.
+Run `make persistence3` from the repo root to build and install `Persistence3Blips.dll` alongside Persistence3. The target sets `ShowBlips = False` in `Persistence3.ini` to avoid duplicate blips.

@@ -3,11 +3,14 @@ GAME     ?= $(HOME)/Library/Application Support/CrossOver/Bottles/$(BOTTLE)/driv
 ENT_DB   ?= $(HOME)/Library/Application Support/CrossOver/Bottles/$(BOTTLE)/drive_c/users/crossover/AppData/Roaming/GTAV Enhanced Native Trainer/ent.db
 GAME_WIN ?= C:\Program Files\Rockstar Games\Grand Theft Auto V Legacy
 WINE     ?= /Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine
+SHVDN3   := downloads/ScriptHookVDotNet/ScriptHookVDotNet3.dll
+SCRIPT_DLLS := ammunation/AmmuNation.dll persistence3-blips/Persistence3Blips.dll
 OIV      := "$(WINE)" --bottle "$(BOTTLE)" downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe --game "$(GAME_WIN)"
 
 .PHONY: all
 all: downloads/ScriptHookV \
 	downloads/ScriptHookVDotNet \
+	$(SCRIPT_DLLS) \
 	downloads/RageOpenV \
 	downloads/SkipIntro \
 	downloads/EnhancedNativeTrainer \
@@ -139,18 +142,31 @@ downloads/All-MP-Vehicles-in-SP:
 	curl -fsSL https://files.gta5-mods.com/uploads/all-mp-vehicles-in-sp/a7e45e-All-MP-Vehicles-in-SP-4.0.1.zip -o $@.zip
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
+$(SHVDN3): | downloads/ScriptHookVDotNet
+	test -f $@
+
+ammunation/AmmuNation.dll: ammunation/AmmuNation.3.cs
+persistence3-blips/Persistence3Blips.dll: persistence3-blips/Persistence3Blips.cs
+
+$(SCRIPT_DLLS): $(SHVDN3)
+	"$(WINE)" --bottle "$(BOTTLE)" \
+		"C:\windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" \
+		-nologo -target:library -optimize+ -r:System.Windows.Forms.dll -r:$(SHVDN3) -out:$@ $(filter %.cs,$^)
+
 .PHONY: ammunation
-ammunation: ammunation/AmmuNation.3.cs ammunation/AmmuNation.ini
+ammunation: ammunation/AmmuNation.dll ammunation/AmmuNation.ini
 	mkdir -p "$(GAME)/scripts"
 	cp $^ "$(GAME)/scripts/"
+	rm -f "$(GAME)/scripts/AmmuNation.3.cs"
 
 .PHONY: persistence3
-persistence3: downloads/Persistence3 persistence3-blips/Persistence3Blips.cs
+persistence3: downloads/Persistence3 persistence3-blips/Persistence3Blips.dll
 	mkdir -p "$(GAME)/scripts"
 	cp $</Persistence3.dll \
 		$</Newtonsoft.Json.dll \
-		persistence3-blips/Persistence3Blips.cs \
+		persistence3-blips/Persistence3Blips.dll \
 		"$(GAME)/scripts/"
+	rm -f "$(GAME)/scripts/Persistence3Blips.cs"
 	sed -e 's/^ShowBlips = .*/ShowBlips = False/' \
 		$</Persistence3.ini > "$(GAME)/scripts/Persistence3.ini"
 	rsync -a --exclude=.DS_Store $</Persistence3/ "$(GAME)/scripts/Persistence3/"
