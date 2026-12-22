@@ -19,8 +19,8 @@ all: downloads/ScriptHookV \
 	downloads/CollectiblesOnMap \
 	downloads/OIVPackageInstaller \
 	downloads/DriveV \
-	downloads/DriveV-Optional-AI.oiv \
-	downloads/DriveV-BikeTC.oiv \
+	drivev-optional-ai/DriveV-Optional-AI.oiv \
+	drivev-bike-tc/DriveV-BikeTC.oiv \
 	downloads/VisualV
 
 .PHONY: install
@@ -211,12 +211,12 @@ drivev: downloads/OIVPackageInstaller downloads/DriveV
 	$(OIV) --force --install "Z:$(PWD)/downloads/DriveV/Install.oiv"
 
 .PHONY: drivev-optional-ai
-drivev-optional-ai: downloads/OIVPackageInstaller downloads/DriveV-Optional-AI.oiv
-	$(OIV) --force --install "Z:$(PWD)/downloads/DriveV-Optional-AI.oiv"
+drivev-optional-ai: drivev-optional-ai/DriveV-Optional-AI.oiv downloads/OIVPackageInstaller
+	$(OIV) --force --install "Z:$(PWD)/$<"
 
 .PHONY: drivev-bike-tc
-drivev-bike-tc: downloads/OIVPackageInstaller downloads/DriveV-BikeTC.oiv
-	$(OIV) --force --install "Z:$(PWD)/downloads/DriveV-BikeTC.oiv"
+drivev-bike-tc: drivev-bike-tc/DriveV-BikeTC.oiv downloads/OIVPackageInstaller
+	$(OIV) --force --install "Z:$(PWD)/$<"
 
 .PHONY: visualv
 visualv: downloads/OIVPackageInstaller downloads/VisualV
@@ -232,14 +232,14 @@ downloads/DriveV:
 	curl -fsSL https://files.gta5-mods.com/uploads/drive-v-realistic-driving-car-handling/6b9a30-DriveV%207.5.zip -o $@.zip
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
-downloads/DriveV-Optional-AI.oiv: downloads/DriveV drivev-optional-ai/assembly.xml
+drivev-optional-ai/DriveV-Optional-AI.oiv: downloads/DriveV drivev-optional-ai/assembly.xml
 	rm -rf $@ $@.tmp && mkdir -p $@.tmp/content
 	cp drivev-optional-ai/assembly.xml $@.tmp/
 	cp "$</Optional AI improvements/vehicleaihandlinginfo.meta" $@.tmp/content/
 	cd $@.tmp && zip -q -r ../$(notdir $@) assembly.xml content
 	rm -rf $@.tmp
 
-downloads/DriveV-BikeTC.oiv: downloads/DriveV drivev-bike-tc/patch.py drivev-bike-tc/assembly.xml
+drivev-bike-tc/DriveV-BikeTC.oiv: downloads/DriveV drivev-bike-tc/patch.py drivev-bike-tc/assembly.xml
 	python3 drivev-bike-tc/patch.py $</Install.oiv $@
 
 downloads/VisualV:

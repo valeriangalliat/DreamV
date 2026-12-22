@@ -8,4 +8,4 @@ Patch `.oiv` for Drive V 7.5 that keeps all Drive V handling (cars, bikes, ATVs)
 
 ## Install
 
-Built automatically by `make` as `downloads/DriveV-BikeTC.oiv`. Install via `CodeWalker.OIVInstaller.exe` **after** Drive V 7.5.
+Run `make` from the repo root to build `drivev-bike-tc/DriveV-BikeTC.oiv`. After installing Drive V 7.5, run `make drivev-bike-tc` to install the patch.
