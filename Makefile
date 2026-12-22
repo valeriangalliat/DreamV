@@ -13,8 +13,6 @@ all: downloads/ScriptHookV \
 	downloads/EnhancedNativeTrainer \
 	downloads/InversePower \
 	downloads/All-MP-Vehicles-in-SP \
-	downloads/LemonUI \
-	downloads/AddonWeapons \
 	downloads/Persistence3 \
 	downloads/BlipLimitFix \
 	downloads/ParkourIV \
@@ -26,7 +24,7 @@ all: downloads/ScriptHookV \
 	downloads/VisualV
 
 .PHONY: install
-install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles addon-weapons persistence3 blip-limit-fix parkouriv collectibles-on-map oiv
+install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles ammunation persistence3 blip-limit-fix parkouriv collectibles-on-map oiv
 
 # Script / ASI {{{
 # ================
@@ -141,25 +139,10 @@ downloads/All-MP-Vehicles-in-SP:
 	curl -fsSL https://files.gta5-mods.com/uploads/all-mp-vehicles-in-sp/a7e45e-All-MP-Vehicles-in-SP-4.0.1.zip -o $@.zip
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
-.PHONY: lemonui
-lemonui: downloads/LemonUI
+.PHONY: ammunation
+ammunation: ammunation/AmmuNation.3.cs ammunation/AmmuNation.ini
 	mkdir -p "$(GAME)/scripts"
-	cp $</SHVDN3/LemonUI.SHVDN3.dll "$(GAME)/scripts/"
-
-downloads/LemonUI:
-	mkdir -p downloads
-	curl -fsSL https://github.com/LemonUIbyLemon/LemonUI/releases/download/v2.2/LemonUI.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
-
-.PHONY: addon-weapons
-addon-weapons: downloads/AddonWeapons lemonui
-	mkdir -p "$(GAME)/scripts"
-	rsync -a --exclude=.DS_Store $</Scripts/ "$(GAME)/scripts/"
-
-downloads/AddonWeapons:
-	mkdir -p downloads
-	curl -fsSL https://files.gta5-mods.com/uploads/addonweapons/56a9ef-AddonWeapons.3.0.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	cp $^ "$(GAME)/scripts/"
 
 .PHONY: persistence3
 persistence3: downloads/Persistence3 persistence3-blips/Persistence3Blips.cs
