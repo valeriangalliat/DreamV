@@ -162,12 +162,14 @@ downloads/AddonWeapons:
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
 .PHONY: persistence3
-persistence3: downloads/Persistence3
+persistence3: downloads/Persistence3 persistence3-blips/Persistence3Blips.cs
 	mkdir -p "$(GAME)/scripts"
 	cp $</Persistence3.dll \
-		$</Persistence3.ini \
 		$</Newtonsoft.Json.dll \
+		persistence3-blips/Persistence3Blips.cs \
 		"$(GAME)/scripts/"
+	sed -e 's/^ShowBlips = .*/ShowBlips = False/' \
+		$</Persistence3.ini > "$(GAME)/scripts/Persistence3.ini"
 	rsync -a --exclude=.DS_Store $</Persistence3/ "$(GAME)/scripts/Persistence3/"
 
 downloads/Persistence3:
