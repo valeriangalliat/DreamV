@@ -647,7 +647,9 @@ public sealed class AmmuNation : Script
             WeaponHash hash = item.Hash;
             if (item.Price < 0 || hash == WeaponHash.Parachute) continue;
             if (hash == WeaponHash.Unarmed || !Function.Call<bool>(Hash.IS_WEAPON_VALID, (uint)hash)) continue;
-            // A catalogue entry alone does not guarantee a usable model.
+            // Legacy 3889 registers WEAPON_STRICKLER and its model, but Rockstar only
+            // ships the playable PC rifle on Enhanced (Newswire 9k3545a9717113).
+            if ((uint)hash == 0x8DBEA147) continue;
             Model model = new Model(Function.Call<int>(Hash.GET_WEAPONTYPE_MODEL, (uint)hash));
             if (!model.IsValid || !model.IsInCdImage) continue;
             WeaponGroup group = (WeaponGroup)Function.Call<uint>(Hash.GET_WEAPONTYPE_GROUP, (uint)hash);
