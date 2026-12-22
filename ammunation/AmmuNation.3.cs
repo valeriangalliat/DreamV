@@ -99,8 +99,7 @@ public sealed class AmmuNation : Script
         public string Name, Status;
         public int Cost;
         public Func<bool> Apply;
-        public WeaponComponent TrialPart, RemovePart;
-        public int TrialTint = -1;
+        public WeaponComponent TrialPart;
         public Offer(string name, string status, int cost, Func<bool> apply)
         {
             Name = name;
@@ -853,7 +852,7 @@ public sealed class AmmuNation : Script
         Index = (Index + delta + Count) % Count;
         message = null;
         if (page == Page.Weapons) SelectPreview();
-        else if (page != Page.Groups) PreparePreview(offers[Index]);
+        else if (page != Page.Groups) PreparePreview();
     }
 
     void Back()
@@ -1203,12 +1202,12 @@ public sealed class AmmuNation : Script
         if (part.Active)
         {
             if (data.Standard) { offers.Add(new Offer(label, "Fitted", 0, null)); return; }
-            WeaponComponent original = MatchingPart(weapon, part, true);
             offers.Add(new Offer(label, "Remove", 0, delegate {
+                WeaponComponent original = MatchingPart(weapon, part, true);
                 if (original != null) original.Active = true;
                 else part.Active = false;
                 return !part.Active;
-            }) { TrialPart = original, RemovePart = part });
+            }));
             return;
         }
         WeaponComponent previous = null;
@@ -1264,11 +1263,9 @@ public sealed class AmmuNation : Script
         int bit = bits != null && index > 0 && index <= bits.Length ? bits[index - 1] : -1;
         int price = index == 0 ? 0 : Selected.IsMk2 ? 5000 :
             (Selected.Dlc ? DlcTints : OriginalTints)[index];
-        Offer offer = Upgrade(label, true, (uint)index, bit, price,
+        offers.Add(Upgrade(label, true, (uint)index, bit, price,
             delegate { weapon.Tint = (WeaponTint)index; return (int)weapon.Tint == index; },
-            delegate { weapon.Tint = (WeaponTint)previous; });
-        offer.TrialTint = index;
-        offers.Add(offer);
+            delegate { weapon.Tint = (WeaponTint)previous; }));
     }
 
     void SelectPreview()
@@ -1292,8 +1289,7 @@ public sealed class AmmuNation : Script
         PreparePreview();
     }
 
-    // Snapshot the real loadout with at most one trial change. Never edit the ped here.
-    void PreparePreview(Offer trial = null)
+    void PreparePreview()
     {
         if (!previewAsset.HasValue) return;
         previewParts.Clear();
@@ -1301,13 +1297,12 @@ public sealed class AmmuNation : Script
         if (customer.Weapons.HasWeapon(Selected.Hash))
         {
             Weapon weapon = customer.Weapons[Selected.Hash];
-            WeaponComponent swap = trial == null ? null : trial.TrialPart;
-            previewTint = trial != null && trial.TrialTint >= 0 ? trial.TrialTint : (int)weapon.Tint;
+            WeaponComponent swap = page == Page.Options ? offers[Index].TrialPart : null;
+            previewTint = page == Page.Tints ? Index : (int)weapon.Tint;
             for (int i = 0; i < weapon.Components.Count; i++)
             {
                 WeaponComponent part = weapon.Components[i];
                 if (part == null || !part.Active) continue;
-                if (trial != null && trial.RemovePart != null && part.ComponentHash == trial.RemovePart.ComponentHash) continue;
                 if (swap != null && part.AttachmentPoint == swap.AttachmentPoint) continue;
                 if (!AddPreviewPart(part) && Selected.Parts.ContainsKey((uint)part.ComponentHash))
                 {
