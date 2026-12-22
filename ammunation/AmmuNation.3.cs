@@ -958,11 +958,14 @@ public sealed class AmmuNation : Script
                 AddAmmo(weapon);
                 if (item.Tints.Length > 1)
                     offers.Add(new Offer("Tints", ">", 0, delegate { page = Page.Tints; Index = 0; return true; }));
-                foreach (WeaponComponent part in CompatibleParts(weapon))
+                var parts = CompatibleParts(weapon)
+                    .Where(part => item.Parts.ContainsKey((uint)part.ComponentHash)).ToList();
+                foreach (WeaponComponent part in parts)
                 {
-                    Accessory data;
-                    if (item.Parts.TryGetValue((uint)part.ComponentHash, out data))
-                        AddPart(weapon, part, data);
+                    Accessory data = item.Parts[(uint)part.ComponentHash];
+                    if (data.Standard && !parts.Any(other => other.ComponentHash != part.ComponentHash &&
+                        other.AttachmentPoint == part.AttachmentPoint)) continue;
+                    AddPart(weapon, part, data);
                 }
             }
         }
@@ -1308,11 +1311,11 @@ public sealed class AmmuNation : Script
                 if (swap != null && part.AttachmentPoint == swap.AttachmentPoint) continue;
                 if (!AddPreviewPart(part) && Selected.Parts.ContainsKey((uint)part.ComponentHash))
                 {
-                    PreviewFailed();
+                    PreviewFailed("Component unavailable.");
                     return;
                 }
             }
-            if (swap != null && !AddPreviewPart(swap)) { PreviewFailed(); return; }
+            if (swap != null && !AddPreviewPart(swap)) { PreviewFailed("Component unavailable."); return; }
         }
         previewDeadline = Game.GameTime + 2000;
     }
@@ -1324,7 +1327,14 @@ public sealed class AmmuNation : Script
         if (!componentModels.TryGetValue(hash, out model))
         {
             model = new Model(Function.Call<int>(Hash.GET_WEAPON_COMPONENT_TYPE_MODEL, (uint)hash));
-            if (!model.IsValid || !model.IsInCdImage) return false;
+            // gunclub_shop func_100 only streams components with a separate model.
+            // A built-in clip without a display model must not hide the whole weapon.
+            if (!model.IsValid || !model.IsInCdImage)
+            {
+                Accessory data;
+                return part.AttachmentPoint != WeaponAttachmentPoint.GunRoot &&
+                    Selected.Parts.TryGetValue((uint)hash, out data) && data.Standard;
+            }
             componentModels.Add(hash, model);
             model.Request();
         }
@@ -1352,12 +1362,11 @@ public sealed class AmmuNation : Script
 
     Vector3 PreviewCenter { get { return crate.Position + new Vector3(0, 0, 1.05f); } }
 
-    void PreviewFailed()
+    void PreviewFailed(string reason)
     {
         previewDeadline = 0;
         ClearPreviewObject();
-        StopPreviewCamera();
-        Notify("Preview unavailable.");
+        Notify(reason);
     }
 
     void UpdatePreview()
@@ -1373,7 +1382,8 @@ public sealed class AmmuNation : Script
             }
             else if (Game.GameTime >= previewDeadline)
             {
-                PreviewFailed();
+                PreviewFailed(previewAsset.HasValue && previewAsset.Value.IsLoaded ?
+                    "Component load timed out." : "Preview load timed out.");
             }
         }
         if (preview != null && preview.Exists())
@@ -1400,7 +1410,7 @@ public sealed class AmmuNation : Script
                     (uint)Selected.Hash, 0, pos.X, pos.Y, pos.Z, true, 1f, model, false, false);
                 next = handle == 0 ? null : Entity.FromHandle(handle) as Prop;
             }
-            if (next == null || !next.Exists()) { PreviewFailed(); return; }
+            if (next == null || !next.Exists()) { PreviewFailed("Could not create display object."); return; }
             if (preview != null && preview.Exists())
             {
                 next.Heading = preview.Heading;
