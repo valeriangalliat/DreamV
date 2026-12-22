@@ -1,5 +1,6 @@
 BOTTLE   ?= Grand Theft Auto V
 GAME     ?= $(HOME)/Library/Application Support/CrossOver/Bottles/$(BOTTLE)/drive_c/Program Files/Rockstar Games/Grand Theft Auto V Legacy
+ENT_DB   ?= $(HOME)/Library/Application Support/CrossOver/Bottles/$(BOTTLE)/drive_c/users/crossover/AppData/Roaming/GTAV Enhanced Native Trainer/ent.db
 GAME_WIN ?= C:\Program Files\Rockstar Games\Grand Theft Auto V Legacy
 WINE     ?= /Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine
 OIV      := "$(WINE)" --bottle "$(BOTTLE)" downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe --game "$(GAME_WIN)"
@@ -79,11 +80,33 @@ downloads/SkipIntro:
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
 .PHONY: ent
-ent: downloads/EnhancedNativeTrainer
+ent: downloads/EnhancedNativeTrainer ent-db
 	cp $</EnhancedNativeTrainer.asi "$(GAME)/"
 	rsync -a --exclude=.DS_Store "$</Enhanced Native Trainer/" "$(GAME)/Enhanced Native Trainer/"
 	sed 's/function="KEY_TOGGLE_AIRBRAKE" button1="[^"]*" button2="[^"]*"/function="KEY_TOGGLE_AIRBRAKE" button1="NONE" button2="NONE"/' \
 		"$</Enhanced Native Trainer/ent-config.xml" > "$(GAME)/Enhanced Native Trainer/ent-config.xml"
+
+# Stop ENT from persisting featureSnow=0, which forces weather to CLEAR ("Snow Disabled") on save load
+.PHONY: ent-db
+ent-db:
+	@if [ -f "$(ENT_DB)" ]; then \
+		sqlite3 "$(ENT_DB)" "\
+			DELETE FROM ENT_FEATURE_ENABLEMENT WHERE FEATURE_NAME = 'featureSnow' AND FEATURE_ENABLED = 0; \
+			CREATE TRIGGER IF NOT EXISTS ent_skip_snow_false \
+			AFTER INSERT ON ENT_FEATURE_ENABLEMENT \
+			WHEN NEW.FEATURE_NAME = 'featureSnow' AND NEW.FEATURE_ENABLED = 0 \
+			BEGIN \
+				DELETE FROM ENT_FEATURE_ENABLEMENT WHERE FEATURE_NAME = 'featureSnow' AND FEATURE_ENABLED = 0; \
+			END; \
+			CREATE TRIGGER IF NOT EXISTS ent_skip_snow_false_upd \
+			AFTER UPDATE ON ENT_FEATURE_ENABLEMENT \
+			WHEN NEW.FEATURE_NAME = 'featureSnow' AND NEW.FEATURE_ENABLED = 0 \
+			BEGIN \
+				DELETE FROM ENT_FEATURE_ENABLEMENT WHERE FEATURE_NAME = 'featureSnow' AND FEATURE_ENABLED = 0; \
+			END;"; \
+	else \
+		echo "Note: ent.db not found yet — re-run 'make ent-db' after launching GTA V once"; \
+	fi
 
 downloads/EnhancedNativeTrainer:
 	mkdir -p downloads
