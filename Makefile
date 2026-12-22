@@ -12,7 +12,7 @@ all: downloads/ScriptHookV \
 	downloads/EnhancedNativeTrainer \
 	downloads/InversePower \
 	downloads/All-MP-Vehicles-in-SP \
-	downloads/Persistence2 \
+	downloads/Persistence3 \
 	downloads/BlipLimitFix \
 	downloads/CollectiblesOnMap \
 	downloads/OIVPackageInstaller \
@@ -22,7 +22,7 @@ all: downloads/ScriptHookV \
 	downloads/VisualV
 
 .PHONY: install
-install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles persistence2 blip-limit-fix collectibles-on-map oiv
+install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles persistence3 blip-limit-fix collectibles-on-map oiv
 
 # Script / ASI {{{
 # ================
@@ -115,14 +115,18 @@ downloads/All-MP-Vehicles-in-SP:
 	curl -fsSL https://files.gta5-mods.com/uploads/all-mp-vehicles-in-sp/a7e45e-All-MP-Vehicles-in-SP-4.0.1.zip -o $@.zip
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
-.PHONY: persistence2
-persistence2: downloads/Persistence2
+.PHONY: persistence3
+persistence3: downloads/Persistence3
 	mkdir -p "$(GAME)/scripts"
-	rsync -a --exclude=.DS_Store "$</To your scripts folder, create one if you don't have/" "$(GAME)/scripts/"
+	cp $</Persistence3.dll \
+		$</Persistence3.ini \
+		$</Newtonsoft.Json.dll \
+		"$(GAME)/scripts/"
+	rsync -a --exclude=.DS_Store $</Persistence3/ "$(GAME)/scripts/Persistence3/"
 
-downloads/Persistence2:
+downloads/Persistence3:
 	mkdir -p downloads
-	curl -fsSL https://files.gta5-mods.com/uploads/i-m-not-mental-s-persistance-mod/5d4883-Persistence2_1.6.zip -o $@.zip
+	curl -fsSL https://files.gta5-mods.com/uploads/persistence3/fb206b-Persistence3%201.1.2.zip -o $@.zip
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
 .PHONY: blip-limit-fix
