@@ -17,6 +17,7 @@ all: downloads/ScriptHookV \
 	downloads/AddonWeapons \
 	downloads/Persistence3 \
 	downloads/BlipLimitFix \
+	downloads/ParkourIV \
 	downloads/CollectiblesOnMap \
 	downloads/OIVPackageInstaller \
 	downloads/DriveV \
@@ -25,7 +26,7 @@ all: downloads/ScriptHookV \
 	downloads/VisualV
 
 .PHONY: install
-install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles addon-weapons persistence3 blip-limit-fix collectibles-on-map oiv
+install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles addon-weapons persistence3 blip-limit-fix parkouriv collectibles-on-map oiv
 
 # Script / ASI {{{
 # ================
@@ -181,6 +182,16 @@ blip-limit-fix: downloads/BlipLimitFix
 downloads/BlipLimitFix:
 	mkdir -p downloads
 	curl -fsSL https://github.com/rootBrz/gtav-blip-limit-fix/releases/download/v1.4.2/BlipLimitFix-Enhanced.zip -o $@.zip
+	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+
+.PHONY: parkouriv
+parkouriv: downloads/ParkourIV
+	mkdir -p "$(GAME)/scripts"
+	cp $</ParkourIV.dll $</ParkourIV.ini "$(GAME)/scripts/"
+
+downloads/ParkourIV:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/parkouriv/cfabbf-Parkour%20IV%201.1.zip -o $@.zip
 	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
 
 .PHONY: collectibles-on-map
