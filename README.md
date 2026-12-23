@@ -23,7 +23,7 @@ Close GTA V before changing OIVs. Installs use CodeWalker’s `--skip_backup`. T
 
 Make uses the .NET Framework compiler (`csc.exe`) in the existing `Grand Theft Auto V` CrossOver bottle to compile the scripts against the pinned ScriptHookVDotNet 3 nightly. Make recompiles each local script when the source or ScriptHookVDotNet3.dll changes.
 
-After editing a script, run `make ammunation` or `make persistence3` to build and install it. Press `]` in Story Mode to reload all .NET scripts.
+After editing a script, run `make ammunation`, `make random-plates`, or `make persistence3` to build and install it. Press `]` in Story Mode to reload all .NET scripts.
 
 Run `make gameplayfixesv` to install [GameplayFixesV](https://www.gta5-mods.com/scripts/gameplayfixesv) alone with ScriptHookV already installed. We keep assisted movement, unexplored map shading, separate health and armor bars, and the original NPC injury and ground shooting behavior. The minimap speedometer is off. All other settings use the bundled defaults. Restart GTA V to load the ASI.
 
@@ -52,7 +52,12 @@ With GTA closed, run `make underwater-perf-fix` after installing or replacing a 
 - [drivev-optional-ai](drivev-optional-ai/README.md) — wraps Drive V's optional AI `vehicleaihandlinginfo.meta` for OIV Installer
 - [drivev-bike-tc](drivev-bike-tc/README.md) — re-enables motorcycle traction control on top of Drive V
 - [ammunation](ammunation/README.md) — adds a weapon crate to each existing Ammu-Nation using ScriptHookVDotNet alone
+- [Random Plates](#random-plates) prevents vehicles with the recurring plate `46EEK572` from sharing a Persistence3 save.
 - [persistence3-blips](persistence3-blips/README.md) — keeps map blips permanently visible for all Persistence3 vehicles without raising `StreamDistance`
+
+### Random Plates
+
+[Trainer-spawned vehicles often share the plate `46EEK572`](https://thegta.wiki/wiki/vehicle-features/). Persistence3 identifies vehicles by plate, so it can mistake a new vehicle for one you already saved. [Random Plates](random-plates/RandomPlates.cs) replaces `46EEK572` when you take the driver's seat.
 
 ## Notes
 

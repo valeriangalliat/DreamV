@@ -4,7 +4,7 @@ ENT_DB   ?= $(HOME)/Library/Application Support/CrossOver/Bottles/$(BOTTLE)/driv
 GAME_WIN ?= C:\Program Files\Rockstar Games\Grand Theft Auto V Legacy
 WINE     ?= /Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine
 SHVDN3   := downloads/ScriptHookVDotNet/ScriptHookVDotNet3.dll
-SCRIPT_DLLS := ammunation/AmmuNation.dll persistence3-blips/Persistence3Blips.dll
+SCRIPT_DLLS := ammunation/AmmuNation.dll persistence3-blips/Persistence3Blips.dll random-plates/RandomPlates.dll
 OIV      := "$(WINE)" --bottle "$(BOTTLE)" downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe --game "$(GAME_WIN)" --force --skip_backup --install
 
 .PHONY: all
@@ -31,7 +31,7 @@ all: downloads/ScriptHookV \
 	underwater-perf-fix/Underwater-Perf-Fix.oiv
 
 .PHONY: install
-install: scripthookv shvdn rageopenv skipintro gameplayfixesv ent inversepower all-mp-vehicles ammunation persistence3 blip-limit-fix parkouriv collectibles-on-map oiv
+install: scripthookv shvdn rageopenv skipintro gameplayfixesv ent inversepower all-mp-vehicles ammunation persistence3 random-plates blip-limit-fix parkouriv collectibles-on-map oiv
 
 # Script / ASI {{{
 # ================
@@ -178,6 +178,7 @@ $(SHVDN3): | downloads/ScriptHookVDotNet
 
 ammunation/AmmuNation.dll: ammunation/AmmuNation.3.cs
 persistence3-blips/Persistence3Blips.dll: persistence3-blips/Persistence3Blips.cs
+random-plates/RandomPlates.dll: random-plates/RandomPlates.cs
 
 CSC := "$(WINE)" --bottle "$(BOTTLE)" "C:\windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" \
 	-nologo -target:library -optimize+ -r:System.Windows.Forms.dll -r:$(SHVDN3)
@@ -190,6 +191,11 @@ ammunation: ammunation/AmmuNation.dll
 	mkdir -p "$(GAME)/scripts"
 	cp $< "$(GAME)/scripts/"
 	rm -f "$(GAME)/scripts/AmmuNation.3.cs"
+
+.PHONY: random-plates
+random-plates: random-plates/RandomPlates.dll
+	mkdir -p "$(GAME)/scripts"
+	cp $< "$(GAME)/scripts/"
 
 .PHONY: persistence3
 persistence3: downloads/Persistence3 persistence3-blips/Persistence3Blips.dll
