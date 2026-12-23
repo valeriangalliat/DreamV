@@ -89,7 +89,6 @@ public sealed class AmmuNation : Script
     readonly Dictionary<WeaponComponentHash, Model> componentModels = new Dictionary<WeaponComponentHash, Model>();
     int previewTint;
     bool restoreCustomer, catalogReady;
-    readonly bool previewsEnabled;
     int previewDeadline, until;
     string message;
     int[] stats;
@@ -111,8 +110,6 @@ public sealed class AmmuNation : Script
 
     public AmmuNation()
     {
-        var config = ScriptSettings.Load(Path.Combine(Path.GetDirectoryName(Filename), "AmmuNation.ini"));
-        previewsEnabled = config.GetValue("Shop", "Preview", true);
         receiptPath = Path.Combine(Path.GetDirectoryName(Filename), "AmmuNation.owned");
         Tick += OnTick;
         Aborted += delegate { Cleanup(); };
@@ -1277,7 +1274,6 @@ public sealed class AmmuNation : Script
     {
         bool parachute = Selected.Hash == WeaponHash.Parachute;
         stats = parachute ? null : ReadStats(Selected.Hash);
-        if (!previewsEnabled) return;
         ClearPreviewObject();
         ReleasePreviewAsset();
         if (parachute)

@@ -171,9 +171,9 @@ $(SCRIPT_DLLS): $(SHVDN3)
 	$(CSC) -out:$@ $(filter %.cs,$^)
 
 .PHONY: ammunation
-ammunation: ammunation/AmmuNation.dll ammunation/AmmuNation.ini
+ammunation: ammunation/AmmuNation.dll
 	mkdir -p "$(GAME)/scripts"
-	cp $^ "$(GAME)/scripts/"
+	cp $< "$(GAME)/scripts/"
 	rm -f "$(GAME)/scripts/AmmuNation.3.cs"
 
 .PHONY: persistence3

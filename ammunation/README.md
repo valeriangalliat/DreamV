@@ -1,6 +1,6 @@
 # Ammu-Nation
 
-Run `make ammunation` from the repo root to build and install `AmmuNation.dll` and copy `AmmuNation.ini` to the GTA V Legacy scripts folder. The normal `make install` includes it. It uses the repo's ScriptHookVDotNet 3 nightly and no UI library.
+Run `make ammunation` from the repo root to build and install `AmmuNation.dll` in the GTA V Legacy scripts folder. The normal `make install` includes it. It uses the repo's ScriptHookVDotNet 3 nightly and no UI library.
 
 Press `]` in Story Mode to reload **all** .NET scripts. As Michael, Franklin or Trevor, look for a crate with a display rifle on top in any of the 11 original stores and press **E** or right on the D-pad. The regular counter stays available.
 
@@ -35,6 +35,6 @@ For mapped parts and tints, the shop reads and updates the current protagonistâ€
 
 The shop records other part and tint purchases in `scripts/AmmuNation.owned`, keyed by protagonist, weapon and part or tint. These include two tints that share the same native flag. This file is shared across save slots and does not roll back with a save. Back it up with your saves. GTA still manages the actual inventory, ammo and equipped parts. The shop cannot restore weapons that GTA drops after loading a save or switching characters.
 
-## Configuration
+## Uninstall
 
-Set `Preview=false` in [AmmuNation.ini](AmmuNation.ini) to leave the gameplay camera alone. Reinstalling copies the repo INI over the in-game copy. To remove the shop, move `AmmuNation.dll` and `AmmuNation.ini` out of the scripts directory and reload. Keep the ownership file if you plan to reinstall.
+Move `AmmuNation.dll` out of the scripts directory and reload. Keep `AmmuNation.owned` if you plan to reinstall.
