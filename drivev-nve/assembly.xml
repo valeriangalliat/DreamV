@@ -1,0 +1,14 @@
+<package version="2.0" id="{D1DE201E-16F3-492D-BE10-84F6426E334D}" target="Five">
+  <metadata>
+    <name>DriveV and NVE compatibility</name>
+    <version><major>1</major><minor>0</minor></version>
+    <author><displayName>Local</displayName></author>
+    <description>Merge Heists vehicle settings and vehicle upgrade stats.</description>
+  </metadata>
+  <content>
+    <archive path="update/update.rpf" createIfNotExist="False" type="RPF7">
+      <add source="vehicles.meta">dlc_patch/mpheist/common/data/levels/gta5/vehicles.meta</add>
+      <add source="carcols.ymt">x64/data/carcols.ymt</add>
+    </archive>
+  </content>
+</package>

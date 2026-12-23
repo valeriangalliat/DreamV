@@ -238,8 +238,8 @@ downloads/CollectiblesOnMap:
 oiv: drivev drivev-optional-ai drivev-bike-tc
 
 # For a clean VisualV install, swap the two pairs below.
-all: nve/NVE-Clouds.oiv
-oiv: vegetation nve
+all: nve/NVE-Clouds.oiv drivev-nve/DriveV-NVE.oiv
+oiv: vegetation nve drivev-nve
 # all: downloads/VisualV
 # oiv: visualv vegetation
 
@@ -261,6 +261,15 @@ downloads/NVEClassic:
 nve/NVE-Clouds.oiv: downloads/NVE downloads/NVEClassic nve/clouds.py nve/assembly.xml
 	python3 -B nve/clouds.py "$</1. NaturalVision Installer - PART ONE.oiv" "downloads/NVEClassic/NaturalVision Classic - Installer.oiv" $@.tmp
 	mv $@.tmp $@
+
+drivev-nve/DriveV-NVE.oiv: downloads/DriveV downloads/NVE drivev-nve/merge.py drivev-nve/assembly.xml
+	python3 -B drivev-nve/merge.py "$</Uninstall.oiv" "$</Install.oiv" \
+		"downloads/NVE/1. NaturalVision Installer - PART ONE.oiv" $@.tmp
+	mv $@.tmp $@
+
+.PHONY: drivev-nve
+drivev-nve: drivev-nve/DriveV-NVE.oiv downloads/OIVPackageInstaller
+	$(OIV) "Z:$(CURDIR)/$<"
 
 .PHONY: nve nve-weapons
 nve: downloads/OIVPackageInstaller nve/NVE-Clouds.oiv
