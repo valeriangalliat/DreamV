@@ -760,8 +760,8 @@ public sealed class AmmuNation : Script
             return;
         }
         Function.Call(Hash.DISABLE_ALL_CONTROL_ACTIONS, 0);
+        // Keep P/Start for pause. Escape also maps to Cancel, so leave alternate pause (200) disabled.
         Function.Call(Hash.ENABLE_CONTROL_ACTION, 0, 199, true);
-        Function.Call(Hash.ENABLE_CONTROL_ACTION, 0, 200, true);
         if (Pressed(202) || Pressed(177))
         {
             Back();
@@ -1596,7 +1596,7 @@ public sealed class AmmuNation : Script
         y += Line;
         Rect(left, y, width, Line, 12, 15, 19, 224);
         bool keyboard = Function.Call<bool>(Hash.IS_USING_KEYBOARD_AND_MOUSE, 0);
-        Text(keyboard ? "Arrows   Browse      Enter   Select      Backspace   Back" :
+        Text(keyboard ? "Arrows   Browse      Enter   Select      Esc   Back" :
             "D-pad   Browse          A   Select          B   Back",
             left + width * 0.03f, y + 0.003f, 0.285f, false, false);
     }

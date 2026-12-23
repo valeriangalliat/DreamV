@@ -4,7 +4,7 @@ Run `make ammunation` from the repo root to build and install `AmmuNation.dll` a
 
 Press `]` in Story Mode to reload **all** .NET scripts. As Michael, Franklin or Trevor, look for a crate with a display rifle on top in any of the 11 original stores and press **E** or right on the D-pad. The regular counter stays available.
 
-- Browse with the up/down arrows or D-pad. Use Enter/A to select and Backspace/B to return.
+- Browse with the up/down arrows or D-pad. Use Enter/A to select and Escape, Backspace or B to return.
 - Select a weapon to inspect it. **Buy weapon** spends the current character’s money. New firearms come with four times the shop’s base ammo quantity. Refills cost the full pack price even when only a few rounds fit. For Mk II weapons, the fitted magazine determines both the ammo type and refill quantity. Special rounds use the weapon’s usual pack price.
 - Selecting a priced part or tint buys and fits it. **Remove** takes off a fitted attachment or restores its standard replacement. **Fit** and **Apply** let you reuse owned parts and tints for free. Choose the first tint to restore the original finish. The shop offers named firearm tints, with up to 32 Mk II finishes and seven ray weapon colours. Melee weapons, throwables, equipment and the Snowball Launcher have no tint menu.
 - The shop skips weapons without a usable model, localized name or price. Legacy registers El Strickler, but [Rockstar lists it as Enhanced only](https://www.rockstargames.com/newswire/article/9k3545a9717113/solve-dilemmas-for-mr-faber-s-clients-and-get-double-rewards) on PC, so the shop excludes it. When a DLC weapon shares a name with a base-game or Story DLC weapon, the Online variant gets an `(Online)` suffix.
