@@ -20,5 +20,6 @@ Close GTA V first. Allow about 32 GB for the initial download and extraction. Th
 
 The [graphics settings](../settings/settings.xml) use native 4K fullscreen with DXMT and FXAA enabled. MSAA and motion blur are off.
 
+- **ReShade** — Volumetric clouds worked under CrossOver, but frame rates dropped to about 7 FPS in testing. This setup uses native clouds instead.
 - **Fullscreen** — In borderless windowed mode, GTA V immediately takes focus back after Alt+Tab and traps the cursor.
 - **Shadow Quality** — Testing Normal to see if it reduces severe underwater lag in certain lighting conditions.

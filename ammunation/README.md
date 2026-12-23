@@ -10,6 +10,10 @@ Press `]` in Story Mode to reload **all** .NET scripts. As Michael, Franklin or 
 - The shop skips weapons without a usable model, localized name or price. Legacy registers El Strickler, but [Rockstar lists it as Enhanced only](https://www.rockstargames.com/newswire/article/9k3545a9717113/solve-dilemmas-for-mr-faber-s-clients-and-get-double-rewards) on PC, so the shop excludes it. When a DLC weapon shares a name with a base-game or Story DLC weapon, the Online variant gets an `(Online)` suffix.
 - The camera looks across the crate from the side you approached. Your character is hidden during the preview. The weapon keeps rotating at the same speed while you customize it. Owned weapons show their current tint and fitted parts. The display always previews the highlighted attachment or tint. After you remove a part, the row changes to **Fit** and the display still shows that part until you move away. If a preview fails or takes over two seconds to load, the display clears. Backing out discards a trial. Confirmed purchases take effect immediately. The panel shows the game’s localized description and base stats when available. The display rifle on the crate is a prop and cannot be picked up.
 
+## Why replace AddonWeapons?
+
+AddonWeapons built its catalogue from DLC weapons alone, so it missed base-game weapons like the knife. It also charged more for the Homing Launcher than the regular counter did. The in-game phone’s button prompts intermittently broke while AddonWeapons was installed. We suspected its UI library, LemonUI 2.2, but never confirmed the cause.
+
 ## Equipment and extras
 
 The nine extras below use custom prices before shooting range discounts.

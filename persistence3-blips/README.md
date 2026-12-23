@@ -5,7 +5,7 @@ Companion ScriptHookVDotNet3 script for Persistence3 that keeps map blips perman
 Persistence3 ties its built-in blips to `StreamDistance` (only creating them when a vehicle spawns within 200m and deleting them past 400m). This script decouples blips from spawning so every saved vehicle stays visible on the pause map without increasing `StreamDistance`:
 
 - Watches `scripts/Persistence3/vehicle_*.json` every 2 seconds (no external dependencies)
-- Follows loaded vehicles every 250 ms using model and plate matches discovered every 2 seconds. Ambiguous matches and blank plates keep their map position.
+- Follows loaded vehicles every 250 ms because GTA can move a parked car without updating its saved coordinates. The script checks model and plate matches every 2 seconds. Ambiguous matches and blank plates keep their map position.
 - Retains the last live position after despawn until the car returns or its saved coordinates change. Reloading the script starts from saved coordinates.
 - Shows character-colored blips (Michael = blue, Franklin = green, Trevor = orange) with vehicle-type sprites and localized model names (e.g. `Carbonizzare (Michael)`)
 - Keeps `IsShortRange = true` so blips stay on the pause map without cluttering the minimap edge
