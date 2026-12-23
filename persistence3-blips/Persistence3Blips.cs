@@ -13,7 +13,9 @@ namespace Persistence3Blips
         private sealed class BlipEntry
         {
             public DateTime LastWriteUtc;
+            public Vector3 SavedPosition;
             public Vector3 Position;
+            public Vehicle Vehicle;
             public int ModelHash;
             public int OwnerHash;
             public string Plate;
@@ -40,17 +42,102 @@ namespace Persistence3Blips
             new Dictionary<string, BlipEntry>(StringComparer.OrdinalIgnoreCase);
 
         private readonly string vehiclesDir;
+        private const int TickMs = 250;
+        private int ticksUntilScan;
 
         public Persistence3Blips()
         {
             string scriptsDir = Path.GetDirectoryName(Filename);
             vehiclesDir = Path.Combine(scriptsDir ?? "scripts", "Persistence3");
-            Interval = 2000;
+            Interval = TickMs;
             Tick += OnTick;
             Aborted += OnAborted;
         }
 
         private void OnTick(object sender, EventArgs e)
+        {
+            bool scan = ticksUntilScan-- <= 0;
+            if (scan)
+            {
+                ticksUntilScan = 2000 / TickMs - 1;
+                RefreshFiles();
+            }
+
+            foreach (BlipEntry entry in entries.Values)
+            {
+                if (entry.Vehicle != null && (!entry.Vehicle.Exists() ||
+                    (scan && !Matches(entry, entry.Vehicle))))
+                {
+                    entry.Vehicle = null;
+                }
+            }
+
+            if (scan) FindVehicles();
+
+            foreach (BlipEntry entry in entries.Values)
+            {
+                if (entry.Vehicle == null) continue;
+                Vector3 position = entry.Vehicle.Position;
+                if (position == entry.Position) continue;
+                entry.Position = position;
+                if (entry.Blip != null && entry.Blip.Exists()) entry.Blip.Position = position;
+            }
+        }
+
+        private static bool Matches(BlipEntry entry, Vehicle vehicle)
+        {
+            return entry.Plate.Length > 0 && entry.ModelHash == vehicle.Model.Hash &&
+                string.Equals(entry.Plate, (vehicle.Mods.LicensePlate ?? "").Trim(),
+                    StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void FindVehicles()
+        {
+            var claimed = new HashSet<int>();
+            var models = new HashSet<int>();
+            foreach (BlipEntry entry in entries.Values)
+            {
+                if (entry.Vehicle != null) claimed.Add(entry.Vehicle.Handle);
+                else if (entry.ModelHash != 0 && entry.Plate.Length > 0) models.Add(entry.ModelHash);
+            }
+            if (models.Count == 0) return;
+
+            // A vehicle can only belong to its nearest matching save. Keep tracked
+            // saves in the comparison so a duplicate cannot steal their respawn.
+            var candidates = new Dictionary<BlipEntry, List<Vehicle>>();
+            foreach (Vehicle vehicle in World.GetAllVehicles())
+            {
+                if (claimed.Contains(vehicle.Handle) || !vehicle.Exists() ||
+                    !models.Contains(vehicle.Model.Hash)) continue;
+
+                BlipEntry nearest = null;
+                float best = float.MaxValue, second = float.MaxValue;
+                foreach (BlipEntry entry in entries.Values)
+                {
+                    if (!Matches(entry, vehicle)) continue;
+                    float distance = entry.Position.DistanceTo(vehicle.Position);
+                    if (distance < best)
+                    {
+                        second = best;
+                        best = distance;
+                        nearest = entry;
+                    }
+                    else if (distance < second) second = distance;
+                }
+                if (nearest == null || nearest.Vehicle != null || second - best < 5f) continue;
+                List<Vehicle> list;
+                if (!candidates.TryGetValue(nearest, out list))
+                    candidates[nearest] = list = new List<Vehicle>();
+                list.Add(vehicle);
+            }
+
+            foreach (var pair in candidates)
+            {
+                if (pair.Value.Count == 1) pair.Key.Vehicle = pair.Value[0];
+            }
+        }
+
+        private void RefreshFiles()
         {
             if (!Directory.Exists(vehiclesDir))
             {
@@ -108,14 +195,22 @@ namespace Persistence3Blips
                         }
                         continue;
                     }
-
-                    DeleteBlip(existing.Blip);
-                    entries.Remove(file);
                 }
 
                 BlipEntry parsed = ParseVehicleFile(file, lastWrite);
                 if (parsed != null)
                 {
+                    if (existing != null)
+                    {
+                        if (existing.ModelHash == parsed.ModelHash &&
+                            string.Equals(existing.Plate, parsed.Plate, StringComparison.OrdinalIgnoreCase))
+                        {
+                            parsed.Vehicle = existing.Vehicle;
+                            if (parsed.Vehicle != null || parsed.SavedPosition == existing.SavedPosition)
+                                parsed.Position = existing.Position;
+                        }
+                        DeleteBlip(existing.Blip);
+                    }
                     parsed.Blip = CreateVehicleBlip(parsed);
                     entries[file] = parsed;
                 }
@@ -196,6 +291,7 @@ namespace Persistence3Blips
             return new BlipEntry
             {
                 LastWriteUtc = lastWrite,
+                SavedPosition = new Vector3(x, y, z),
                 Position = new Vector3(x, y, z),
                 ModelHash = modelHash,
                 OwnerHash = ownerHash,
