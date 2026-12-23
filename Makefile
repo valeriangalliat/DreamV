@@ -24,7 +24,9 @@ all: downloads/ScriptHookV \
 	downloads/DriveV \
 	drivev-optional-ai/DriveV-Optional-AI.oiv \
 	drivev-bike-tc/DriveV-BikeTC.oiv \
-	downloads/VisualV
+	downloads/VisualV \
+	downloads/VRemastered \
+	downloads/ForestsOfSA
 
 .PHONY: install
 install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles ammunation persistence3 blip-limit-fix parkouriv collectibles-on-map oiv
@@ -210,7 +212,36 @@ downloads/CollectiblesOnMap:
 # =======
 
 .PHONY: oiv
-oiv: drivev drivev-optional-ai drivev-bike-tc visualv
+oiv: drivev drivev-optional-ai drivev-bike-tc visualv vegetation
+
+# Install sequentially because all three packages modify dlclist.xml.
+.PHONY: vegetation
+vegetation: downloads/OIVPackageInstaller downloads/VRemastered downloads/ForestsOfSA downloads/Vegetation-DLC.oiv
+	$(OIV) --force --install "Z:$(PWD)/downloads/VRemastered/GTA V Remastered Enhanced v5.6.oiv"
+	$(OIV) --force --install "Z:$(PWD)/downloads/ForestsOfSA/Forests of San Andreas (North) Revised v5.7.oiv"
+	$(OIV) --force --install "Z:$(PWD)/downloads/ForestsOfSA/Forests of San Andreas (South) Revised v5.7.oiv"
+	$(OIV) --force --install "Z:$(PWD)/downloads/Vegetation-DLC.oiv"
+
+# CodeWalker applies adds before removes in the upstream XML, deleting the new entries.
+downloads/Vegetation-DLC.oiv: vegetation/assembly.xml
+	mkdir -p downloads
+	zip -qj $@ $<
+
+downloads/VRemastered: downloads/VRemastered.zip
+	unzip -joq "$<" 'GTA V Legacy/*v5.*.oiv' -d "$@"
+
+downloads/VRemastered.zip:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/gta-v-remastered-enhanced/58b535-GTA%20V%20Remastered%20Enhanced%20v6.0-SP.zip -o $@.tmp
+	mv $@.tmp $@
+
+downloads/ForestsOfSA: downloads/ForestsOfSA.zip
+	unzip -joq "$<" 'GTA V Legacy/*v5.*.oiv' -d "$@"
+
+downloads/ForestsOfSA.zip:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/forests-of-san-andreas-revised/9f30c4-Forests%20of%20San%20Andreas%20Revised%20v6.0-SP.zip -o $@.tmp
+	mv $@.tmp $@
 
 .PHONY: oiv-list
 oiv-list: downloads/OIVPackageInstaller

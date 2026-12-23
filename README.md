@@ -12,6 +12,7 @@ make
 make install
 
 # Manage OIV packages separately
+make vegetation  # Install only Remastered and Forests of San Andreas (North and South)
 make oiv-list
 make oiv-uninstall
 make oiv
@@ -23,6 +24,7 @@ After editing a script, run `make ammunation` or `make persistence3` to build an
 
 ## Custom patches & scripts
 
+- [Vegetation DLC registration](vegetation/assembly.xml) runs last in `make vegetation`. The 6.0-SP downloads include Legacy OIVs for [Remastered 5.6](https://www.gta5-mods.com/maps/gta-v-remastered-enhanced) and [Forests 5.7](https://www.gta5-mods.com/maps/forests-of-san-andreas-revised). CodeWalker processes their XML additions before removals, so the final package restores all three DLC entries. Run the full target with the game closed.
 - [drivev-optional-ai](drivev-optional-ai/README.md) — wraps Drive V's optional AI `vehicleaihandlinginfo.meta` for OIV Installer
 - [drivev-bike-tc](drivev-bike-tc/README.md) — re-enables motorcycle traction control on top of Drive V
 - [ammunation](ammunation/README.md) — adds a weapon crate to each existing Ammu-Nation using ScriptHookVDotNet alone

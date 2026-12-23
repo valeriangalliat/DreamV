@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package version="2.0" id="{faadc7fc-c214-4c84-a02f-5b746244186f}" target="Five">
+  <metadata>
+    <name>Vegetation DLC registration</name>
+    <version><major>1</major><minor>0</minor></version>
+    <author><displayName>Local</displayName></author>
+    <description>Register Remastered and both Forests packs after their Legacy installers.</description>
+  </metadata>
+  <content>
+    <archive path="update/update.rpf" createIfNotExist="False" type="RPF7">
+      <xml path="common/data/dlclist.xml">
+        <add xpath="/SMandatoryPacksData/Paths" append="Last"><Item>dlcpacks:/vremastered/</Item></add>
+        <add xpath="/SMandatoryPacksData/Paths" append="Last"><Item>dlcpacks:/forest_n/</Item></add>
+        <add xpath="/SMandatoryPacksData/Paths" append="Last"><Item>dlcpacks:/forest_s/</Item></add>
+      </xml>
+    </archive>
+  </content>
+</package>
