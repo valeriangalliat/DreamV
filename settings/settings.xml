@@ -25,7 +25,7 @@
     <Shadow_SoftShadows value="1" />
     <UltraShadows_Enabled value="false" />
     <Shadow_ParticleShadows value="false" />
-    <Shadow_Distance value="1.000000" />
+    <Shadow_Distance value="2.000000" />
     <Shadow_LongShadows value="true" />
     <Shadow_SplitZStart value="0.930000" />
     <Shadow_SplitZEnd value="0.890000" />
