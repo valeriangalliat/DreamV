@@ -13,6 +13,7 @@ all: downloads/ScriptHookV \
 	$(SCRIPT_DLLS) \
 	downloads/RageOpenV \
 	downloads/SkipIntro \
+	downloads/GameplayFixesV \
 	downloads/EnhancedNativeTrainer \
 	downloads/InversePower \
 	downloads/All-MP-Vehicles-in-SP \
@@ -30,7 +31,7 @@ all: downloads/ScriptHookV \
 	underwater-perf-fix/Underwater-Perf-Fix.oiv
 
 .PHONY: install
-install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles ammunation persistence3 blip-limit-fix parkouriv collectibles-on-map oiv
+install: scripthookv shvdn rageopenv skipintro gameplayfixesv ent inversepower all-mp-vehicles ammunation persistence3 blip-limit-fix parkouriv collectibles-on-map oiv
 
 # Script / ASI {{{
 # ================
@@ -90,6 +91,19 @@ skipintro: downloads/SkipIntro
 downloads/SkipIntro:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/skip-intro-legal-messages-service-upload/f6e350-SkipIntro.zip -o $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
+
+.PHONY: gameplayfixesv
+gameplayfixesv: downloads/GameplayFixesV
+	sed -E 's/^(DisableAssistedMovement|HideMinimapFog|MinimapSpeedometer|MergeHealthAndArmour|DisableWrithe|DisableHurt|DisableShootFromGround) = true/\1 = false/' \
+		$</GameplayFixesV.ini > "$(GAME)/GameplayFixesV.ini"
+	cp $</GameplayFixesV.asi "$(GAME)/"
+
+downloads/GameplayFixesV:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/gameplayfixesv/4d7712-GameplayFixesV-v3.4.zip -o $@.zip
 	unar -q -f -D -nq -o $@.tmp $@.zip
 	mv $@.tmp $@
 	rm $@.zip
