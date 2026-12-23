@@ -25,7 +25,8 @@ all: downloads/ScriptHookV \
 	drivev-optional-ai/DriveV-Optional-AI.oiv \
 	drivev-bike-tc/DriveV-BikeTC.oiv \
 	downloads/VRemastered \
-	downloads/ForestsOfSA
+	downloads/ForestsOfSA \
+	vegetation/Vegetation-DLC.oiv
 
 .PHONY: install
 install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles ammunation persistence3 blip-limit-fix parkouriv collectibles-on-map oiv
@@ -44,7 +45,9 @@ scripthookv: downloads/ScriptHookV
 downloads/ScriptHookV:
 	mkdir -p downloads
 	curl -fsSL -e https://www.dev-c.com/gtav/scripthookv/ https://www.dev-c.com/files/ScriptHookV_3889.0_1158.13.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 .PHONY: shvdn
 shvdn: downloads/ScriptHookVDotNet
@@ -64,7 +67,9 @@ shvdn: downloads/ScriptHookVDotNet
 downloads/ScriptHookVDotNet:
 	mkdir -p downloads
 	curl -fsSL https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases/download/v3.7.0-nightly.220/ScriptHookVDotNet-v3.7.0-nightly.220.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 .PHONY: rageopenv
 rageopenv: downloads/RageOpenV
@@ -73,7 +78,9 @@ rageopenv: downloads/RageOpenV
 downloads/RageOpenV:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/rageopenv/01f55f-RageOpenV.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 .PHONY: skipintro
 skipintro: downloads/SkipIntro
@@ -82,7 +89,9 @@ skipintro: downloads/SkipIntro
 downloads/SkipIntro:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/skip-intro-legal-messages-service-upload/f6e350-SkipIntro.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 .PHONY: ent
 ent: downloads/EnhancedNativeTrainer ent-db
@@ -116,7 +125,9 @@ ent-db:
 downloads/EnhancedNativeTrainer:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/enhanced-native-trainer-zemanez-and-others/2dd841-EnhancedNativeTrainer-58.0-hotfix%201.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 .PHONY: inversepower
 inversepower: downloads/InversePower
@@ -128,7 +139,9 @@ inversepower: downloads/InversePower
 downloads/InversePower:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/inversepower/cae8c0-InversePower_Release-2.0.0.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 .PHONY: all-mp-vehicles
 all-mp-vehicles: downloads/All-MP-Vehicles-in-SP
@@ -141,7 +154,9 @@ all-mp-vehicles: downloads/All-MP-Vehicles-in-SP
 downloads/All-MP-Vehicles-in-SP:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/all-mp-vehicles-in-sp/a7e45e-All-MP-Vehicles-in-SP-4.0.1.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 $(SHVDN3): | downloads/ScriptHookVDotNet
 	test -f $@
@@ -176,7 +191,9 @@ persistence3: downloads/Persistence3 persistence3-blips/Persistence3Blips.dll
 downloads/Persistence3:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/persistence3/fb206b-Persistence3%201.1.2.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 .PHONY: blip-limit-fix
 blip-limit-fix: downloads/BlipLimitFix
@@ -185,7 +202,9 @@ blip-limit-fix: downloads/BlipLimitFix
 downloads/BlipLimitFix:
 	mkdir -p downloads
 	curl -fsSL https://github.com/rootBrz/gtav-blip-limit-fix/releases/download/v1.4.2/BlipLimitFix-Enhanced.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 .PHONY: parkouriv
 parkouriv: downloads/ParkourIV
@@ -195,7 +214,9 @@ parkouriv: downloads/ParkourIV
 downloads/ParkourIV:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/parkouriv/cfabbf-Parkour%20IV%201.1.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 .PHONY: collectibles-on-map
 collectibles-on-map: downloads/CollectiblesOnMap
@@ -204,7 +225,9 @@ collectibles-on-map: downloads/CollectiblesOnMap
 downloads/CollectiblesOnMap:
 	mkdir -p downloads
 	curl -fsSL https://github.com/rootBrz/collectibles-on-map-gta-5/releases/download/v1.1/Release.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 # }}}
 
@@ -221,76 +244,67 @@ oiv: vegetation nve
 # oiv: visualv vegetation
 
 # Razed's November 2026 Legacy single-player release.
-downloads/NVE.zip:
+downloads/NVE:
 	mkdir -p downloads
-	curl -fSL --retry 3 -C - 'https://pixeldrain.com/api/filesystem/Pb2K8FjB/NaturalVision%20Evolved%20-%20Single%20Player%20Package.zip?download' -o $@.part
-	mv $@.part $@
-
-downloads/NVEClassic.zip:
-	mkdir -p downloads
-	curl -fSL --retry 3 -C - 'https://pixeldrain.com/api/filesystem/Pb2K8FjB/NaturalVision%20Evolved%20-%20Classic%20Edition%20-%20Single%20Player%20Package.zip?download' -o $@.part
-	mv $@.part $@
-
-nve/NVE-Clouds.oiv: downloads/NVE.zip downloads/NVEClassic.zip nve/clouds.py nve/assembly.xml
-	python3 -B nve/clouds.py $< downloads/NVEClassic.zip $@.tmp
+	test -f $@.zip || (curl -fSL --retry 3 -C - 'https://pixeldrain.com/api/filesystem/Pb2K8FjB/NaturalVision%20Evolved%20-%20Single%20Player%20Package.zip?download' -o $@.zip.part && mv $@.zip.part $@.zip)
+	unzip -oq $@.zip -d $@.tmp
 	mv $@.tmp $@
+	rm $@.zip
 
-# Extract one package at a time to limit disk usage.
-define install-nve
-	unzip -oq downloads/NVE.zip "$(1)" -d downloads/NVE
-	$(OIV) "Z:$(CURDIR)/downloads/NVE/$(1)"
-	rm "downloads/NVE/$(1)"
-endef
+downloads/NVEClassic:
+	mkdir -p downloads
+	test -f $@.zip || (curl -fSL --retry 3 -C - 'https://pixeldrain.com/api/filesystem/Pb2K8FjB/NaturalVision%20Evolved%20-%20Classic%20Edition%20-%20Single%20Player%20Package.zip?download' -o $@.zip.part && mv $@.zip.part $@.zip)
+	unzip -oq $@.zip -d $@.tmp
+	mv $@.tmp $@
+	rm $@.zip
 
-define install-nve-weapons
-	$(call install-nve,Optional Add-Ons/4. High-Quality Weapon Decals/INSTALL - High-Quality Weapon Decals.oiv)
-	$(call install-nve,Optional Add-Ons/5. NaturalVision Sounds Pack/INSTALL - NaturalVision Sounds Pack.oiv)
-endef
+nve/NVE-Clouds.oiv: downloads/NVE downloads/NVEClassic nve/clouds.py nve/assembly.xml
+	python3 -B nve/clouds.py "$</1. NaturalVision Installer - PART ONE.oiv" "downloads/NVEClassic/NaturalVision Classic - Installer.oiv" $@.tmp
+	mv $@.tmp $@
 
 .PHONY: nve nve-weapons
 nve: downloads/OIVPackageInstaller nve/NVE-Clouds.oiv
-	$(call install-nve,1. NaturalVision Installer - PART ONE.oiv)
-	$(call install-nve,2. NaturalVision Installer - PART TWO.oiv)
-	$(call install-nve,3. NaturalVision Installer - PART THREE.oiv)
+	$(OIV) "Z:$(CURDIR)/downloads/NVE/1. NaturalVision Installer - PART ONE.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/NVE/2. NaturalVision Installer - PART TWO.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/NVE/3. NaturalVision Installer - PART THREE.oiv"
 	$(OIV) "Z:$(CURDIR)/nve/NVE-Clouds.oiv"
-	$(call install-nve,Optional Add-Ons/3. Parallax Roads and Pavement Overhaul/INSTALL - Parallax Roads and Pavement Overhaul.oiv)
-	$(call install-nve,Optional Add-Ons/6. Extra Vegetation (Heavy)/INSTALL - Extra Vegetation.oiv)
-	$(install-nve-weapons)
+	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/3. Parallax Roads and Pavement Overhaul/INSTALL - Parallax Roads and Pavement Overhaul.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/6. Extra Vegetation (Heavy)/INSTALL - Extra Vegetation.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/4. High-Quality Weapon Decals/INSTALL - High-Quality Weapon Decals.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/5. NaturalVision Sounds Pack/INSTALL - NaturalVision Sounds Pack.oiv"
 
-nve-weapons: downloads/OIVPackageInstaller downloads/NVE.zip
+nve-weapons: downloads/OIVPackageInstaller downloads/NVE
 	test -f "$(GAME)/mods/update/x64/dlcpacks/NVE/dlc.rpf"
-	$(install-nve-weapons)
+	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/4. High-Quality Weapon Decals/INSTALL - High-Quality Weapon Decals.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/5. NaturalVision Sounds Pack/INSTALL - NaturalVision Sounds Pack.oiv"
 
 # Install sequentially because all three packages modify dlclist.xml.
 .PHONY: vegetation
-vegetation: downloads/OIVPackageInstaller downloads/VRemastered downloads/ForestsOfSA downloads/Vegetation-DLC.oiv $(SHVDN3)
+vegetation: downloads/OIVPackageInstaller downloads/VRemastered downloads/ForestsOfSA vegetation/Vegetation-DLC.oiv $(SHVDN3)
 	$(OIV) "Z:$(CURDIR)/downloads/VRemastered/GTA V Remastered Enhanced v5.6.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/ForestsOfSA/Forests of San Andreas (North) Revised v5.7.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/ForestsOfSA/Forests of San Andreas (South) Revised v5.7.oiv"
-	$(OIV) "Z:$(CURDIR)/downloads/Vegetation-DLC.oiv"
+	$(OIV) "Z:$(CURDIR)/vegetation/Vegetation-DLC.oiv"
 	$(CSC) -out:"$(GAME_WIN)\scripts\FoSAShelter.dll" "$(GAME_WIN)\scripts\FoSAShelter.3.cs"
 	rm "$(GAME)/scripts/FoSAShelter.3.cs"
 
 # CodeWalker applies adds before removes in the upstream XML, deleting the new entries.
-downloads/Vegetation-DLC.oiv: vegetation/assembly.xml
-	mkdir -p downloads
+vegetation/Vegetation-DLC.oiv: vegetation/assembly.xml
 	zip -qj $@ $<
 
-downloads/VRemastered: downloads/VRemastered.zip
-	unzip -joq "$<" 'GTA V Legacy/*v5.*.oiv' -d "$@"
-
-downloads/VRemastered.zip:
+downloads/VRemastered:
 	mkdir -p downloads
-	curl -fsSL https://files.gta5-mods.com/uploads/gta-v-remastered-enhanced/58b535-GTA%20V%20Remastered%20Enhanced%20v6.0-SP.zip -o $@.tmp
+	curl -fsSL https://files.gta5-mods.com/uploads/gta-v-remastered-enhanced/58b535-GTA%20V%20Remastered%20Enhanced%20v6.0-SP.zip -o $@.zip
+	unzip -joq $@.zip 'GTA V Legacy/*v5.*.oiv' -d $@.tmp
 	mv $@.tmp $@
+	rm $@.zip
 
-downloads/ForestsOfSA: downloads/ForestsOfSA.zip
-	unzip -joq "$<" 'GTA V Legacy/*v5.*.oiv' -d "$@"
-
-downloads/ForestsOfSA.zip:
+downloads/ForestsOfSA:
 	mkdir -p downloads
-	curl -fsSL https://files.gta5-mods.com/uploads/forests-of-san-andreas-revised/9f30c4-Forests%20of%20San%20Andreas%20Revised%20v6.0-SP.zip -o $@.tmp
+	curl -fsSL https://files.gta5-mods.com/uploads/forests-of-san-andreas-revised/9f30c4-Forests%20of%20San%20Andreas%20Revised%20v6.0-SP.zip -o $@.zip
+	unzip -joq $@.zip 'GTA V Legacy/*v5.*.oiv' -d $@.tmp
 	mv $@.tmp $@
+	rm $@.zip
 
 # The entire mods directory belongs to this setup. Review loose files on OIV upgrades.
 # ScriptHookV also installs dinput8.dll, so keep it for independently installed ASIs.
@@ -324,12 +338,16 @@ visualv: downloads/OIVPackageInstaller downloads/VisualV
 downloads/OIVPackageInstaller:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/oiv-package-installer/37bcff-OIVPackageInstaller.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 downloads/DriveV:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/drive-v-realistic-driving-car-handling/6b9a30-DriveV%207.5.zip -o $@.zip
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 drivev-optional-ai/DriveV-Optional-AI.oiv: downloads/DriveV drivev-optional-ai/assembly.xml
 	rm -rf $@ $@.tmp && mkdir -p $@.tmp/content
@@ -344,6 +362,8 @@ drivev-bike-tc/DriveV-BikeTC.oiv: downloads/DriveV drivev-bike-tc/patch.py drive
 downloads/VisualV:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/visualv/e3b71c-VisualV%201.0.630.7z -o $@.7z
-	mkdir -p $@ && unar -q -f -D -nq -o $@ $@.7z
+	unar -q -f -D -nq -o $@.tmp $@.7z
+	mv $@.tmp $@
+	rm $@.7z
 
 # }}}

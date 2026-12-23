@@ -2,7 +2,7 @@
 
 ## Native clouds
 
-Run `make nve/NVE-Clouds.oiv` from the project root to build the patch without installing it. Make downloads the November 2026 single-player archives if missing. You can also save the official ZIPs at these paths.
+Run `make nve/NVE-Clouds.oiv` from the project root to build the patch without installing it. Make extracts the November 2026 single-player packages into `downloads/NVE/` and `downloads/NVEClassic/`. It removes each ZIP after extraction. To use existing downloads, place the official ZIPs here before running Make.
 
 - `downloads/NVE.zip` — full edition (~15.9 GB)
 - `downloads/NVEClassic.zip` — Classic Edition (~585 MB)
@@ -11,7 +11,7 @@ Run `make nve/NVE-Clouds.oiv` from the project root to build the patch without i
 
 ## Install
 
-Close GTA V first. The Makefile uses `unzip` to extract one OIV at a time. Leave room for the game’s modded archives.
+Close GTA V first. Allow about 32 GB for the initial download and extraction. The extracted packages take about 16.5 GB afterward. Leave additional room for the game’s modded archives.
 
 - `make nve` installs the three November 2026 NVE packages, the native cloud patch, Parallax Roads and Pavement, Extra Vegetation (Heavy), High-Quality Weapon Decals and the NaturalVision Sounds Pack.
 - `make nve-weapons` adds just the weapon textures and sounds to an existing NVE installation. The standard sound pack changes weapon sounds, sirens and some vehicle audio.

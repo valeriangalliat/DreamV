@@ -68,6 +68,4 @@ def build(full, classic, output):
 
 if __name__ == "__main__":
     with ZipFile(sys.argv[1]) as full, ZipFile(sys.argv[2]) as classic:
-        with full.open("1. NaturalVision Installer - PART ONE.oiv") as base, classic.open("NaturalVision Classic - Installer.oiv") as native:
-            with ZipFile(base) as regular, ZipFile(native) as fallback:
-                build(regular, fallback, sys.argv[3])
+        build(full, classic, sys.argv[3])

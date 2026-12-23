@@ -17,6 +17,8 @@ make oiv-uninstall  # Deletes the entire mods/ directory and known OIV extras
 make oiv            # Install the selected OIV setup
 ```
 
+Make keeps extracted mods in `downloads/` and removes each archive after successful extraction. Leave those directories unchanged so you can reinstall and rebuild patches offline. To refresh a mod, remove its directory and run `make` again. If extraction stops midway, rerun Make. The two NVE packages reuse their saved ZIPs. Smaller mods download again.
+
 Close GTA V before changing OIVs. Installs use CodeWalker’s `--skip_backup`. To rebuild, run `make oiv-uninstall && make oiv`. Move any manually installed content out of `mods/` first. Cleanup preserves separately installed scripts and ASIs, including ScriptHookV’s `dinput8.dll`. It leaves old CodeWalker backups in place and cannot restore overwritten files.
 
 Make uses the .NET Framework compiler (`csc.exe`) in the existing `Grand Theft Auto V` CrossOver bottle to compile the scripts against the pinned ScriptHookVDotNet 3 nightly. Make recompiles each local script when the source or ScriptHookVDotNet3.dll changes.
