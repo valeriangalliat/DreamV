@@ -11,7 +11,7 @@ Run `make nve/NVE-Clouds.oiv` from the project root to build the patch without i
 
 ## Install
 
-Close GTA V first. The Makefile uses `unzip` to extract one OIV at a time. Leave room for the game’s modded archives and CodeWalker backups.
+Close GTA V first. The Makefile uses `unzip` to extract one OIV at a time. Leave room for the game’s modded archives.
 
 - `make nve` installs the three November 2026 NVE packages, the native cloud patch, Parallax Roads and Pavement, Extra Vegetation (Heavy), High-Quality Weapon Decals and the NaturalVision Sounds Pack.
 - `make nve-weapons` adds just the weapon textures and sounds to an existing NVE installation. The standard sound pack changes weapon sounds, sirens and some vehicle audio.

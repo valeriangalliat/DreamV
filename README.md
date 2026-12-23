@@ -13,12 +13,13 @@ make install
 
 # Manage OIV packages separately
 make vegetation  # Install only Remastered and Forests of San Andreas (North and South)
-make oiv-list
-make oiv-uninstall
-make oiv
+make oiv-uninstall  # Deletes the entire mods/ directory and known OIV extras
+make oiv            # Install the selected OIV setup
 ```
 
-Make uses the .NET Framework compiler (`csc.exe`) in the existing `Grand Theft Auto V` CrossOver bottle to compile both scripts against the pinned ScriptHookVDotNet 3 nightly. Each DLL sits beside its source. Make recompiles it when the source or ScriptHookVDotNet3.dll changes.
+Close GTA V before changing OIVs. Installs use CodeWalker’s `--skip_backup`. To rebuild, run `make oiv-uninstall && make oiv`. Move any manually installed content out of `mods/` first. Cleanup preserves separately installed scripts and ASIs, including ScriptHookV’s `dinput8.dll`. It leaves old CodeWalker backups in place and cannot restore overwritten files.
+
+Make uses the .NET Framework compiler (`csc.exe`) in the existing `Grand Theft Auto V` CrossOver bottle to compile the scripts against the pinned ScriptHookVDotNet 3 nightly. Make recompiles each local script when the source or ScriptHookVDotNet3.dll changes.
 
 After editing a script, run `make ammunation` or `make persistence3` to build and install it. Press `]` in Story Mode to reload all .NET scripts.
 
@@ -33,6 +34,7 @@ The default Legacy setup installs V Remastered and both Forests of San Andreas p
 
 ## Custom patches & scripts
 
+- The Forests of San Andreas South installer includes a script that teleports the player through the shelter entrance and exit on foot. After installing the original South OIV, Make compiles the installed source into `FoSAShelter.dll` and removes the source on success.
 - [Vegetation DLC registration](vegetation/assembly.xml) runs last in `make vegetation`. The 6.0-SP downloads include Legacy OIVs for [Remastered 5.6](https://www.gta5-mods.com/maps/gta-v-remastered-enhanced) and [Forests 5.7](https://www.gta5-mods.com/maps/forests-of-san-andreas-revised). CodeWalker processes their XML additions before removals, so the final package restores all three DLC entries. Run the full target with the game closed.
 - [drivev-optional-ai](drivev-optional-ai/README.md) — wraps Drive V's optional AI `vehicleaihandlinginfo.meta` for OIV Installer
 - [drivev-bike-tc](drivev-bike-tc/README.md) — re-enables motorcycle traction control on top of Drive V

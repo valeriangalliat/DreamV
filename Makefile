@@ -5,7 +5,7 @@ GAME_WIN ?= C:\Program Files\Rockstar Games\Grand Theft Auto V Legacy
 WINE     ?= /Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine
 SHVDN3   := downloads/ScriptHookVDotNet/ScriptHookVDotNet3.dll
 SCRIPT_DLLS := ammunation/AmmuNation.dll persistence3-blips/Persistence3Blips.dll
-OIV      := "$(WINE)" --bottle "$(BOTTLE)" downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe --game "$(GAME_WIN)"
+OIV      := "$(WINE)" --bottle "$(BOTTLE)" downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe --game "$(GAME_WIN)" --force --skip_backup --install
 
 .PHONY: all
 all: downloads/ScriptHookV \
@@ -149,10 +149,11 @@ $(SHVDN3): | downloads/ScriptHookVDotNet
 ammunation/AmmuNation.dll: ammunation/AmmuNation.3.cs
 persistence3-blips/Persistence3Blips.dll: persistence3-blips/Persistence3Blips.cs
 
+CSC := "$(WINE)" --bottle "$(BOTTLE)" "C:\windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" \
+	-nologo -target:library -optimize+ -r:System.Windows.Forms.dll -r:$(SHVDN3)
+
 $(SCRIPT_DLLS): $(SHVDN3)
-	"$(WINE)" --bottle "$(BOTTLE)" \
-		"C:\windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" \
-		-nologo -target:library -optimize+ -r:System.Windows.Forms.dll -r:$(SHVDN3) -out:$@ $(filter %.cs,$^)
+	$(CSC) -out:$@ $(filter %.cs,$^)
 
 .PHONY: ammunation
 ammunation: ammunation/AmmuNation.dll ammunation/AmmuNation.ini
@@ -237,7 +238,7 @@ nve/NVE-Clouds.oiv: downloads/NVE.zip downloads/NVEClassic.zip nve/clouds.py nve
 # Extract one package at a time to limit disk usage.
 define install-nve
 	unzip -oq downloads/NVE.zip "$(1)" -d downloads/NVE
-	$(OIV) --force --install "Z:$(CURDIR)/downloads/NVE/$(1)"
+	$(OIV) "Z:$(CURDIR)/downloads/NVE/$(1)"
 	rm "downloads/NVE/$(1)"
 endef
 
@@ -251,7 +252,7 @@ nve: downloads/OIVPackageInstaller nve/NVE-Clouds.oiv
 	$(call install-nve,1. NaturalVision Installer - PART ONE.oiv)
 	$(call install-nve,2. NaturalVision Installer - PART TWO.oiv)
 	$(call install-nve,3. NaturalVision Installer - PART THREE.oiv)
-	$(OIV) --force --install "Z:$(CURDIR)/nve/NVE-Clouds.oiv"
+	$(OIV) "Z:$(CURDIR)/nve/NVE-Clouds.oiv"
 	$(call install-nve,Optional Add-Ons/3. Parallax Roads and Pavement Overhaul/INSTALL - Parallax Roads and Pavement Overhaul.oiv)
 	$(call install-nve,Optional Add-Ons/6. Extra Vegetation (Heavy)/INSTALL - Extra Vegetation.oiv)
 	$(install-nve-weapons)
@@ -262,11 +263,13 @@ nve-weapons: downloads/OIVPackageInstaller downloads/NVE.zip
 
 # Install sequentially because all three packages modify dlclist.xml.
 .PHONY: vegetation
-vegetation: downloads/OIVPackageInstaller downloads/VRemastered downloads/ForestsOfSA downloads/Vegetation-DLC.oiv
-	$(OIV) --force --install "Z:$(PWD)/downloads/VRemastered/GTA V Remastered Enhanced v5.6.oiv"
-	$(OIV) --force --install "Z:$(PWD)/downloads/ForestsOfSA/Forests of San Andreas (North) Revised v5.7.oiv"
-	$(OIV) --force --install "Z:$(PWD)/downloads/ForestsOfSA/Forests of San Andreas (South) Revised v5.7.oiv"
-	$(OIV) --force --install "Z:$(PWD)/downloads/Vegetation-DLC.oiv"
+vegetation: downloads/OIVPackageInstaller downloads/VRemastered downloads/ForestsOfSA downloads/Vegetation-DLC.oiv $(SHVDN3)
+	$(OIV) "Z:$(CURDIR)/downloads/VRemastered/GTA V Remastered Enhanced v5.6.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/ForestsOfSA/Forests of San Andreas (North) Revised v5.7.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/ForestsOfSA/Forests of San Andreas (South) Revised v5.7.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/Vegetation-DLC.oiv"
+	$(CSC) -out:"$(GAME_WIN)\scripts\FoSAShelter.dll" "$(GAME_WIN)\scripts\FoSAShelter.3.cs"
+	rm "$(GAME)/scripts/FoSAShelter.3.cs"
 
 # CodeWalker applies adds before removes in the upstream XML, deleting the new entries.
 downloads/Vegetation-DLC.oiv: vegetation/assembly.xml
@@ -289,31 +292,34 @@ downloads/ForestsOfSA.zip:
 	curl -fsSL https://files.gta5-mods.com/uploads/forests-of-san-andreas-revised/9f30c4-Forests%20of%20San%20Andreas%20Revised%20v6.0-SP.zip -o $@.tmp
 	mv $@.tmp $@
 
-.PHONY: oiv-list
-oiv-list: downloads/OIVPackageInstaller
-	$(OIV) --list
-
+# The entire mods directory belongs to this setup. Review loose files on OIV upgrades.
+# ScriptHookV also installs dinput8.dll, so keep it for independently installed ASIs.
 .PHONY: oiv-uninstall
-oiv-uninstall: downloads/OIVPackageInstaller
-	ls -1t "$(GAME)/OIV_CW_Uninstall_Data" 2>/dev/null | sed 's/_[0-9]\{8\}_[0-9]\{6\}$$//' | while IFS= read -r pkg; do \
-		$(OIV) --uninstall "$$pkg"; \
-	done
+oiv-uninstall:
+	cd "$(GAME)" && test -f GTA5.exe && test -f update/update.rpf && \
+		test ! -L scripts && test ! -L NVE && test ! -L NVE/Libraries && \
+		test ! -L NVE/Libraries/DLSS && test ! -L NVE/Libraries/XeSS && \
+		rm -rf mods && \
+		rm -f scripts/FoSAShelter.3.cs scripts/FoSAShelter.dll \
+			GTAV.HeapAdjuster.asi NVE.asi NVE.bin nvngx_dlss.dll D3D12Core.dll amd_fidelityfx_dx12.dll \
+			NVE/Libraries/DLSS/nvngx_dlssg.dll NVE/Libraries/XeSS/libxess_fg.dll NVE/Libraries/XeSS/libxell.dll \
+			"GTAV - RPH Launcher - RSG Version.bat" "GTAV - RPH Launcher - STEAM Version.bat"
 
 .PHONY: drivev
 drivev: downloads/OIVPackageInstaller downloads/DriveV
-	$(OIV) --force --install "Z:$(PWD)/downloads/DriveV/Install.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/DriveV/Install.oiv"
 
 .PHONY: drivev-optional-ai
 drivev-optional-ai: drivev-optional-ai/DriveV-Optional-AI.oiv downloads/OIVPackageInstaller
-	$(OIV) --force --install "Z:$(PWD)/$<"
+	$(OIV) "Z:$(CURDIR)/$<"
 
 .PHONY: drivev-bike-tc
 drivev-bike-tc: drivev-bike-tc/DriveV-BikeTC.oiv downloads/OIVPackageInstaller
-	$(OIV) --force --install "Z:$(PWD)/$<"
+	$(OIV) "Z:$(CURDIR)/$<"
 
 .PHONY: visualv
 visualv: downloads/OIVPackageInstaller downloads/VisualV
-	$(OIV) --force --install "Z:$(PWD)/downloads/VisualV/installation via modPackage/VisualV.oiv"
+	$(OIV) "Z:$(CURDIR)/downloads/VisualV/installation via modPackage/VisualV.oiv"
 
 downloads/OIVPackageInstaller:
 	mkdir -p downloads
