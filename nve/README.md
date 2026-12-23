@@ -22,4 +22,4 @@ The [graphics settings](../settings/settings.xml) use native 4K fullscreen with 
 
 - **ReShade** — Volumetric clouds worked under CrossOver, but frame rates dropped to about 7 FPS in testing. This setup uses native clouds instead.
 - **Fullscreen** — In borderless windowed mode, GTA V immediately takes focus back after Alt+Tab and traps the cursor.
-- **Shadow Quality** — Testing Normal to see if it reduces severe underwater lag in certain lighting conditions.
+- **Underwater performance** — `make nve` finishes with the [underwater fix](../README.md#underwater-performance).

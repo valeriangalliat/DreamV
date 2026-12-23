@@ -34,6 +34,14 @@ The default Legacy setup installs V Remastered and both Forests of San Andreas p
 - `make nve-weapons` installs only the weapon decals and sound pack.
 - For a fresh VisualV install, comment out the NVE pair of `all` and `oiv` lines in the Makefile and uncomment the VisualV pair. Both include Remastered and Forests.
 
+### Underwater performance
+
+On an M1 Pro at 4K with CrossOver 26.3 and DXMT, deep water could drop the pause menu to about 1 FPS. Raising `bokeh.cocThreshold` from `0.1` to `1000.0` fixed the slowdown in NVE while retaining Very High Post FX, depth of field and the underwater light effects. The threshold applies globally and can suppress out-of-focus highlights, though we saw no visual difference in testing.
+
+PC players have [reported similar underwater FPS drops since 2015](https://steamcommunity.com/app/271590/discussions/0/613957600529121417/). The fix remains unverified on native Windows.
+
+With GTA closed, run `make underwater-perf-fix` after installing or replacing a graphics mod. Both `make nve` and `make visualv` run it automatically. The [OIV patch](underwater-perf-fix/assembly.xml) replaces the line starting with `bokeh.cocThreshold` in the installed `common/data/visualsettings.dat`. It requires no extra plugin. To undo, restore that line from your graphics mod (stock, VisualV and NVE use `0.1`).
+
 ## Custom patches & scripts
 
 - The Forests of San Andreas South installer includes a script that teleports the player through the shelter entrance and exit on foot. After installing the original South OIV, Make compiles the installed source into `FoSAShelter.dll` and removes the source on success.

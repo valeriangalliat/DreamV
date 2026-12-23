@@ -26,7 +26,8 @@ all: downloads/ScriptHookV \
 	drivev-bike-tc/DriveV-BikeTC.oiv \
 	downloads/VRemastered \
 	downloads/ForestsOfSA \
-	vegetation/Vegetation-DLC.oiv
+	vegetation/Vegetation-DLC.oiv \
+	underwater-perf-fix/Underwater-Perf-Fix.oiv
 
 .PHONY: install
 install: scripthookv shvdn rageopenv skipintro ent inversepower all-mp-vehicles ammunation persistence3 blip-limit-fix parkouriv collectibles-on-map oiv
@@ -243,6 +244,13 @@ oiv: vegetation nve drivev-nve
 # all: downloads/VisualV
 # oiv: visualv vegetation
 
+.PHONY: underwater-perf-fix
+underwater-perf-fix: underwater-perf-fix/Underwater-Perf-Fix.oiv downloads/OIVPackageInstaller
+	$(OIV) "Z:$(CURDIR)/$<"
+
+underwater-perf-fix/Underwater-Perf-Fix.oiv: underwater-perf-fix/assembly.xml
+	zip -qj $@ $<
+
 # Razed's November 2026 Legacy single-player release.
 downloads/NVE:
 	mkdir -p downloads
@@ -281,6 +289,7 @@ nve: downloads/OIVPackageInstaller nve/NVE-Clouds.oiv
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/6. Extra Vegetation (Heavy)/INSTALL - Extra Vegetation.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/4. High-Quality Weapon Decals/INSTALL - High-Quality Weapon Decals.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/5. NaturalVision Sounds Pack/INSTALL - NaturalVision Sounds Pack.oiv"
+	$(MAKE) underwater-perf-fix
 
 nve-weapons: downloads/OIVPackageInstaller downloads/NVE
 	test -f "$(GAME)/mods/update/x64/dlcpacks/NVE/dlc.rpf"
@@ -343,6 +352,7 @@ drivev-bike-tc: drivev-bike-tc/DriveV-BikeTC.oiv downloads/OIVPackageInstaller
 .PHONY: visualv
 visualv: downloads/OIVPackageInstaller downloads/VisualV
 	$(OIV) "Z:$(CURDIR)/downloads/VisualV/installation via modPackage/VisualV.oiv"
+	$(MAKE) underwater-perf-fix
 
 downloads/OIVPackageInstaller:
 	mkdir -p downloads

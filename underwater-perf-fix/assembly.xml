@@ -1,0 +1,15 @@
+<package version="2.2" id="{AC19624E-6A5C-40D9-B10F-B2FFCE44B0EC}" target="Five">
+  <metadata>
+    <name>Underwater bokeh threshold</name>
+    <version><major>1</major><minor>0</minor></version>
+    <author><displayName>Local</displayName></author>
+    <description>Adjust the installed visualsettings.dat bokeh threshold.</description>
+  </metadata>
+  <content>
+    <archive path="update/update.rpf" createIfNotExist="False" type="RPF7">
+      <text path="common/data/visualsettings.dat" createIfNotExist="False">
+        <replace line="bokeh.cocThreshold" condition="StartWith">bokeh.cocThreshold&#9;1000.0</replace>
+      </text>
+    </archive>
+  </content>
+</package>

@@ -8,7 +8,7 @@
     <LodScale value="1.000000" />
     <PedLodBias value="0.000000" />
     <VehicleLodBias value="0.000000" />
-    <ShadowQuality value="1" />
+    <ShadowQuality value="3" />
     <ReflectionQuality value="2" />
     <ReflectionMSAA value="0" />
     <SSAO value="2" />
