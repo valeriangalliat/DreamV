@@ -24,7 +24,6 @@ all: downloads/ScriptHookV \
 	downloads/DriveV \
 	drivev-optional-ai/DriveV-Optional-AI.oiv \
 	drivev-bike-tc/DriveV-BikeTC.oiv \
-	downloads/VisualV \
 	downloads/VRemastered \
 	downloads/ForestsOfSA
 
@@ -212,7 +211,54 @@ downloads/CollectiblesOnMap:
 # =======
 
 .PHONY: oiv
-oiv: drivev drivev-optional-ai drivev-bike-tc visualv vegetation
+oiv: drivev drivev-optional-ai drivev-bike-tc
+
+# For a clean VisualV install, swap the two pairs below.
+all: nve/NVE-Clouds.oiv
+oiv: vegetation nve
+# all: downloads/VisualV
+# oiv: visualv vegetation
+
+# Razed's November 2026 Legacy single-player release.
+downloads/NVE.zip:
+	mkdir -p downloads
+	curl -fSL --retry 3 -C - 'https://pixeldrain.com/api/filesystem/Pb2K8FjB/NaturalVision%20Evolved%20-%20Single%20Player%20Package.zip?download' -o $@.part
+	mv $@.part $@
+
+downloads/NVEClassic.zip:
+	mkdir -p downloads
+	curl -fSL --retry 3 -C - 'https://pixeldrain.com/api/filesystem/Pb2K8FjB/NaturalVision%20Evolved%20-%20Classic%20Edition%20-%20Single%20Player%20Package.zip?download' -o $@.part
+	mv $@.part $@
+
+nve/NVE-Clouds.oiv: downloads/NVE.zip downloads/NVEClassic.zip nve/clouds.py nve/assembly.xml
+	python3 -B nve/clouds.py $< downloads/NVEClassic.zip $@.tmp
+	mv $@.tmp $@
+
+# Extract one package at a time to limit disk usage.
+define install-nve
+	unzip -oq downloads/NVE.zip "$(1)" -d downloads/NVE
+	$(OIV) --force --install "Z:$(CURDIR)/downloads/NVE/$(1)"
+	rm "downloads/NVE/$(1)"
+endef
+
+define install-nve-weapons
+	$(call install-nve,Optional Add-Ons/4. High-Quality Weapon Decals/INSTALL - High-Quality Weapon Decals.oiv)
+	$(call install-nve,Optional Add-Ons/5. NaturalVision Sounds Pack/INSTALL - NaturalVision Sounds Pack.oiv)
+endef
+
+.PHONY: nve nve-weapons
+nve: downloads/OIVPackageInstaller nve/NVE-Clouds.oiv
+	$(call install-nve,1. NaturalVision Installer - PART ONE.oiv)
+	$(call install-nve,2. NaturalVision Installer - PART TWO.oiv)
+	$(call install-nve,3. NaturalVision Installer - PART THREE.oiv)
+	$(OIV) --force --install "Z:$(CURDIR)/nve/NVE-Clouds.oiv"
+	$(call install-nve,Optional Add-Ons/3. Parallax Roads and Pavement Overhaul/INSTALL - Parallax Roads and Pavement Overhaul.oiv)
+	$(call install-nve,Optional Add-Ons/6. Extra Vegetation (Heavy)/INSTALL - Extra Vegetation.oiv)
+	$(install-nve-weapons)
+
+nve-weapons: downloads/OIVPackageInstaller downloads/NVE.zip
+	test -f "$(GAME)/mods/update/x64/dlcpacks/NVE/dlc.rpf"
+	$(install-nve-weapons)
 
 # Install sequentially because all three packages modify dlclist.xml.
 .PHONY: vegetation

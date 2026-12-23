@@ -2,10 +2,10 @@
 
 > My GTA V Legacy mod setup.
 
-Requires CrossOver for macOS and `unar` (`brew install unar`).
+Requires CrossOver for macOS, Python 3 and `unar` (`brew install unar`).
 
 ```sh
-# Download & extract all mods/OIVs and build custom OIV patches and script DLLs
+# Download mods and build custom OIV patches and script DLLs
 make
 
 # Install all script/ASI mods (with config tweaks) + OIV packages
@@ -21,6 +21,14 @@ make oiv
 Make uses the .NET Framework compiler (`csc.exe`) in the existing `Grand Theft Auto V` CrossOver bottle to compile both scripts against the pinned ScriptHookVDotNet 3 nightly. Each DLL sits beside its source. Make recompiles it when the source or ScriptHookVDotNet3.dll changes.
 
 After editing a script, run `make ammunation` or `make persistence3` to build and install it. Press `]` in Story Mode to reload all .NET scripts.
+
+## Graphics
+
+The default Legacy setup installs V Remastered and both Forests of San Andreas packs, followed by [NaturalVision Evolved](https://razedmods.com/gtavlegacy) without ReShade. Close GTA V before installing. Use a clean graphics setup when switching overhauls.
+
+- `make nve` installs [NVE with native clouds and optional add-ons](nve/README.md).
+- `make nve-weapons` installs only the weapon decals and sound pack.
+- For a fresh VisualV install, comment out the NVE pair of `all` and `oiv` lines in the Makefile and uncomment the VisualV pair. Both include Remastered and Forests.
 
 ## Custom patches & scripts
 
