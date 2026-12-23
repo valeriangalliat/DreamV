@@ -26,6 +26,7 @@ After editing a script, run `make ammunation` or `make persistence3` to build an
 
 The default Legacy setup installs V Remastered and both Forests of San Andreas packs, followed by [NaturalVision Evolved](https://razedmods.com/gtavlegacy) without ReShade. Close GTA V before installing. Use a clean graphics setup when switching overhauls.
 
+- [Game settings](settings/settings.xml)
 - `make nve` installs [NVE with native clouds and optional add-ons](nve/README.md).
 - `make nve-weapons` installs only the weapon decals and sound pack.
 - For a fresh VisualV install, comment out the NVE pair of `all` and `oiv` lines in the Makefile and uncomment the VisualV pair. Both include Remastered and Forests.

@@ -18,4 +18,7 @@ Close GTA V first. The Makefile uses `unzip` to extract one OIV at a time. Leave
 
 ## CrossOver
 
-The tested CrossOver setup uses DXMT, 3840 × 2160 fullscreen, frame scaling off, depth of field on, motion blur at zero and anti-aliasing off. The build leaves personal graphics settings alone. If switching apps traps the pointer, fully quitting and restarting CrossOver resolved it during testing.
+The [graphics settings](../settings/settings.xml) use native 4K fullscreen with DXMT and FXAA enabled. MSAA and motion blur are off.
+
+- **Fullscreen** — In borderless windowed mode, GTA V immediately takes focus back after Alt+Tab and traps the cursor.
+- **Shadow Quality** — Testing Normal to see if it reduces severe underwater lag in certain lighting conditions.
