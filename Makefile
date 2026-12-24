@@ -234,7 +234,7 @@ downloads/CollectiblesOnMap:
 oiv: drivev drivev-optional-ai drivev-bike-tc
 
 # For a clean VisualV install, swap the two pairs below.
-all: nve-visualv/NVE-VisualV.oiv drivev-nve/DriveV-NVE.oiv
+all: nve-visualv/NVE-VisualV.oiv drivev-nve/DriveV-NVE.oiv vegetation/NVE-Conifers.oiv
 oiv: vegetation nve drivev-nve
 # all: downloads/VisualV
 # oiv: visualv vegetation
@@ -274,8 +274,18 @@ drivev-nve/DriveV-NVE.oiv: downloads/DriveV downloads/NVE drivev-nve/merge.py dr
 drivev-nve: drivev-nve/DriveV-NVE.oiv downloads/OIVPackageInstaller
 	$(OIV) "Z:$(CURDIR)/$<"
 
+vegetation/NVE-Conifers.oiv: downloads/NVE vegetation/conifers.py vegetation/conifers.xml
+	python3 -B vegetation/conifers.py "$</1. NaturalVision Installer - PART ONE.oiv" $@.tmp
+	mv $@.tmp $@
+
+.PHONY: nve-conifers
+nve-conifers: vegetation/NVE-Conifers.oiv downloads/OIVPackageInstaller
+	test -f "$(GAME)/mods/update/x64/dlcpacks/NVE_vegetation/dlc.rpf"
+	$(OIV) "Z:$(CURDIR)/$<"
+	python3 -B vegetation/conifers.py --verify "$(GAME)/mods/update/x64/dlcpacks/NVE_vegetation/dlc.rpf" $<
+
 .PHONY: nve nve-weapons
-nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv
+nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv vegetation/NVE-Conifers.oiv
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/1. NaturalVision Installer - PART ONE.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/2. NaturalVision Installer - PART TWO.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/3. NaturalVision Installer - PART THREE.oiv"
@@ -284,6 +294,7 @@ nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/4. High-Quality Weapon Decals/INSTALL - High-Quality Weapon Decals.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/5. NaturalVision Sounds Pack/INSTALL - NaturalVision Sounds Pack.oiv"
 	$(MAKE) nve-visualv
+	$(MAKE) nve-conifers
 
 nve-weapons: downloads/OIVPackageInstaller downloads/NVE
 	test -f "$(GAME)/mods/update/x64/dlcpacks/NVE/dlc.rpf"

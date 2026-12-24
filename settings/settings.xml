@@ -9,7 +9,7 @@
     <PedLodBias value="0.000000" />
     <VehicleLodBias value="0.000000" />
     <ShadowQuality value="2" />
-    <ReflectionQuality value="2" />
+    <ReflectionQuality value="1" />
     <ReflectionMSAA value="0" />
     <SSAO value="2" />
     <AnisotropicFiltering value="16" />

@@ -11,7 +11,7 @@ It reads selected files from VisualV's installer.
 Installing the full VisualV package afterwards would overwrite the mix.
 
 - `make nve-visualv/NVE-VisualV.oiv` builds the overlay without installing it.
-- `make nve` installs all three parts of NVE, the add-ons and the overlay.
+- `make nve` installs all three parts of NVE, the add-ons, the overlay and the conifer patch.
 - `make nve-visualv` reapplies just the overlay to an existing NVE install.
 - `make oiv` also installs the rest of the repo's OIV setup, including
   vegetation and the [DriveV compatibility patch](../drivev-nve/README.md).
@@ -24,6 +24,25 @@ can be installed separately with `make nve-weapons`.
 Allow about 32 GB for the NVE download and extraction, plus space for the
 installed mods. Make can reuse an existing `downloads/NVE.zip`. Keep
 generated OIVs local.
+
+## Conifer detail distances
+
+NVE’s detailed tree models slowed down daytime driving in the dense forests
+added by Forests of San Andreas. At 75% LOD distances, we saw no noticeable
+loss of detail while driving. Average frame rate rose from 23.79 to 25.28 FPS
+on the same daytime forest route at 4K with ambient occlusion set to Normal.
+
+The [conifer patch](../vegetation/conifers.py) makes 12 NVE pine and cedar
+models switch from high to medium detail and from medium to low detail at
+75% of the original distances. Pine 02 now switches at 37.5 and 90 metres
+instead of 50 and 120. The patch keeps the meshes, textures, tree placements
+and final draw distances intact. Both NVE vegetation packs stay enabled.
+
+`make nve` applies this after the vegetation add-on and verifies the installed
+models. To update just the trees on an existing NVE install, close GTA and
+run `make nve-conifers`. To build without installing, run
+`make vegetation/NVE-Conifers.oiv`. The builder always starts from NVE Part
+One, so repeated installs never compound the reduction.
 
 ## What each mod controls
 
