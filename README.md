@@ -39,6 +39,12 @@ The default Legacy setup is [NVE + VisualV](nve-visualv/README.md) without ReSha
 - `make nve-weapons` installs only the weapon decals and sound pack.
 - For a fresh VisualV install, comment out the NVE pair of `all` and `oiv` lines in the Makefile and uncomment the VisualV pair. Both include Remastered and Forests.
 
+### Rockstar Social Club CPU usage
+
+If `SocialClubHelper.exe` keeps using CPU while the overlay is closed, press **Home** (**Fn + ←** on a MacBook) in GTA V and set **Settings → Overlay Animations** to **Minimal**. If it already shows **Minimal** after a restart, switch to another option and back, then close the overlay.
+
+In our CrossOver test, reapplying **Minimal** dropped the overlay process from 48–72% CPU to below 1%. Forest and city FPS barely changed.
+
 ### Underwater performance
 
 On an M1 Pro at 4K with CrossOver 26.3 and DXMT, deep water could drop the pause menu to about 1 FPS. Raising `bokeh.cocThreshold` from `0.1` to `1000.0` fixed the slowdown in NVE while retaining Very High Post FX, depth of field and the underwater light effects. The threshold applies globally and can suppress out-of-focus highlights, though we saw no visual difference in testing.
