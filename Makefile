@@ -12,14 +12,12 @@ all: downloads/ScriptHookV \
 	downloads/ScriptHookVDotNet \
 	$(SCRIPT_DLLS) \
 	downloads/RageOpenV \
-	downloads/SkipIntro \
 	downloads/GameplayFixesV \
 	downloads/EnhancedNativeTrainer \
 	downloads/InversePower \
 	downloads/All-MP-Vehicles-in-SP \
 	downloads/Persistence3 \
 	downloads/BlipLimitFix \
-	downloads/ParkourIV \
 	downloads/CollectiblesOnMap \
 	downloads/OIVPackageInstaller \
 	downloads/DriveV \
@@ -31,7 +29,7 @@ all: downloads/ScriptHookV \
 	underwater-perf-fix/Underwater-Perf-Fix.oiv
 
 .PHONY: install
-install: scripthookv shvdn rageopenv skipintro gameplayfixesv ent inversepower all-mp-vehicles ammunation persistence3 random-plates blip-limit-fix parkouriv collectibles-on-map oiv
+install: scripthookv shvdn rageopenv gameplayfixesv ent inversepower all-mp-vehicles ammunation persistence3 random-plates blip-limit-fix collectibles-on-map oiv
 
 # Script / ASI {{{
 # ================
@@ -80,17 +78,6 @@ rageopenv: downloads/RageOpenV
 downloads/RageOpenV:
 	mkdir -p downloads
 	curl -fsSL https://files.gta5-mods.com/uploads/rageopenv/01f55f-RageOpenV.zip -o $@.zip
-	unar -q -f -D -nq -o $@.tmp $@.zip
-	mv $@.tmp $@
-	rm $@.zip
-
-.PHONY: skipintro
-skipintro: downloads/SkipIntro
-	cp $</SkipIntro.asi "$(GAME)/"
-
-downloads/SkipIntro:
-	mkdir -p downloads
-	curl -fsSL https://files.gta5-mods.com/uploads/skip-intro-legal-messages-service-upload/f6e350-SkipIntro.zip -o $@.zip
 	unar -q -f -D -nq -o $@.tmp $@.zip
 	mv $@.tmp $@
 	rm $@.zip
@@ -223,18 +210,6 @@ blip-limit-fix: downloads/BlipLimitFix
 downloads/BlipLimitFix:
 	mkdir -p downloads
 	curl -fsSL https://github.com/rootBrz/gtav-blip-limit-fix/releases/download/v1.4.2/BlipLimitFix-Enhanced.zip -o $@.zip
-	unar -q -f -D -nq -o $@.tmp $@.zip
-	mv $@.tmp $@
-	rm $@.zip
-
-.PHONY: parkouriv
-parkouriv: downloads/ParkourIV
-	mkdir -p "$(GAME)/scripts"
-	cp $</ParkourIV.dll $</ParkourIV.ini "$(GAME)/scripts/"
-
-downloads/ParkourIV:
-	mkdir -p downloads
-	curl -fsSL https://files.gta5-mods.com/uploads/parkouriv/cfabbf-Parkour%20IV%201.1.zip -o $@.zip
 	unar -q -f -D -nq -o $@.tmp $@.zip
 	mv $@.tmp $@
 	rm $@.zip
