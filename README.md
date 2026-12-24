@@ -41,9 +41,10 @@ The default Legacy setup is [NVE + VisualV](nve-visualv/README.md) without ReSha
 
 ### Rockstar Social Club CPU usage
 
-If `SocialClubHelper.exe` keeps using CPU while the overlay is closed, press **Home** (**Fn + ←** on a MacBook) in GTA V and set **Settings → Overlay Animations** to **Minimal**. If it already shows **Minimal** after a restart, switch to another option and back, then close the overlay.
+1. **One-time setup.** Press **Home** (**Fn + ←** on a MacBook) in GTA V to open the Social Club overlay. Set **Settings → Overlay Animations** to **Minimal**, then close the overlay.
+2. **After every game restart**, press **Home** to open the overlay and press it again to close it. A Social Club startup bug can keep the saved **Minimal** setting from taking effect until you do this, even though the menu already shows **Minimal**. Leave the setting as is.
 
-In our CrossOver test, reapplying **Minimal** dropped the overlay process from 48–72% CPU to below 1%. Forest and city FPS barely changed.
+In our CrossOver test, opening and closing the overlay after a restart dropped `SocialClubHelper.exe` from 63.8–74.8% CPU to 0.0%.
 
 ### Underwater performance
 
