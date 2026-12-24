@@ -8,7 +8,7 @@
     <LodScale value="1.000000" />
     <PedLodBias value="0.000000" />
     <VehicleLodBias value="0.000000" />
-    <ShadowQuality value="3" />
+    <ShadowQuality value="2" />
     <ReflectionQuality value="2" />
     <ReflectionMSAA value="0" />
     <SSAO value="2" />
@@ -20,12 +20,12 @@
     <TextureQuality value="2" />
     <ParticleQuality value="2" />
     <WaterQuality value="2" />
-    <GrassQuality value="2" />
+    <GrassQuality value="1" />
     <ShaderQuality value="2" />
     <Shadow_SoftShadows value="1" />
     <UltraShadows_Enabled value="false" />
     <Shadow_ParticleShadows value="false" />
-    <Shadow_Distance value="2.000000" />
+    <Shadow_Distance value="1.000000" />
     <Shadow_LongShadows value="true" />
     <Shadow_SplitZStart value="0.930000" />
     <Shadow_SplitZEnd value="0.890000" />

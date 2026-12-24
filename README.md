@@ -33,7 +33,7 @@ The default Legacy setup is [NVE + VisualV](nve-visualv/README.md) without ReSha
 
 - The [game settings](settings/settings.xml) are based on the recommendations in [this GTA V graphics guide](https://youtu.be/y2uOB1AQE0I).
 - Under CrossOver with DXMT, the game runs at native 4K fullscreen with FXAA. MSAA and motion blur are off. In borderless mode, GTA can take focus back immediately after Alt+Tab.
-- On this setup, GTA V can reset **Extended Shadows Distance** to zero and prompt you to apply changes after a restart, even with **Ignore Suggested Limits** on. Check the slider under **Settings → Advanced Graphics** if you want to restore it to maximum.
+- Keep **Shadow Quality** on High to avoid severe frame drops in tunnels and some interiors. **Grass Quality** on High gives a smaller performance boost in dense vegetation.
 - `make nve` installs full NVE, the selected add-ons and the VisualV overlay. Use `make nve-visualv` to reapply just the overlay to a full NVE install.
 - `make nve-weapons` installs only the weapon decals and sound pack.
 - For a fresh VisualV install, comment out the NVE pair of `all` and `oiv` lines in the Makefile and uncomment the VisualV pair. Both include Remastered and Forests.
