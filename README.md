@@ -17,9 +17,9 @@ make oiv-uninstall  # Deletes the entire mods/ directory and known OIV extras
 make oiv            # Install the selected OIV setup
 ```
 
-Make keeps extracted mods in `downloads/` and removes each archive after successful extraction. Leave those directories unchanged so you can reinstall and rebuild patches offline. To refresh a mod, remove its directory and run `make` again. If extraction stops midway, rerun Make. The two NVE packages reuse their saved ZIPs. Smaller mods download again.
+Make keeps extracted mods in `downloads/` and removes each archive after successful extraction. Leave those directories unchanged so you can reinstall and rebuild patches offline. To refresh a mod, remove its directory and run `make` again. If extraction stops midway, rerun Make. NVE reuses its saved ZIP. Smaller mods download again.
 
-Close GTA V before changing OIVs. Installs use CodeWalker’s `--skip_backup`. To rebuild, run `make oiv-uninstall && make oiv`. Move any manually installed content out of `mods/` first. Cleanup preserves separately installed scripts and ASIs, including ScriptHookV’s `dinput8.dll`. It leaves old CodeWalker backups in place and cannot restore overwritten files.
+Installs use CodeWalker’s `--skip_backup`. To rebuild, run `make oiv-uninstall && make oiv`. Move any manually installed content out of `mods/` first. Cleanup preserves separately installed scripts and ASIs, including ScriptHookV’s `dinput8.dll`. It leaves old CodeWalker backups in place and cannot restore overwritten files.
 
 Make uses the .NET Framework compiler (`csc.exe`) in the existing `Grand Theft Auto V` CrossOver bottle to compile the scripts against the pinned ScriptHookVDotNet 3 nightly. Make recompiles each local script when the source or ScriptHookVDotNet3.dll changes.
 
@@ -29,11 +29,12 @@ Run `make gameplayfixesv` to install [GameplayFixesV](https://www.gta5-mods.com/
 
 ## Graphics
 
-The default Legacy setup installs V Remastered and both Forests of San Andreas packs, followed by [NaturalVision Evolved](https://razedmods.com/gtavlegacy) without ReShade. Close GTA V before installing. Use a clean graphics setup when switching overhauls.
+The default Legacy setup is [NVE + VisualV](nve-visualv/README.md) without ReShade. VisualV handles lighting, native clouds and weather rotation. [NaturalVision Evolved](https://razedmods.com/gtavlegacy) supplies the world, weather intensities, rain, water and puddles. The [file breakdown](nve-visualv/README.md#what-each-mod-controls) explains where they overlap. The full setup also includes V Remastered and both Forests of San Andreas packs.
 
 - The [game settings](settings/settings.xml) are based on the recommendations in [this GTA V graphics guide](https://youtu.be/y2uOB1AQE0I).
+- Under CrossOver with DXMT, the game runs at native 4K fullscreen with FXAA. MSAA and motion blur are off. In borderless mode, GTA can take focus back immediately after Alt+Tab.
 - On this setup, GTA V can reset **Extended Shadows Distance** to zero and prompt you to apply changes after a restart, even with **Ignore Suggested Limits** on. Check the slider under **Settings → Advanced Graphics** if you want to restore it to maximum.
-- `make nve` installs [NVE with native clouds and optional add-ons](nve/README.md).
+- `make nve` installs full NVE, the selected add-ons and the VisualV overlay. Use `make nve-visualv` to reapply just the overlay to a full NVE install.
 - `make nve-weapons` installs only the weapon decals and sound pack.
 - For a fresh VisualV install, comment out the NVE pair of `all` and `oiv` lines in the Makefile and uncomment the VisualV pair. Both include Remastered and Forests.
 
@@ -43,12 +44,12 @@ On an M1 Pro at 4K with CrossOver 26.3 and DXMT, deep water could drop the pause
 
 PC players have [reported similar underwater FPS drops since 2015](https://steamcommunity.com/app/271590/discussions/0/613957600529121417/). The fix remains unverified on native Windows.
 
-With GTA closed, run `make underwater-perf-fix` after installing or replacing a graphics mod. Both `make nve` and `make visualv` run it automatically. The [OIV patch](underwater-perf-fix/assembly.xml) replaces the line starting with `bokeh.cocThreshold` in the installed `common/data/visualsettings.dat`. It requires no extra plugin. To undo, restore that line from your graphics mod (stock, VisualV and NVE use `0.1`).
+The NVE + VisualV overlay includes the fix directly. Standalone `make visualv` applies the [OIV patch](underwater-perf-fix/assembly.xml) afterwards. For other graphics mods, run `make underwater-perf-fix`. It replaces the line starting with `bokeh.cocThreshold` in `common/data/visualsettings.dat` and requires no extra plugin. To undo, restore that line from your graphics mod (stock, VisualV and NVE use `0.1`).
 
 ## Custom patches & scripts
 
 - The Forests of San Andreas South installer includes a script that teleports the player through the shelter entrance and exit on foot. After installing the original South OIV, Make compiles the installed source into `FoSAShelter.dll` and removes the source on success.
-- [Vegetation DLC registration](vegetation/assembly.xml) runs last in `make vegetation`. The 6.0-SP downloads include Legacy OIVs for [Remastered 5.6](https://www.gta5-mods.com/maps/gta-v-remastered-enhanced) and [Forests 5.7](https://www.gta5-mods.com/maps/forests-of-san-andreas-revised). CodeWalker processes their XML additions before removals, so the final package restores all three DLC entries. Run the full target with the game closed.
+- [Vegetation DLC registration](vegetation/assembly.xml) runs last in `make vegetation`. The 6.0-SP downloads include Legacy OIVs for [Remastered 5.6](https://www.gta5-mods.com/maps/gta-v-remastered-enhanced) and [Forests 5.7](https://www.gta5-mods.com/maps/forests-of-san-andreas-revised). CodeWalker processes their XML additions before removals, so the final package restores all three DLC entries.
 - [DriveV + NVE](drivev-nve/README.md) merges Heists vehicle settings and upgrade stats. It runs last in `make oiv`. Run `make drivev-nve` again after reinstalling either mod separately.
 - [drivev-optional-ai](drivev-optional-ai/README.md) — wraps Drive V's optional AI `vehicleaihandlinginfo.meta` for OIV Installer
 - [drivev-bike-tc](drivev-bike-tc/README.md) — re-enables motorcycle traction control on top of Drive V

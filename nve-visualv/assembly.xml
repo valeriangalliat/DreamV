@@ -1,0 +1,11 @@
+<package version="2.0" id="{85E39740-D3EC-4A90-98F9-A4B7E7E116BF}" target="Five">
+  <metadata>
+    <name>NVE with VisualV lighting and native clouds</name>
+    <version><major>1</major><minor>0</minor></version>
+    <author><displayName>Local</displayName></author>
+    <description>VisualV atmosphere and weather rotation with NVE weather effects, water and puddles.</description>
+  </metadata>
+  <content>
+    <archive path="update/update.rpf" createIfNotExist="False" type="RPF7"/>
+  </content>
+</package>

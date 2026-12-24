@@ -259,7 +259,7 @@ downloads/CollectiblesOnMap:
 oiv: drivev drivev-optional-ai drivev-bike-tc
 
 # For a clean VisualV install, swap the two pairs below.
-all: nve/NVE-Clouds.oiv drivev-nve/DriveV-NVE.oiv
+all: nve-visualv/NVE-VisualV.oiv drivev-nve/DriveV-NVE.oiv
 oiv: vegetation nve drivev-nve
 # all: downloads/VisualV
 # oiv: visualv vegetation
@@ -279,16 +279,16 @@ downloads/NVE:
 	mv $@.tmp $@
 	rm $@.zip
 
-downloads/NVEClassic:
-	mkdir -p downloads
-	test -f $@.zip || (curl -fSL --retry 3 -C - 'https://pixeldrain.com/api/filesystem/Pb2K8FjB/NaturalVision%20Evolved%20-%20Classic%20Edition%20-%20Single%20Player%20Package.zip?download' -o $@.zip.part && mv $@.zip.part $@.zip)
-	unzip -oq $@.zip -d $@.tmp
+nve-visualv/NVE-VisualV.oiv: downloads/NVE downloads/VisualV nve-visualv/merge.py nve-visualv/assembly.xml underwater-perf-fix/assembly.xml
+	python3 -B nve-visualv/merge.py "$</1. NaturalVision Installer - PART ONE.oiv" \
+		"downloads/VisualV/installation via modPackage/VisualV.oiv" $@.tmp
 	mv $@.tmp $@
-	rm $@.zip
 
-nve/NVE-Clouds.oiv: downloads/NVE downloads/NVEClassic nve/clouds.py nve/assembly.xml
-	python3 -B nve/clouds.py "$</1. NaturalVision Installer - PART ONE.oiv" "downloads/NVEClassic/NaturalVision Classic - Installer.oiv" $@.tmp
-	mv $@.tmp $@
+# Reapply the overlay to an existing NVE install without reinstalling the world or add-ons.
+.PHONY: nve-visualv
+nve-visualv: nve-visualv/NVE-VisualV.oiv downloads/OIVPackageInstaller
+	test -f "$(GAME)/mods/update/x64/dlcpacks/NVE/dlc.rpf"
+	$(OIV) "Z:$(CURDIR)/$<"
 
 drivev-nve/DriveV-NVE.oiv: downloads/DriveV downloads/NVE drivev-nve/merge.py drivev-nve/assembly.xml
 	python3 -B drivev-nve/merge.py "$</Uninstall.oiv" "$</Install.oiv" \
@@ -300,16 +300,15 @@ drivev-nve: drivev-nve/DriveV-NVE.oiv downloads/OIVPackageInstaller
 	$(OIV) "Z:$(CURDIR)/$<"
 
 .PHONY: nve nve-weapons
-nve: downloads/OIVPackageInstaller nve/NVE-Clouds.oiv
+nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/1. NaturalVision Installer - PART ONE.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/2. NaturalVision Installer - PART TWO.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/3. NaturalVision Installer - PART THREE.oiv"
-	$(OIV) "Z:$(CURDIR)/nve/NVE-Clouds.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/3. Parallax Roads and Pavement Overhaul/INSTALL - Parallax Roads and Pavement Overhaul.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/6. Extra Vegetation (Heavy)/INSTALL - Extra Vegetation.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/4. High-Quality Weapon Decals/INSTALL - High-Quality Weapon Decals.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/5. NaturalVision Sounds Pack/INSTALL - NaturalVision Sounds Pack.oiv"
-	$(MAKE) underwater-perf-fix
+	$(MAKE) nve-visualv
 
 nve-weapons: downloads/OIVPackageInstaller downloads/NVE
 	test -f "$(GAME)/mods/update/x64/dlcpacks/NVE/dlc.rpf"
