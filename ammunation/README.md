@@ -33,11 +33,29 @@ An attachment must be compatible with the weapon and have a Story Mode or DLC ca
 
 When the crate opens, the script reads the current character’s 18 [shooting range high scores](https://github.com/calamity-inc/GTA-V-Decompiled-Scripts/blob/senpai/decompiled_scripts/range_modern.c). The lowest medal in the applicable challenges gives a 10%, 15% or 25% discount for bronze, silver or gold. The original counter assigns specific guns to six categories. Other weapons use the lowest medal across all six. A missing score counts as no medal.
 
-## Ownership
+## Purchase history and inventory
+
+The shop remembers what each character paid for. [Online Weapon Persistent Save](https://www.gta5-mods.com/scripts/online-weapon-persistent-save) remembers what each character carries. For example, if you buy a suppressor and take it off, the mod restores the rifle without the suppressor. The shop still lets you refit it for free.
 
 For mapped parts and tints, the shop reads and updates the current protagonist’s Story Mode purchase flags. A failed stat read disables that purchase. Removing an attachment leaves the purchase flag intact. A fitted part alone does not establish a purchase.
 
-The shop records other part and tint purchases in `scripts/AmmuNation.owned`, keyed by protagonist, weapon and part or tint. These include two tints that share the same native flag. This file is shared across save slots and does not roll back with a save. Back it up with your saves. GTA still manages the actual inventory, ammo and equipped parts. The shop cannot restore weapons that GTA drops after loading a save or switching characters.
+The shop records other part and tint purchases in `scripts/AmmuNation.owned`, keyed by protagonist, weapon and part or tint. These include two tints that share the same native flag. This file is shared across save slots and does not roll back with a save. Back it up with your saves.
+
+Story Mode can lose Online-exclusive weapons even if you save immediately after buying them. We use Online Weapon Persistent Save to restore each character’s weapons, attachments, tints and ammo.
+
+### Why we enable automatic snapshots
+
+Entering the shooting range before saving can cause newly purchased weapons to disappear. The mod normally refreshes the loadout on character switches and saves. We enable `AutoSnapshotWeapons=True` so it also captures newly acquired weapons when the weapon count changes.
+
+Phone saves, safehouse saves and autosaves write snapshots to disk.
+
+Fresh installs enable automatic snapshots and disable the manual save and mod toggle shortcuts. To match these settings on an existing install, edit `scripts/WeaponVehicleSavingSystem/OnlineWeaponPersistentSave.ini`.
+
+```ini
+AutoSnapshotWeapons=True
+ManualSaveKeyBinding=None
+StartStopKeyBinding=None
+```
 
 ## Uninstall
 

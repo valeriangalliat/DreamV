@@ -25,6 +25,8 @@ Make uses the .NET Framework compiler (`csc.exe`) in the existing `Grand Theft A
 
 After editing a script, run `make ammunation`, `make random-plates`, or `make persistence3` to build and install it. Press `]` in Story Mode to reload all .NET scripts.
 
+Run `make online-weapon-persistent-save` to install [Online Weapon Persistent Save](https://www.gta5-mods.com/scripts/online-weapon-persistent-save) alone. It restores each character’s loadout across game restarts and character switches. Fresh installs enable [automatic snapshots](ammunation/README.md#why-we-enable-automatic-snapshots). Reinstalling preserves your settings and snapshots.
+
 Run `make gameplayfixesv` to install [GameplayFixesV](https://www.gta5-mods.com/scripts/gameplayfixesv) alone with ScriptHookV already installed. We keep assisted movement, unexplored map shading, separate health and armor bars, and the original NPC injury and ground shooting behavior. The minimap speedometer is off. All other settings use the bundled defaults. Restart GTA V to load the ASI.
 
 ## Graphics

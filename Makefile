@@ -16,6 +16,7 @@ all: downloads/ScriptHookV \
 	downloads/EnhancedNativeTrainer \
 	downloads/InversePower \
 	downloads/All-MP-Vehicles-in-SP \
+	downloads/OnlineWeaponPersistentSave \
 	downloads/Persistence3 \
 	downloads/BlipLimitFix \
 	downloads/CollectiblesOnMap \
@@ -29,7 +30,7 @@ all: downloads/ScriptHookV \
 	underwater-perf-fix/Underwater-Perf-Fix.oiv
 
 .PHONY: install
-install: scripthookv shvdn rageopenv gameplayfixesv ent inversepower all-mp-vehicles ammunation persistence3 random-plates blip-limit-fix collectibles-on-map oiv
+install: scripthookv shvdn rageopenv gameplayfixesv ent inversepower all-mp-vehicles ammunation online-weapon-persistent-save persistence3 random-plates blip-limit-fix collectibles-on-map oiv
 
 # Script / ASI {{{
 # ================
@@ -172,6 +173,24 @@ CSC := "$(WINE)" --bottle "$(BOTTLE)" "C:\windows\Microsoft.NET\Framework64\v4.0
 
 $(SCRIPT_DLLS): $(SHVDN3)
 	$(CSC) -out:$@ $(filter %.cs,$^)
+
+.PHONY: online-weapon-persistent-save
+online-weapon-persistent-save: downloads/OnlineWeaponPersistentSave
+	mkdir -p "$(GAME)/scripts/WeaponVehicleSavingSystem"
+	@if [ ! -f "$(GAME)/scripts/WeaponVehicleSavingSystem/OnlineWeaponPersistentSave.ini" ]; then \
+		sed -e 's/^ManualSaveKeyBinding=Ctrl+F11/ManualSaveKeyBinding=None/' \
+			-e 's/^StartStopKeyBinding=Ctrl+F12/StartStopKeyBinding=None/' \
+			-e 's/^AutoSnapshotWeapons=False/AutoSnapshotWeapons=True/' \
+			 $</WeaponVehicleSavingSystem/OnlineWeaponPersistentSave.ini > "$(GAME)/scripts/WeaponVehicleSavingSystem/OnlineWeaponPersistentSave.ini"; \
+	fi
+	cp $</OnlineWeaponPersistentSave.dll "$(GAME)/scripts/"
+
+downloads/OnlineWeaponPersistentSave:
+	mkdir -p downloads
+	curl -fsSL https://files.gta5-mods.com/uploads/online-weapon-persistent-save/336207-OnlineWeaponPersistentSave_GTAV_Mod.1.1.0.zip -o $@.zip
+	unar -q -f -D -nq -o $@.tmp $@.zip
+	mv $@.tmp $@
+	rm $@.zip
 
 .PHONY: ammunation
 ammunation: ammunation/AmmuNation.dll
