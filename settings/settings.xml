@@ -16,7 +16,7 @@
     <MSAA value="0" />
     <MSAAFragments value="0" />
     <MSAAQuality value="0" />
-    <SamplingMode value="0" />
+    <SamplingMode value="4" />
     <TextureQuality value="2" />
     <ParticleQuality value="2" />
     <WaterQuality value="2" />
