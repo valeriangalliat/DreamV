@@ -126,14 +126,15 @@ $(SHVDN3): | downloads/ScriptHookVDotNet
 
 ammunation/AmmuNation.dll: ammunation/AmmuNation.3.cs
 landmarks/Landmarks.dll: landmarks/Landmarks.cs
-persistence3-blips/Persistence3Blips.dll: persistence3-blips/Persistence3Blips.cs
+persistence3-blips/Persistence3Blips.dll: persistence3-blips/Persistence3Blips.cs downloads/Persistence3/Persistence3.dll
+persistence3-blips/Persistence3Blips.dll: EXTRA_REFS = -r:downloads/Persistence3/Persistence3.dll
 random-plates/RandomPlates.dll: random-plates/RandomPlates.cs
 
 CSC := "$(WINE)" --bottle "$(BOTTLE)" "C:\windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" \
 	-nologo -target:library -optimize+ -r:System.Windows.Forms.dll -r:$(SHVDN3)
 
 $(SCRIPT_DLLS): $(SHVDN3)
-	$(CSC) -out:$@ $(filter %.cs,$^)
+	$(CSC) $(EXTRA_REFS) -out:$@ $(filter %.cs,$^)
 
 .PHONY: online-weapon-persistent-save
 online-weapon-persistent-save: downloads/OnlineWeaponPersistentSave
@@ -171,6 +172,9 @@ persistence3: downloads/Persistence3 persistence3-blips/Persistence3Blips.dll
 	sed -e 's/^ShowBlips = .*/ShowBlips = False/' \
 		$</Persistence3.ini > "$(GAME)/scripts/Persistence3.ini"
 	rsync -a --exclude=.DS_Store $</Persistence3/ "$(GAME)/scripts/Persistence3/"
+
+downloads/Persistence3/Persistence3.dll: | downloads/Persistence3
+	test -f $@
 
 downloads/Persistence3:
 	curl -fL https://files.gta5-mods.com/uploads/persistence3/fb206b-Persistence3%201.1.2.zip -o $@.zip

@@ -1,9 +1,11 @@
 # Persistence3 Blips
 
-Persistence3 hides a vehicle's marker when it despawns. Raising `StreamDistance`
-would keep more vehicles loaded just to show them on the map. Instead, we turn
-off Persistence3's markers and read saved positions from `scripts/Persistence3/vehicle_*.json`.
+Persistence3 removes distant markers. Raising `StreamDistance` would keep more
+cars loaded just to show them on the map, so we disable its markers and draw our own.
 
-GTA can move a parked car without updating its save. The marker follows the live
-car when its model and plate identify it uniquely. It keeps the last known position
-after despawn. Reloading scripts resets markers to saved positions.
+Persistence3 1.1.2 exposes `Instance` and `CarData`, but keeps its `vehicles`
+dictionary private. We use reflection to read that one field. Check its name
+and type when upgrading Persistence3.
+
+Markers follow the live car and keep its last known position after despawn.
+Reloading scripts resets markers to saved positions.

@@ -1,317 +1,111 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Text.RegularExpressions;
+using System.Reflection;
 using GTA;
 using GTA.Math;
+using Persistence3;
+using Persistence = Persistence3.Persistence3;
 
 namespace Persistence3Blips
 {
+    [RequireScript(typeof(Persistence))]
     public class Persistence3Blips : Script
     {
-        private sealed class BlipEntry
+        private sealed class Marker
         {
-            public DateTime LastWriteUtc;
-            public Vector3 SavedPosition;
-            public Vector3 Position;
-            public Vehicle Vehicle;
-            public int ModelHash;
-            public int OwnerHash;
-            public string Plate;
+            public CarData Car;
             public Blip Blip;
+            public Vector3 Position;
+            public Vector3 SavedPosition;
+            public int Owner;
         }
 
-        private static readonly Regex PositionRegex = new Regex(
-            "\"Position\"\\s*:\\s*\\{[^{}]*\"X\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)[^{}]*\"Y\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)[^{}]*\"Z\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)",
-            RegexOptions.Compiled | RegexOptions.Singleline);
+        private static readonly FieldInfo Vehicles = typeof(Persistence).GetField(
+            "vehicles", BindingFlags.Instance | BindingFlags.NonPublic);
 
-        private static readonly Regex ModelRegex = new Regex(
-            "\"Model\"\\s*:\\s*\"?(-?\\d+)\"?",
-            RegexOptions.Compiled);
-
-        private static readonly Regex PlateRegex = new Regex(
-            "\"NumberPlate\"\\s*:\\s*\"([^\"]*)\"",
-            RegexOptions.Compiled);
-
-        private static readonly Regex OwnerRegex = new Regex(
-            "\"OwnerCharacterHash\"\\s*:\\s*(-?\\d+)",
-            RegexOptions.Compiled);
-
-        private readonly Dictionary<string, BlipEntry> entries =
-            new Dictionary<string, BlipEntry>(StringComparer.OrdinalIgnoreCase);
-
-        private readonly string vehiclesDir;
-        private const int TickMs = 250;
-        private int ticksUntilScan;
+        private readonly Dictionary<int, Marker> markers = new Dictionary<int, Marker>();
+        private readonly List<int> removed = new List<int>();
 
         public Persistence3Blips()
         {
-            string scriptsDir = Path.GetDirectoryName(Filename);
-            vehiclesDir = Path.Combine(scriptsDir ?? "scripts", "Persistence3");
-            Interval = TickMs;
+            if (Vehicles == null || Vehicles.FieldType != typeof(Dictionary<int, CarData>))
+                throw new MissingFieldException("Expected Persistence3 1.1.2 vehicles dictionary");
+
+            Interval = 250;
             Tick += OnTick;
             Aborted += OnAborted;
         }
 
         private void OnTick(object sender, EventArgs e)
         {
-            bool scan = ticksUntilScan-- <= 0;
-            if (scan)
+            if (Persistence.Instance == null) return;
+            var cars = (Dictionary<int, CarData>)Vehicles.GetValue(Persistence.Instance);
+
+            removed.Clear();
+            foreach (var pair in markers)
             {
-                ticksUntilScan = 2000 / TickMs - 1;
-                RefreshFiles();
+                CarData current;
+                if (!cars.TryGetValue(pair.Key, out current) || current != pair.Value.Car)
+                    removed.Add(pair.Key);
             }
 
-            foreach (BlipEntry entry in entries.Values)
+            foreach (int id in removed)
             {
-                if (entry.Vehicle != null && (!entry.Vehicle.Exists() ||
-                    (scan && !Matches(entry, entry.Vehicle))))
+                DeleteBlip(markers[id].Blip);
+                markers.Remove(id);
+            }
+
+            foreach (var pair in cars)
+            {
+                CarData car = pair.Value;
+                Marker marker;
+                if (!markers.TryGetValue(pair.Key, out marker))
                 {
-                    entry.Vehicle = null;
-                }
-            }
-
-            if (scan) FindVehicles();
-
-            foreach (BlipEntry entry in entries.Values)
-            {
-                if (entry.Vehicle == null) continue;
-                Vector3 position = entry.Vehicle.Position;
-                if (position == entry.Position) continue;
-                entry.Position = position;
-                if (entry.Blip != null && entry.Blip.Exists()) entry.Blip.Position = position;
-            }
-        }
-
-        private static bool Matches(BlipEntry entry, Vehicle vehicle)
-        {
-            return entry.Plate.Length > 0 && entry.ModelHash == vehicle.Model.Hash &&
-                string.Equals(entry.Plate, (vehicle.Mods.LicensePlate ?? "").Trim(),
-                    StringComparison.OrdinalIgnoreCase);
-        }
-
-        private void FindVehicles()
-        {
-            var claimed = new HashSet<int>();
-            var models = new HashSet<int>();
-            foreach (BlipEntry entry in entries.Values)
-            {
-                if (entry.Vehicle != null) claimed.Add(entry.Vehicle.Handle);
-                else if (entry.ModelHash != 0 && entry.Plate.Length > 0) models.Add(entry.ModelHash);
-            }
-            if (models.Count == 0) return;
-
-            // A vehicle can only belong to its nearest matching save. Keep tracked
-            // saves in the comparison so a duplicate cannot steal their respawn.
-            var candidates = new Dictionary<BlipEntry, List<Vehicle>>();
-            foreach (Vehicle vehicle in World.GetAllVehicles())
-            {
-                if (claimed.Contains(vehicle.Handle) || !vehicle.Exists() ||
-                    !models.Contains(vehicle.Model.Hash)) continue;
-
-                BlipEntry nearest = null;
-                float best = float.MaxValue, second = float.MaxValue;
-                foreach (BlipEntry entry in entries.Values)
-                {
-                    if (!Matches(entry, vehicle)) continue;
-                    float distance = entry.Position.DistanceTo(vehicle.Position);
-                    if (distance < best)
-                    {
-                        second = best;
-                        best = distance;
-                        nearest = entry;
-                    }
-                    else if (distance < second) second = distance;
-                }
-                if (nearest == null || nearest.Vehicle != null || second - best < 5f) continue;
-                List<Vehicle> list;
-                if (!candidates.TryGetValue(nearest, out list))
-                    candidates[nearest] = list = new List<Vehicle>();
-                list.Add(vehicle);
-            }
-
-            foreach (var pair in candidates)
-            {
-                if (pair.Value.Count == 1) pair.Key.Vehicle = pair.Value[0];
-            }
-        }
-
-        private void RefreshFiles()
-        {
-            if (!Directory.Exists(vehiclesDir))
-            {
-                ClearAllBlips();
-                return;
-            }
-
-            string[] files;
-            try
-            {
-                files = Directory.GetFiles(vehiclesDir, "vehicle_*.json");
-            }
-            catch
-            {
-                return;
-            }
-
-            HashSet<string> currentFiles = new HashSet<string>(files, StringComparer.OrdinalIgnoreCase);
-
-            List<string> removed = new List<string>();
-            foreach (string key in entries.Keys)
-            {
-                if (!currentFiles.Contains(key))
-                {
-                    removed.Add(key);
-                }
-            }
-
-            foreach (string key in removed)
-            {
-                DeleteBlip(entries[key].Blip);
-                entries.Remove(key);
-            }
-
-            foreach (string file in files)
-            {
-                DateTime lastWrite;
-                try
-                {
-                    lastWrite = File.GetLastWriteTimeUtc(file);
-                }
-                catch
-                {
-                    continue;
+                    marker = new Marker { Car = car, Position = car.Position };
+                    markers.Add(pair.Key, marker);
                 }
 
-                BlipEntry existing;
-                if (entries.TryGetValue(file, out existing))
-                {
-                    if (existing.LastWriteUtc == lastWrite)
-                    {
-                        if (existing.Blip == null || !existing.Blip.Exists())
-                        {
-                            existing.Blip = CreateVehicleBlip(existing);
-                        }
-                        continue;
-                    }
-                }
+                // Despawning clears car.vehicle without necessarily updating the save.
+                Vector3 position = marker.Position;
+                if (car.IsSpawned()) position = car.vehicle.Position;
+                else if (marker.SavedPosition != car.Position) position = car.Position;
+                marker.SavedPosition = car.Position;
 
-                BlipEntry parsed = ParseVehicleFile(file, lastWrite);
-                if (parsed != null)
+                if (marker.Blip == null || !marker.Blip.Exists() || marker.Owner != car.OwnerCharacterHash)
                 {
-                    if (existing != null)
-                    {
-                        if (existing.ModelHash == parsed.ModelHash &&
-                            string.Equals(existing.Plate, parsed.Plate, StringComparison.OrdinalIgnoreCase))
-                        {
-                            parsed.Vehicle = existing.Vehicle;
-                            if (parsed.Vehicle != null || parsed.SavedPosition == existing.SavedPosition)
-                                parsed.Position = existing.Position;
-                        }
-                        DeleteBlip(existing.Blip);
-                    }
-                    parsed.Blip = CreateVehicleBlip(parsed);
-                    entries[file] = parsed;
+                    DeleteBlip(marker.Blip);
+                    marker.Blip = CreateVehicleBlip(car, position);
+                    marker.Owner = car.OwnerCharacterHash;
                 }
+                else if (position != marker.Position) marker.Blip.Position = position;
+                marker.Position = position;
             }
         }
 
         private void OnAborted(object sender, EventArgs e)
         {
-            ClearAllBlips();
-        }
-
-        private void ClearAllBlips()
-        {
-            foreach (BlipEntry entry in entries.Values)
-            {
-                DeleteBlip(entry.Blip);
-            }
-            entries.Clear();
+            foreach (Marker marker in markers.Values) DeleteBlip(marker.Blip);
+            markers.Clear();
         }
 
         private static void DeleteBlip(Blip blip)
         {
-            if (blip != null && blip.Exists())
-            {
-                blip.Delete();
-            }
+            if (blip != null && blip.Exists()) blip.Delete();
         }
 
-        private static BlipEntry ParseVehicleFile(string path, DateTime lastWrite)
+        private static Blip CreateVehicleBlip(CarData car, Vector3 position)
         {
-            string json;
-            try
-            {
-                json = File.ReadAllText(path);
-            }
-            catch
-            {
-                return null;
-            }
+            Blip blip = Blip.Create(position);
+            if (blip == null || !blip.Exists()) return null;
 
-            Match posMatch = PositionRegex.Match(json);
-            if (!posMatch.Success)
-            {
-                return null;
-            }
-
-            float x, y, z;
-            if (!float.TryParse(posMatch.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out x) ||
-                !float.TryParse(posMatch.Groups[2].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out y) ||
-                !float.TryParse(posMatch.Groups[3].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out z))
-            {
-                return null;
-            }
-
-            int modelHash = 0;
-            Match modelMatch = ModelRegex.Match(json);
-            long rawModel;
-            if (modelMatch.Success && long.TryParse(modelMatch.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out rawModel))
-            {
-                modelHash = unchecked((int)rawModel);
-            }
-
-            int ownerHash = 0;
-            Match ownerMatch = OwnerRegex.Match(json);
-            long rawOwner;
-            if (ownerMatch.Success && long.TryParse(ownerMatch.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out rawOwner))
-            {
-                ownerHash = unchecked((int)rawOwner);
-            }
-
-            string plate = string.Empty;
-            Match plateMatch = PlateRegex.Match(json);
-            if (plateMatch.Success)
-            {
-                plate = plateMatch.Groups[1].Value.Trim();
-            }
-
-            return new BlipEntry
-            {
-                LastWriteUtc = lastWrite,
-                SavedPosition = new Vector3(x, y, z),
-                Position = new Vector3(x, y, z),
-                ModelHash = modelHash,
-                OwnerHash = ownerHash,
-                Plate = plate
-            };
-        }
-
-        private static Blip CreateVehicleBlip(BlipEntry entry)
-        {
-            Blip blip = Blip.Create(entry.Position);
-            if (blip == null || !blip.Exists())
-            {
-                return null;
-            }
-
-            blip.Sprite = GetBlipSprite(entry.ModelHash);
-            blip.Color = GetBlipColor(entry.OwnerHash);
+            long hash;
+            long.TryParse(car.Model, out hash);
+            int modelHash = unchecked((int)hash);
+            blip.Sprite = GetBlipSprite(modelHash);
+            blip.Color = GetBlipColor(car.OwnerCharacterHash);
             blip.Scale = 0.8f;
             blip.IsShortRange = true;
-            blip.Name = BuildBlipName(entry);
+            blip.Name = BuildBlipName(car, modelHash);
             return blip;
         }
 
@@ -349,12 +143,12 @@ namespace Persistence3Blips
             return null;
         }
 
-        private static string BuildBlipName(BlipEntry entry)
+        private static string BuildBlipName(CarData car, int modelHash)
         {
             string label = null;
-            if (entry.ModelHash != 0)
+            if (modelHash != 0)
             {
-                Model model = new Model(entry.ModelHash);
+                Model model = new Model(modelHash);
                 if (model.IsValid)
                 {
                     string displayKey = Vehicle.GetModelDisplayName(model);
@@ -371,10 +165,10 @@ namespace Persistence3Blips
 
             if (string.IsNullOrEmpty(label))
             {
-                label = string.IsNullOrEmpty(entry.Plate) ? "Persisted Vehicle" : "Persisted Vehicle " + entry.Plate;
+                label = string.IsNullOrEmpty(car.NumberPlate) ? "Persisted Vehicle" : "Persisted Vehicle " + car.NumberPlate;
             }
 
-            string owner = GetOwnerName(entry.OwnerHash);
+            string owner = GetOwnerName(car.OwnerCharacterHash);
             return string.IsNullOrEmpty(owner) ? label : label + " (" + owner + ")";
         }
     }
