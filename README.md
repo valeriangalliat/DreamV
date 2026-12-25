@@ -23,9 +23,13 @@ Installs use CodeWalker’s `--skip_backup`. To rebuild, run `make oiv-uninstall
 
 Make uses the .NET Framework compiler (`csc.exe`) in the existing `Grand Theft Auto V` CrossOver bottle to compile the scripts against the pinned ScriptHookVDotNet 3 nightly. Make recompiles each local script when the source or ScriptHookVDotNet3.dll changes.
 
-After editing a script, run `make ammunation`, `make random-plates`, or `make persistence3` to build and install it. Press `]` in Story Mode to reload all .NET scripts. If a reload fails, check `ScriptHookVDotNet.log` before restarting GTA V. This setup has had one reload fail during native memory initialization.
+After editing a script, run `make landmarks`, `make ammunation`, `make random-plates`, or `make persistence3` to build and install it. Press `]` in Story Mode to reload all .NET scripts. If a reload fails, check `ScriptHookVDotNet.log` before restarting GTA V. This setup has had one reload fail during native memory initialization.
 
-[Advanced Custom Blips](https://www.gta5-mods.com/scripts/advanced-custom-blips-fe7d9d03-1fc1-4088-9fae-005dc2b1a270) uses our [121-marker preset](landmarks/locations.jsonl). We omit ATMs to reduce clutter and use white [native radar icons](https://docs.fivem.net/docs/game-references/blips/) at 75% scale to match CollectiblesOnMap. Icons appear on the minimap only at close range. Landmark coordinates draw on [The Photographer’s Guide to Los Santos](https://gta5.photography/manuals/teleporting) and [gg_lib map data](https://github.com/GGStudioCFX/gg_lib/tree/main/data/places).
+[Landmarks](landmarks/Landmarks.cs) adds 121 fixed map markers at startup. We omit ATMs to reduce clutter and use white [native radar icons](https://docs.fivem.net/docs/game-references/blips/) at 75% scale to match CollectiblesOnMap. Icons appear on the minimap only at close range.
+
+Landmark locations come from [Advanced Custom Blips](https://www.gta5-mods.com/scripts/advanced-custom-blips-fe7d9d03-1fc1-4088-9fae-005dc2b1a270), [The Photographer’s Guide to Los Santos](https://gta5.photography/manuals/teleporting), and [gg_lib map data](https://github.com/GGStudioCFX/gg_lib/tree/main/data/places).
+
+If upgrading from Advanced Custom Blips, move `AdvancedCustomBlips.dll` out of `scripts/` before installing Landmarks to avoid duplicate markers. Landmarks ignores the old JSON files and needs neither LemonUI nor INIFileParser.
 
 Run `make online-weapon-persistent-save` to install [Online Weapon Persistent Save](https://www.gta5-mods.com/scripts/online-weapon-persistent-save) alone. It restores each character’s loadout across game restarts and character switches. Fresh installs enable [automatic snapshots](ammunation/README.md#why-we-enable-automatic-snapshots). Reinstalling preserves your settings and snapshots.
 

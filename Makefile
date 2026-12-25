@@ -4,7 +4,7 @@ ENT_DB   ?= $(HOME)/Library/Application Support/CrossOver/Bottles/$(BOTTLE)/driv
 GAME_WIN ?= C:\Program Files\Rockstar Games\Grand Theft Auto V Legacy
 WINE     ?= /Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine
 SHVDN3   := downloads/ScriptHookVDotNet/ScriptHookVDotNet3.dll
-SCRIPT_DLLS := ammunation/AmmuNation.dll persistence3-blips/Persistence3Blips.dll random-plates/RandomPlates.dll
+SCRIPT_DLLS := landmarks/Landmarks.dll ammunation/AmmuNation.dll persistence3-blips/Persistence3Blips.dll random-plates/RandomPlates.dll
 OIV      := "$(WINE)" --bottle "$(BOTTLE)" downloads/OIVPackageInstaller/CodeWalker.OIVInstaller.exe --game "$(GAME_WIN)" --force --skip_backup --install
 
 .PHONY: all
@@ -18,7 +18,6 @@ all: downloads/ScriptHookV \
 	downloads/All-MP-Vehicles-in-SP \
 	downloads/OnlineWeaponPersistentSave \
 	downloads/Persistence3 \
-	downloads/AdvancedCustomBlips \
 	downloads/BlipLimitFix \
 	downloads/CollectiblesOnMap \
 	downloads/OIVPackageInstaller \
@@ -31,7 +30,7 @@ all: downloads/ScriptHookV \
 	underwater-perf-fix/Underwater-Perf-Fix.oiv
 
 .PHONY: install
-install: scripthookv shvdn rageopenv gameplayfixesv ent inversepower all-mp-vehicles ammunation online-weapon-persistent-save persistence3 random-plates advanced-custom-blips blip-limit-fix collectibles-on-map oiv
+install: scripthookv shvdn rageopenv gameplayfixesv ent inversepower all-mp-vehicles ammunation online-weapon-persistent-save persistence3 random-plates landmarks blip-limit-fix collectibles-on-map oiv
 
 # Script / ASI {{{
 # ================
@@ -166,6 +165,7 @@ $(SHVDN3): | downloads/ScriptHookVDotNet
 	test -f $@
 
 ammunation/AmmuNation.dll: ammunation/AmmuNation.3.cs
+landmarks/Landmarks.dll: landmarks/Landmarks.cs
 persistence3-blips/Persistence3Blips.dll: persistence3-blips/Persistence3Blips.cs
 random-plates/RandomPlates.dll: random-plates/RandomPlates.cs
 
@@ -224,29 +224,9 @@ downloads/Persistence3:
 	rm $@.zip
 
 .PHONY: landmarks
-landmarks: landmarks/locations.jsonl
+landmarks: landmarks/Landmarks.dll
 	mkdir -p "$(GAME)/scripts"
-	test ! -f "$(GAME)/scripts/Advanced Custom Blips.json" || \
-		cp "$(GAME)/scripts/Advanced Custom Blips.json" "$(GAME)/scripts/Advanced Custom Blips.json.bak"
-	cp $< "$(GAME)/scripts/Advanced Custom Blips.json"
-
-.PHONY: advanced-custom-blips
-advanced-custom-blips: downloads/AdvancedCustomBlips landmarks/locations.jsonl
-	mkdir -p "$(GAME)/scripts"
-	cp $</*/*Legacy/*nightly*/AdvancedCustomBlips.dll \
-		$</*/*Legacy/*nightly*/INIFileParser.dll \
-		$</*/*Legacy/*nightly*/LemonUI.SHVDN3.dll \
-		"$(GAME)/scripts/"
-	test -f "$(GAME)/scripts/Newtonsoft.Json.dll" || cp $</*/*Legacy/*nightly*/Newtonsoft.Json.dll "$(GAME)/scripts/"
-	test -f "$(GAME)/scripts/Advanced Custom Blips.json" || \
-		cp landmarks/locations.jsonl "$(GAME)/scripts/Advanced Custom Blips.json"
-
-downloads/AdvancedCustomBlips:
-	mkdir -p downloads
-	curl -fsSL https://files.gta5-mods.com/uploads/advanced-custom-blips-fe7d9d03-1fc1-4088-9fae-005dc2b1a270/9c4ece-AdvancedCustomBlips_v4.3.1.7z -o $@.7z
-	unar -q -f -D -nq -o $@.tmp $@.7z
-	mv $@.tmp $@
-	rm $@.7z
+	cp $< "$(GAME)/scripts/"
 
 .PHONY: blip-limit-fix
 blip-limit-fix: downloads/BlipLimitFix

@@ -1,6 +1,7 @@
 downloads/
 .DS_Store
 ammunation/AmmuNation.dll
+landmarks/Landmarks.dll
 random-plates/RandomPlates.dll
 persistence3-blips/Persistence3Blips.dll
 drivev-optional-ai/DriveV-Optional-AI.oiv
