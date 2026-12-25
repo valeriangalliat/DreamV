@@ -27,6 +27,10 @@ removals erase the new entries. That’s why `make vegetation` installs the
 
 ## CrossOver notes
 
+- **DXMT** — Switch from the Grand Theft Auto V Legacy Edition profile’s default DXVK to DXMT. On our M1 Pro, D3DMetal felt just as fluid as DXMT but occasionally stuttered during gameplay.
+- **High Resolution Mode** — Enable it for 4K. With it off, the mouse only covered a quarter of the screen.
+- **.NET Framework 4.8** — Install it separately in the bottle before running `make`. ScriptHookVDotNet requires it.
+- **ASI loader** — Set `"WINEDLLOVERRIDES" = "dinput8=n,b;xinput1_4=n,b"` under `[EnvironmentVariables]` in the bottle’s `cxbottle.conf`, then restart the bottle. This makes Wine try ScriptHookV’s DLLs first.
 - **Metal FPS counter** — Set `"MTL_HUD_ENABLED" = "1"` under `[EnvironmentVariables]` in the bottle’s `cxbottle.conf`, then restart the bottle. Press **Shift + F10** to cycle layouts until only FPS shows. [Other Mac users report](https://www.reddit.com/r/macgaming/comments/1jcjij4/) that **Shift + F9** toggles visibility and **Shift + F7** moves the HUD. In our test, F9 did nothing with the variable omitted. Hold **Fn** if the function keys control media.
 - **Social Club** — Set Overlay Animations to Minimal once. After each restart, press Home twice (Fn + ← on a MacBook) to open and close the overlay, even if the menu already shows Minimal. In our test, this dropped `SocialClubHelper.exe` CPU usage from 63.8–74.8% to 0.0%.
 - **Graphics** — We based [our 4K DXMT settings](settings/settings.xml) on [this GTA V graphics guide](https://youtu.be/y2uOB1AQE0I). High shadows helped avoid severe frame drops in tunnels and some interiors. High grass helped in dense forests. We use fullscreen because GTA sometimes took focus back after Alt+Tab in borderless mode.
