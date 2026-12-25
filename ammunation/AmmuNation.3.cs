@@ -70,9 +70,9 @@ public sealed class AmmuNation : Script
         new Category(WeaponGroup.PetrolCan, "Equipment")
     };
 
-    enum Page { Closed, Groups, Weapons, Options, Tints }
+    enum Page { Closed, Groups, Weapons, Options, Tints, CamoColours }
     Page page;
-    readonly int[] selection = new int[5];
+    readonly int[] selection = new int[6];
     int Index { get { return selection[(int)page]; } set { selection[(int)page] = value; } }
     Category Group { get { return categories[selection[(int)Page.Groups]]; } }
     Item Selected { get { return Group.Items[selection[(int)Page.Weapons]]; } }
@@ -87,7 +87,8 @@ public sealed class AmmuNation : Script
     readonly List<WeaponComponentHash> fittedParts = new List<WeaponComponentHash>();
     readonly HashSet<WeaponComponentHash> rootParts = new HashSet<WeaponComponentHash>();
     readonly Dictionary<WeaponComponentHash, Model> componentModels = new Dictionary<WeaponComponentHash, Model>();
-    int previewTint;
+    int previewTint, previewColour;
+    uint previewCamo, previewSlide;
     bool restoreCustomer, catalogReady;
     int previewDeadline, until;
     string message;
@@ -118,7 +119,9 @@ public sealed class AmmuNation : Script
     sealed class Accessory
     {
         public int Price = -1, Bit = -1;
-        public bool Standard;
+        public bool Standard, Camo;
+        public uint Slide;
+        public string Name;
     }
 
     readonly Dictionary<WeaponHash, Item> products = new Dictionary<WeaponHash, Item>();
@@ -150,6 +153,16 @@ public sealed class AmmuNation : Script
         if (price == 0) part.Standard = true;
     }
 
+    // Extras use final shelf prices, without the Story Mode base price multiplier.
+    void Extra(WeaponHash weapon, uint hash, string name, int price)
+    {
+        var parts = Product(weapon).Parts;
+        Accessory part;
+        if (!parts.TryGetValue(hash, out part)) parts.Add(hash, part = new Accessory());
+        part.Name = name;
+        if (part.Price <= 0) part.Price = price;
+    }
+
     // func_240 supplies Mk II units. At L88387, func_805 exempts specialty clips from doubling.
     void Mk2(WeaponHash hash, string model, int unit, int special, int tracer)
     {
@@ -157,6 +170,18 @@ public sealed class AmmuNation : Script
         if (!products.TryGetValue(hash, out item)) return;
         item.Pack = 2 * unit;
         item.SpecialPacks = new Dictionary<uint, int>();
+        // The DLC shop only lists the frame. The two pistols have matching slide components.
+        string prefix = "COMPONENT_" + model + "_MK2_";
+        for (int i = 1; i <= 12; i++)
+        {
+            string suffix = i == 12 ? "VARMOD_XM3" : i == 11 ? "CAMO_IND_01" :
+                i == 1 ? "CAMO" : "CAMO_" + i.ToString("00", CultureInfo.InvariantCulture);
+            Accessory part;
+            if (!item.Parts.TryGetValue(Function.Call<uint>(Hash.GET_HASH_KEY, prefix + suffix), out part)) continue;
+            part.Camo = i != 12;
+            uint slide = Function.Call<uint>(Hash.GET_HASH_KEY, prefix + suffix + "_SLIDE");
+            if (TakesComponent(hash, slide)) part.Slide = slide;
+        }
         foreach (string kind in new[] { "FMJ", "HOLLOWPOINT", "ARMORPIERCING", "EXPLOSIVE", "INCENDIARY", "TRACER" })
         {
             uint clip = Function.Call<uint>(Hash.GET_HASH_KEY, "COMPONENT_" + model + "_MK2_CLIP_" + kind);
@@ -318,7 +343,7 @@ public sealed class AmmuNation : Script
         // Each hash is joaat("component_" + the name in the trailing comment).
         // func_55 maps (component, weapon) to a purchase bit. -1 uses a receipt.
         // Positive base prices come from func_166. We make standard replacements free (0).
-        // A price of -1 retains the DLC price if present. See AddPart for unpriced parts.
+        // A price of -1 retains the DLC price if present. Extra fills gaps below.
         Part(WeaponHash.Pistol, 0xFED0FD71, 1, 0); // pistol_clip_01
         Part(WeaponHash.Pistol, 0xED265A1C, 2, 155); // pistol_clip_02
         Part(WeaponHash.Pistol, 0x359B7AAE, 3, 189); // at_pi_flsh
@@ -476,6 +501,47 @@ public sealed class AmmuNation : Script
         Part(WeaponHash.HeavyShotgun, 0x88C7DA53, 205, -1); // heavyshotgun_clip_03
         Part(WeaponHash.MachinePistol, 0xA9E9CAF4, 206, -1); // machinepistol_clip_03
         Part(WeaponHash.SpecialCarbine, 0x6B59AEAA, 208, -1); // specialcarbine_clip_03
+
+        // Other DLC drums cost $22,950–27,500. Match the Service Carbine for the extended clip.
+        Extra(WeaponHash.SMG, 0x79C77076, "Drum Magazine", 24000);
+        Extra(WeaponHash.AssaultRifle, 0xDBF0A53D, "Drum Magazine", 26000);
+        Extra(WeaponHash.CarbineRifle, 0xBA62E935, "Box Magazine", 27000);
+        Extra(WeaponHash.BattleRifle, 0x1D7E2EEA, "Extended Clip", 150);
+
+        // Legacy 3889 accepts these event finishes but omits them from the DLC shop.
+        // Names and hashes: DurtyFree/gta-v-data-dumps weapons.json and GTA Online event rewards.
+        Extra(WeaponHash.StunGunMultiplayer, 0x9C1BB7F7, "Bottom Dollar Bail Enforcement", 1000);
+        Extra(WeaponHash.APPistol, 0x62CF4F46, "Record A", 1000);
+        Extra(WeaponHash.CombatPistol, 0x537CD6DE, "Snowman", 1000);
+        Extra(WeaponHash.MicroSMG, 0x77F23831, "Organics", 1000);
+        Extra(WeaponHash.MicroSMG, 0xA29CDCD2, "Dildodude Camo", 1000);
+        Extra(WeaponHash.MicroSMG, 0x64FC7BD6, "Employee of the Month", 1000);
+        Extra(WeaponHash.CarbineRifle, 0x5FB24D6A, "Suede Bucks", 1000);
+        Extra(WeaponHash.PumpShotgun, 0xF18E7235, "Bone", 1000);
+        Extra(WeaponHash.PumpShotgun, 0x13B9376B, "Dildodude Camo", 1000);
+        Extra(WeaponHash.HeavySniper, 0x0D3A08EC, "Santa's Helper", 1000);
+        Extra(WeaponHash.SpecialCarbine, 0x120A66F8, "Skull Santa", 1000);
+        Extra(WeaponHash.RPG, 0xB614EC80, "Uncle T", 1000);
+        Extra(WeaponHash.Knife, 0x1615CCD3, "Eyes", 1000);
+        Extra(WeaponHash.Knife, 0x4227D6AD, "Spatter", 1000);
+        Extra(WeaponHash.Knife, 0x7A83C764, "Flames", 1000);
+        Extra(WeaponHash.Knife, 0x64C49BE6, "Lightning", 1000);
+        Extra(WeaponHash.Knife, 0x9EA58FAB, "Pills", 1000);
+        Extra(WeaponHash.Knife, 0xA8E3A427, "Snakeskin", 1000);
+        Extra(WeaponHash.Knife, 0x96797F47, "Lucha Libre", 1000);
+        Extra(WeaponHash.Knife, 0x853ADCCA, "Trippy", 1000);
+        Extra(WeaponHash.Knife, 0xB3B4B9C1, "Tequilya", 1000);
+        Extra(WeaponHash.Knife, 0xC8FDE453, "Orang-O-Tang", 1000);
+        Extra(WeaponHash.Bat, 0x2AB07663, "Blagueurs", 1000);
+        Extra(WeaponHash.Bat, 0x1A998E71, "Spatter", 1000);
+        Extra(WeaponHash.Bat, 0x3E52D5E3, "Bullet Holes", 1000);
+        Extra(WeaponHash.Bat, 0x4FA5F889, "Burger Shot", 1000);
+        Extra(WeaponHash.Bat, 0xE1669C0C, "Cluckin' Bell", 1000);
+        Extra(WeaponHash.Bat, 0xE550A3E0, "Fatal Incursion", 1000);
+        Extra(WeaponHash.Bat, 0xF71B4775, "Lucha Libre", 1000);
+        Extra(WeaponHash.Bat, 0x09F0ED20, "Trippy", 1000);
+        Extra(WeaponHash.Bat, 0x7B4E4FBD, "Tie-Dye", 1000);
+        Extra(WeaponHash.Bat, 0x68FCAB1A, "Wall", 1000);
     }
 
     // range_modern.c func_422 maps challenge IDs to stat names. func_699 gives each
@@ -608,7 +674,7 @@ public sealed class AmmuNation : Script
     static string DescriptionLabel(string name, string label)
     {
         if (label != null && Function.Call<bool>(Hash.DOES_TEXT_LABEL_EXIST, label)) return label;
-        if (!name.StartsWith("WT_")) return null;
+        if (string.IsNullOrEmpty(name) || !name.StartsWith("WT_")) return null;
         if (Function.Call<bool>(Hash.DOES_TEXT_LABEL_EXIST, name + "_DESC")) return name + "_DESC";
         label = "WTD_" + name.Substring(3);
         return Function.Call<bool>(Hash.DOES_TEXT_LABEL_EXIST, label) ? label : null;
@@ -946,7 +1012,13 @@ public sealed class AmmuNation : Script
         else
         {
             Weapon weapon = customer.Weapons[hash];
-            if (page == Page.Tints)
+            if (page == Page.CamoColours)
+            {
+                uint camo = ActiveCamo();
+                if (camo != 0) AddColours(camo);
+                else { page = Page.Options; BuildOffers(); return; }
+            }
+            else if (page == Page.Tints)
             {
                 for (int i = 0; i < item.Tints.Length; i++) AddTint(weapon, i);
             }
@@ -955,15 +1027,9 @@ public sealed class AmmuNation : Script
                 AddAmmo(weapon);
                 if (item.Tints.Length > 1)
                     offers.Add(new Offer("Tints", ">", 0, delegate { page = Page.Tints; Index = 0; return true; }));
-                var parts = CompatibleParts(weapon)
-                    .Where(part => item.Parts.ContainsKey((uint)part.ComponentHash)).ToList();
-                foreach (WeaponComponent part in parts)
-                {
-                    Accessory data = item.Parts[(uint)part.ComponentHash];
-                    if (data.Standard && !parts.Any(other => other.ComponentHash != part.ComponentHash &&
-                        other.AttachmentPoint == part.AttachmentPoint)) continue;
-                    AddPart(weapon, part, data);
-                }
+                if (ActiveCamo() != 0)
+                    offers.Add(new Offer("Camo Colours", ">", 0, delegate { page = Page.CamoColours; Index = 0; return true; }));
+                AddParts(weapon, item);
             }
         }
         if (offers.Count == 0)
@@ -1172,8 +1238,43 @@ public sealed class AmmuNation : Script
         for (int i = 0; i < weapon.Components.Count; i++)
         {
             WeaponComponent part = weapon.Components[i];
-            if (part != null && TakesComponent(weapon.Hash, (uint)part.ComponentHash))
-                yield return part;
+            // Mk II weapons are sold separately. The upgrade marker can even be active on a base gun.
+            if (part == null || part.ComponentHash == WeaponComponentHash.GunrunMk2Upgrade) continue;
+            // The Carbine Rifle rail cover attaches but glitches visually on Legacy 3889.
+            if (part.ComponentHash == WeaponComponentHash.AtRailCover01) continue;
+            if (TakesComponent(weapon.Hash, (uint)part.ComponentHash)) yield return part;
+        }
+    }
+
+    void AddParts(Weapon weapon, Item item)
+    {
+        // Slides are fitted with their frames. Keep them out of the list of separate purchases.
+        var slides = item.Parts.Values.Where(data => data.Slide != 0).Select(data => data.Slide).ToList();
+        var parts = CompatibleParts(weapon).Where(part => !slides.Contains((uint)part.ComponentHash)).ToList();
+        var slots = parts.ToLookup(part => part.AttachmentPoint);
+        foreach (var slot in slots)
+        {
+            var missing = slot.Where(part => !item.Parts.ContainsKey((uint)part.ComponentHash)).ToList();
+            if (missing.Count == 0) continue;
+
+            // SHVDN exposes no default flag outside the DLC catalog. On Legacy 3889 the
+            // missing defaults were 23 magazines and the handheld flashlight's built-in light.
+            foreach (var part in missing)
+                item.Parts.Add((uint)part.ComponentHash, new Accessory());
+            bool clip = slot.Key == WeaponAttachmentPoint.Clip || slot.Key == WeaponAttachmentPoint.Clip2;
+            if (missing.Count == 1 && (clip || slot.Key == WeaponAttachmentPoint.Flash) &&
+                !slot.Any(part => item.Parts[(uint)part.ComponentHash].Standard))
+            {
+                Accessory original = item.Parts[(uint)missing[0].ComponentHash];
+                original.Standard = true;
+                if (clip) original.Name = "Default Clip";
+            }
+        }
+        foreach (var part in parts)
+        {
+            Accessory data = item.Parts[(uint)part.ComponentHash];
+            if (data.Standard && slots[part.AttachmentPoint].Count() == 1) continue;
+            AddPart(weapon, part, data);
         }
     }
 
@@ -1193,14 +1294,8 @@ public sealed class AmmuNation : Script
     void AddPart(Weapon weapon, WeaponComponent part, Accessory data)
     {
         uint hash = (uint)part.ComponentHash;
-        string label = PartName(part);
-        if (label == null) return;
-        // Without a price, only offer changes that can be reversed for free.
-        if (!data.Standard && data.Price < 0 && Ownership(false, hash, data.Bit, false) != true)
-        {
-            if (part.Active) offers.Add(new Offer(label, "Fitted", 0, null));
-            return;
-        }
+        string label = data.Name ?? PartName(part) ?? "Attachment " + hash.ToString("X8");
+        WeaponComponent slide = data.Slide == 0 ? null : weapon.Components[(WeaponComponentHash)data.Slide];
         if (part.Active)
         {
             if (data.Standard) { offers.Add(new Offer(label, "Fitted", 0, null)); return; }
@@ -1208,30 +1303,83 @@ public sealed class AmmuNation : Script
                 WeaponComponent original = MatchingPart(weapon, part, true);
                 if (original != null) original.Active = true;
                 else part.Active = false;
-                return !part.Active;
+                if (part.Active) return false;
+                if (slide == null || !slide.Active) return true;
+                slide.Active = false;
+                if (!slide.Active) return true;
+                part.Active = true;
+                return false;
             }));
             return;
         }
-        WeaponComponent previous = null;
-        Offer offer = Upgrade(label, false, hash, data.Bit, data.Standard || data.Price < 0 ? 0 : data.Price,
+        WeaponComponent previous = null, previousSlide = null;
+        int price = data.Standard ? 0 : data.Price < 0 ? 1000 : data.Price;
+        Offer offer = Upgrade(label, false, hash, data.Bit, price,
             delegate {
                 previous = MatchingPart(weapon, part, false);
+                if (slide != null) previousSlide = slide.Active ? slide : MatchingPart(weapon, slide, false);
                 part.Active = true;
-                return part.Active;
+                if (slide != null && part.Active) slide.Active = true;
+                return part.Active && (slide == null || slide.Active);
             },
-            delegate { part.Active = false; if (previous != null) previous.Active = true; });
+            delegate {
+                part.Active = false;
+                if (slide != null) slide.Active = false;
+                if (previous != null) previous.Active = true;
+                if (previousSlide != null) previousSlide.Active = true;
+            });
         offer.TrialPart = part;
         offers.Add(offer);
     }
 
-    // func_143 defines the tint labels and func_153 excludes specific weapons.
+    uint ActiveCamo()
+    {
+        if (Selected.IsMk2)
+            foreach (var part in Selected.Parts)
+                if (part.Value.Camo && Function.Call<bool>(Hash.HAS_PED_GOT_WEAPON_COMPONENT, customer,
+                    (uint)Selected.Hash, part.Key)) return part.Key;
+        return 0;
+    }
+
+    int Colour(uint component)
+    {
+        return Function.Call<int>(Hash.GET_PED_WEAPON_COMPONENT_TINT_INDEX, customer, (uint)Selected.Hash, component);
+    }
+
+    void SetColour(uint component, int colour)
+    {
+        Function.Call(Hash.SET_PED_WEAPON_COMPONENT_TINT_INDEX, customer, (uint)Selected.Hash, component, colour);
+    }
+
+    void AddColours(uint camo)
+    {
+        uint slide = Selected.Parts[camo].Slide;
+        if (slide != 0 && !Function.Call<bool>(Hash.HAS_PED_GOT_WEAPON_COMPONENT, customer, (uint)Selected.Hash, slide))
+            slide = 0;
+        int current = Colour(camo), slideColour = slide == 0 ? current : Colour(slide);
+        for (int i = 0; i < Selected.Tints.Length; i++)
+        {
+            int colour = i;
+            bool applied = current == colour && slideColour == colour;
+            offers.Add(new Offer(Selected.Tints[i], applied ? "Applied" : "Apply", 0, delegate {
+                if (ActiveCamo() != camo) return false;
+                SetColour(camo, colour);
+                if (slide != 0) SetColour(slide, colour);
+                if (Colour(camo) == colour && (slide == 0 || Colour(slide) == colour)) return true;
+                SetColour(camo, current);
+                if (slide != 0) SetColour(slide, slideColour);
+                return false;
+            }));
+        }
+    }
+
+    // GET_WEAPON_TINT_COUNT reports 33 on Mk II weapons. ENT and AddonWeapons both use 0–31.
     // The crate also omits melee, throwable and equipment tints as a group.
     static string[] TintLabels(Item item, WeaponGroup group)
     {
         WeaponHash hash = item.Hash;
         if (group == WeaponGroup.Melee || group == WeaponGroup.Thrown ||
-            group == WeaponGroup.PetrolCan || group == WeaponGroup.FireExtinguisher ||
-            hash == WeaponHash.SnowballLauncher || hash == WeaponHash.PericoPistol)
+            group == WeaponGroup.PetrolCan || group == WeaponGroup.FireExtinguisher)
             return Array.Empty<string>();
 
         bool ray = hash == WeaponHash.UpNAtomizer || hash == WeaponHash.UnholyHellbringer ||
@@ -1244,7 +1392,7 @@ public sealed class AmmuNation : Script
         {
             string key = prefix + i;
             string label = Game.GetLocalizedString(key);
-            if (string.IsNullOrWhiteSpace(label) || label == "NULL" || label == key) break;
+            if (string.IsNullOrWhiteSpace(label) || label == "NULL" || label == key) label = "Tint " + i;
             labels.Add(label);
         }
         return labels.ToArray();
@@ -1295,23 +1443,38 @@ public sealed class AmmuNation : Script
         if (!previewAsset.HasValue) return;
         previewParts.Clear();
         previewTint = 0;
+        previewCamo = previewSlide = 0;
         if (customer.Weapons.HasWeapon(Selected.Hash))
         {
             Weapon weapon = customer.Weapons[Selected.Hash];
             WeaponComponent swap = page == Page.Options ? offers[Index].TrialPart : null;
             previewTint = page == Page.Tints ? Index : (int)weapon.Tint;
+            uint slide = swap == null ? 0 : Selected.Parts[(uint)swap.ComponentHash].Slide;
+            WeaponComponent trialSlide = slide == 0 ? null : weapon.Components[(WeaponComponentHash)slide];
             for (int i = 0; i < weapon.Components.Count; i++)
             {
                 WeaponComponent part = weapon.Components[i];
                 if (part == null || !part.Active) continue;
                 if (swap != null && part.AttachmentPoint == swap.AttachmentPoint) continue;
+                if (trialSlide != null && part.AttachmentPoint == trialSlide.AttachmentPoint) continue;
                 if (!AddPreviewPart(part) && Selected.Parts.ContainsKey((uint)part.ComponentHash))
                 {
                     PreviewFailed("Component unavailable.");
                     return;
                 }
             }
-            if (swap != null && !AddPreviewPart(swap)) { PreviewFailed("Component unavailable."); return; }
+            if ((swap != null && !AddPreviewPart(swap)) || (trialSlide != null && !AddPreviewPart(trialSlide)))
+            {
+                PreviewFailed("Component unavailable.");
+                return;
+            }
+            uint camo = ActiveCamo();
+            if (camo != 0 && previewParts.Contains((WeaponComponentHash)camo))
+            {
+                previewCamo = camo;
+                previewSlide = Selected.Parts[camo].Slide;
+                previewColour = page == Page.CamoColours ? Index : Colour(camo);
+            }
         }
         previewDeadline = Game.GameTime + 2000;
     }
@@ -1433,6 +1596,12 @@ public sealed class AmmuNation : Script
         fittedParts.Clear();
         fittedParts.AddRange(previewParts);
         Function.Call(Hash.SET_WEAPON_OBJECT_TINT_INDEX, preview.Handle, previewTint);
+        if (previewCamo != 0 && previewColour >= 0)
+        {
+            Function.Call(Hash.SET_WEAPON_OBJECT_COMPONENT_TINT_INDEX, preview.Handle, previewCamo, previewColour);
+            if (previewSlide != 0 && previewParts.Contains((WeaponComponentHash)previewSlide))
+                Function.Call(Hash.SET_WEAPON_OBJECT_COMPONENT_TINT_INDEX, preview.Handle, previewSlide, previewColour);
+        }
         preview.PositionNoOffset = PreviewCenter;
     }
 
@@ -1524,7 +1693,7 @@ public sealed class AmmuNation : Script
         }
         y += 0.13f;
         string heading = page == Page.Groups ? "Weapons" : page == Page.Weapons ? Group.Name :
-            page == Page.Tints ? "Tints" : Selected.Name;
+            page == Page.Tints ? "Tints" : page == Page.CamoColours ? "Camo Colours" : Selected.Name;
         Row(y, heading.ToUpperInvariant(), (Index + 1) + " / " + Count, false, true);
         y += Line;
         string description = page == Page.Groups ? null : Selected.DescriptionLabel;
