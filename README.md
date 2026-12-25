@@ -35,7 +35,7 @@ The default Legacy setup is [NVE + VisualV](nve-visualv/README.md) without ReSha
 - Under CrossOver with DXMT, the game runs at native 4K fullscreen with FXAA. MSAA and motion blur are off. In borderless mode, GTA can take focus back immediately after Alt+Tab.
 - Keep **Shadow Quality** on High to avoid severe frame drops in tunnels and some interiors. **Grass Quality** on High gives a smaller performance boost in dense vegetation.
 - Lowering **Reflection Quality** from Very High to High gained about 1 FPS at night, clear or rainy, and 0.2 FPS during the day in our 4K forest benchmark.
-- `make nve` installs full NVE, the selected add-ons, the VisualV overlay and [75% conifer LOD distances](nve-visualv/README.md#conifer-detail-distances). Use `make nve-visualv` to reapply just the overlay to a full NVE install.
+- `make nve` installs full NVE, the selected add-ons, the VisualV overlay with stock NVE vehicle lighting values and [75% conifer LOD distances](nve-visualv/README.md#conifer-detail-distances). Use `make nve-visualv` to reapply just the overlay to a full NVE install.
 - `make nve-weapons` installs only the weapon decals and sound pack.
 - For a fresh VisualV install, comment out the NVE pair of `all` and `oiv` lines in the Makefile and uncomment the VisualV pair. Both include Remastered and Forests.
 

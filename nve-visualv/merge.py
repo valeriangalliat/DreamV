@@ -10,6 +10,16 @@ HERE = Path(__file__).resolve().parent
 DATA = "common/data/"
 LEVELS = DATA + "levels/gta5/"
 TC = DATA + "timecycle/"
+NVE_LIGHTING_KEYS = (
+    b"car.sirens.SpecularFade",
+    b"car.sirens.ShadowFade",
+    b"vehicle.lights.fadeDistance.sirens",
+    b"car.sirenlight.day.emissive.off",
+    b"car.sirenlight.night.emissive.off",
+    b"car.defaultlight.day.emissive.on",
+    b"car.defaultlight.night.emissive.on",
+    b"pedlight.coronaHDR",
+)
 # Replace the shared weather timecycles and preserve the special weather files.
 CYCLES = ("blizzard clear clearing clouds extrasunny foggy halloween neutral "
           "overcast rain smog snow snowlight thunder xmas").split()
@@ -53,6 +63,12 @@ def settings(nve, visualv):
     if not values or len(nve_fields) != len(values) or len(keys) != len(values) or set(keys) != values.keys():
         raise ValueError("Expected matching, unique puddle settings in NVE and VisualV")
     result = puddles.sub(lambda m: m[1] + m[2] + values[m[1].lower()], visualv)
+    for key in NVE_LIGHTING_KEYS:
+        field = re.compile(rb"(?m)^(" + re.escape(key) + rb"[ \t]+)([^\s#]+)")
+        matches = field.findall(nve)
+        if len(matches) != 1 or len(field.findall(result)) != 1:
+            raise ValueError(f"Expected one lighting setting for {key!r}")
+        result = field.sub(lambda m: m[1] + matches[0][1], result)
     fix = ET.parse(HERE.parent / "underwater-perf-fix/assembly.xml")
     line = fix.findtext(".//replace[@line='bokeh.cocThreshold']").encode()
     result, count = re.subn(rb"(?m)^bokeh\.cocThreshold[ \t]+[^\r\n]*", lambda _: line, result)

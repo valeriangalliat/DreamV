@@ -25,6 +25,22 @@ Allow about 32 GB for the NVE download and extraction, plus space for the
 installed mods. Make can reuse an existing `downloads/NVE.zip`. Keep
 generated OIVs local.
 
+## Vehicle lighting
+
+We compared three settings in game. VisualV's emergency lights looked too
+dim, while NVE's Brighter Emergency Lights add-on looked too bright.
+Stock NVE looked the most natural.
+
+The overlay takes eight values from NVE's `visualsettings.dat` for sirens,
+daytime and nighttime vehicle lights, and pedestrian coronas. VisualV
+still controls scene lighting and exposure.
+
+### Volumetric Headlights
+
+The beams looked better when we compared the effect on and off. We left
+the add-on out because we weren't sure we'd notice the difference during
+normal driving. We didn't benchmark its impact on frame rate.
+
 ## Conifer detail distances
 
 NVE’s detailed tree models slowed down daytime driving in the dense forests
@@ -57,7 +73,7 @@ in place.
 | `clouds.xml`, `cloudkeyframes.xml`, `v_clouds.rpf` | VisualV cloud layers, preset definitions, models and textures stay together. |
 | `graphics.ytd` | NVE graphics textures, including `noise16_p` and `puddle_layout`. This dictionary is separate from the cloud archive. |
 | `weather.xml` | NVE weather types, sun, cloud, wind, fog, rain, wetness, effects, ocean and ripple values. VisualV supplies the rotation and the cloud preset for each shared type. |
-| `visualsettings.dat` | VisualV global settings with NVE's `puddles.*` values and the [underwater fix](../README.md#underwater-performance). |
+| `visualsettings.dat` | VisualV global settings with NVE's `puddles.*` values, five siren settings, day and night default light intensity, pedestrian corona HDR and the [underwater fix](../README.md#underwater-performance). |
 | `timecycle_mods_1.xml` through `_4.xml` | VisualV definitions take priority across all four files. The builder appends missing NVE definitions in their original files. |
 
 ### Why the files are merged
