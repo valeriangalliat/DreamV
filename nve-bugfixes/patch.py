@@ -130,17 +130,15 @@ def models(dlc):
         yield name, dlc[offset:offset+size]
 
 
-def build(source, output, restore):
+def build(source, output):
     with ZipFile(source) as installer:
         dlc = installer.read("content/mod/NVE_vehicles/dlc.rpf")
     with ZipFile(output, "w") as out:
         out.write(Path(__file__).with_name("assembly.xml"), "assembly.xml")
         for name, raw in models(dlc):
-            if not restore:
-                fixed = repair(name, zlib.decompress(raw[16:], -15))
-                encoder = zlib.compressobj(wbits=-15)
-                raw = raw[:16] + encoder.compress(fixed) + encoder.flush()
-            out.writestr("content/" + name, raw)
+            fixed = repair(name, zlib.decompress(raw[16:], -15))
+            encoder = zlib.compressobj(wbits=-15)
+            out.writestr("content/" + name, raw[:16] + encoder.compress(fixed) + encoder.flush())
 
 
 def verify(source, package):
@@ -155,11 +153,10 @@ def verify(source, package):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
-    parser.add_argument("--restore", action="store_true")
     parser.add_argument("source", type=Path)
     parser.add_argument("package", type=Path)
     args = parser.parse_args()
     if args.verify:
         verify(args.source, args.package)
     else:
-        build(args.source, args.package, args.restore)
+        build(args.source, args.package)

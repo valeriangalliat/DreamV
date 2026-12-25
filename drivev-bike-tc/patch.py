@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Keep Drive V motorcycle handling; clear HF_FORCE_NO_TC_OR_SC (0x2000000)."""
+"""Re-enable motorcycle traction control while keeping Drive V’s handling.
+
+Drive V disables traction control on story-era motorcycles. Most DLC bikes
+already have it enabled.
+"""
 
 import sys
 import xml.etree.ElementTree as ET

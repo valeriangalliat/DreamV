@@ -273,7 +273,6 @@ vegetation: downloads/OIVPackageInstaller downloads/VRemastered downloads/Forest
 	$(CSC) -out:"$(GAME_WIN)\scripts\FoSAShelter.dll" "$(GAME_WIN)\scripts\FoSAShelter.3.cs"
 	rm "$(GAME)/scripts/FoSAShelter.3.cs"
 
-# CodeWalker applies adds before removes in the upstream XML, deleting the new entries.
 vegetation/Vegetation-DLC.oiv: vegetation/assembly.xml
 	zip -qj $@ $<
 
