@@ -80,4 +80,4 @@ The NVE + VisualV overlay includes the fix directly. Standalone `make visualv` a
 
 ## Notes
 
-- **ENT weather reset on save load:** `make ent` (or `make ent-db`) adds SQLite triggers to `ent.db` so Enhanced Native Trainer stops persisting `featureSnow=0`, which otherwise triggers `"Snow Disabled"` and resets weather to `CLEAR` on every save load (without touching saved vehicles). On a fresh bottle, re-run `make ent-db` after launching GTA V once.
+- **ENT weather reset on save load:** `make ent` (or `make ent-db`) adds an SQLite `AFTER INSERT` trigger to `ent.db` so Enhanced Native Trainer stops persisting `featureSnow=0`, which otherwise triggers `"Snow Disabled"` and resets weather to `CLEAR` on every save load (without touching saved vehicles). On a fresh bottle, re-run `make ent-db` after launching GTA V once.

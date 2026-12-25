@@ -114,12 +114,6 @@ ent-db:
 			WHEN NEW.FEATURE_NAME = 'featureSnow' AND NEW.FEATURE_ENABLED = 0 \
 			BEGIN \
 				DELETE FROM ENT_FEATURE_ENABLEMENT WHERE FEATURE_NAME = 'featureSnow' AND FEATURE_ENABLED = 0; \
-			END; \
-			CREATE TRIGGER IF NOT EXISTS ent_skip_snow_false_upd \
-			AFTER UPDATE ON ENT_FEATURE_ENABLEMENT \
-			WHEN NEW.FEATURE_NAME = 'featureSnow' AND NEW.FEATURE_ENABLED = 0 \
-			BEGIN \
-				DELETE FROM ENT_FEATURE_ENABLEMENT WHERE FEATURE_NAME = 'featureSnow' AND FEATURE_ENABLED = 0; \
 			END;"; \
 	else \
 		echo "Note: ent.db not found yet — re-run 'make ent-db' after launching GTA V once"; \
