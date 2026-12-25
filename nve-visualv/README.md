@@ -11,7 +11,7 @@ It reads selected files from VisualV's installer.
 Installing the full VisualV package afterwards would overwrite the mix.
 
 - `make nve-visualv/NVE-VisualV.oiv` builds the overlay without installing it.
-- `make nve` installs all three parts of NVE, the add-ons, the overlay and the conifer patch.
+- `make nve` installs all three parts of NVE, the add-ons, the overlay, the conifer patch and the [NVE bug fixes](../nve-bugfixes/README.md), which remove the white glow behind the Carbonizzare’s seats.
 - `make nve-visualv` reapplies just the overlay to an existing NVE install.
 - `make oiv` also installs the rest of the repo's OIV setup, including
   vegetation and the [DriveV compatibility patch](../drivev-nve/README.md).

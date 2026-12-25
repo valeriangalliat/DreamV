@@ -1,0 +1,16 @@
+<package version="2.0" id="{DC81648E-431B-49D5-A38F-69E2BAA67137}" target="Five">
+  <metadata>
+    <name>NVE bug fixes</name>
+    <version><major>1</major><minor>0</minor></version>
+    <author><displayName>Local</displayName></author>
+    <description>Carbonizzare convertible roof materials for NVE Legacy.</description>
+  </metadata>
+  <content>
+    <archive path="update/x64/dlcpacks/NVE_vehicles/dlc.rpf" createIfNotExist="False" type="RPF7">
+      <archive path="x64/vehicles.rpf" createIfNotExist="False" type="RPF7">
+        <add source="carbonizzare.yft">carbonizzare.yft</add>
+        <add source="carbonizzare_hi.yft">carbonizzare_hi.yft</add>
+      </archive>
+    </archive>
+  </content>
+</package>

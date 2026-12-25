@@ -234,7 +234,7 @@ downloads/CollectiblesOnMap:
 oiv: drivev drivev-optional-ai drivev-bike-tc
 
 # For a clean VisualV install, swap the two pairs below.
-all: nve-visualv/NVE-VisualV.oiv drivev-nve/DriveV-NVE.oiv vegetation/NVE-Conifers.oiv
+all: nve-visualv/NVE-VisualV.oiv drivev-nve/DriveV-NVE.oiv vegetation/NVE-Conifers.oiv nve-bugfixes/NVE-Bugfixes.oiv
 oiv: vegetation nve drivev-nve
 # all: downloads/VisualV
 # oiv: visualv vegetation
@@ -284,8 +284,20 @@ nve-conifers: vegetation/NVE-Conifers.oiv downloads/OIVPackageInstaller
 	$(OIV) "Z:$(CURDIR)/$<"
 	python3 -B vegetation/conifers.py --verify "$(GAME)/mods/update/x64/dlcpacks/NVE_vegetation/dlc.rpf" $<
 
+nve-bugfixes/NVE-Bugfixes.oiv nve-bugfixes/NVE-Bugfixes-Restore.oiv: downloads/NVE nve-bugfixes/patch.py nve-bugfixes/assembly.xml vegetation/conifers.py
+	python3 -B -m nve-bugfixes.patch $(if $(findstring Restore,$@),--restore) "$</1. NaturalVision Installer - PART ONE.oiv" $@.tmp
+	mv $@.tmp $@
+
+.PHONY: nve-bugfixes nve-bugfixes-restore
+nve-bugfixes: nve-bugfixes/NVE-Bugfixes.oiv
+nve-bugfixes-restore: nve-bugfixes/NVE-Bugfixes-Restore.oiv
+nve-bugfixes nve-bugfixes-restore: downloads/OIVPackageInstaller
+	test -f "$(GAME)/mods/update/x64/dlcpacks/NVE_vehicles/dlc.rpf"
+	$(OIV) "Z:$(CURDIR)/$(filter %.oiv,$^)"
+	python3 -B -m nve-bugfixes.patch --verify "$(GAME)/mods/update/x64/dlcpacks/NVE_vehicles/dlc.rpf" $(filter %.oiv,$^)
+
 .PHONY: nve nve-weapons
-nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv vegetation/NVE-Conifers.oiv
+nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv vegetation/NVE-Conifers.oiv nve-bugfixes/NVE-Bugfixes.oiv
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/1. NaturalVision Installer - PART ONE.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/2. NaturalVision Installer - PART TWO.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/3. NaturalVision Installer - PART THREE.oiv"
@@ -295,6 +307,7 @@ nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv vegetation/NVE-Co
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/5. NaturalVision Sounds Pack/INSTALL - NaturalVision Sounds Pack.oiv"
 	$(MAKE) nve-visualv
 	$(MAKE) nve-conifers
+	$(MAKE) nve-bugfixes
 
 nve-weapons: downloads/OIVPackageInstaller downloads/NVE
 	test -f "$(GAME)/mods/update/x64/dlcpacks/NVE/dlc.rpf"
