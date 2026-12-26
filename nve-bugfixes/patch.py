@@ -6,7 +6,7 @@ import struct
 from zipfile import ZipFile
 import zlib
 
-from vegetation.conifers import entries
+from vegetation.tree_lod import entries
 
 # The offsets and geometry ordering below apply only to these decoded NVE YFTs.
 HASHES = {

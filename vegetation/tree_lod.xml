@@ -1,9 +1,9 @@
 <package version="2.0" id="{ecdb6fd1-605d-461d-90e0-7334a77b9187}" target="Five">
   <metadata>
-    <name>NVE conifer detail distances</name>
+    <name>NVE tree detail distances</name>
     <version><major>1</major><minor>0</minor></version>
     <author><displayName>Local</displayName></author>
-    <description>Switch NVE conifers to medium and low detail at 75% of their original distances.</description>
+    <description>Switch NVE conifers and palms to medium and low detail at 75% of their original distances.</description>
   </metadata>
   <content>
     <archive path="update/x64/dlcpacks/NVE_vegetation/dlc.rpf" createIfNotExist="False" type="RPF7">

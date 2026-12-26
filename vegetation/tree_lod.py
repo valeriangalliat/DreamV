@@ -1,4 +1,4 @@
-"""Build and verify the 75% conifer LOD patch for GTA V Legacy."""
+"""Build and verify the 75% conifer and palm LOD patch for GTA V Legacy."""
 from pathlib import Path
 import argparse
 import struct
@@ -6,10 +6,23 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile, ZipInfo
 import zlib
 
+LOD_SCALE = 0.75
 PROPS = 'x64/veg_props.rpf'
-TARGETS = {f'prop_tree_cedar_0{i}' for i in (2, 3, 4)} | {
+CONIFERS = {f'prop_tree_cedar_0{i}' for i in (2, 3, 4)} | {
     f'prop_tree_cedar_s_0{i}' for i in (1, 2, 4, 5, 6)
 } | {'prop_tree_pine_01', 'prop_tree_pine_02', 'test_tree_cedar_trunk_001', 'prop_w_r_cedar_01'}
+
+
+# Fan 03A and Plant 01C have no second mesh. Huge 01B's separate _lod
+# drawable starts with a single triangle and is already a distance proxy.
+PALMS = {'palm_01', 'palm_02', 'palm_03', 'palm_04', 'prop_fan_palm_01a'} | {
+    'prop_palm_' + suffix for suffix in (
+        'fan_03_b', 'fan_03_c', 'fan_03_c_graff', 'fan_03_d', 'fan_03_d_graff', 'fan_04_d',
+        'huge_01a', 'huge_01b', 'med_01a', 'med_01b', 'med_01c', 'med_01d',
+        'sm_01a', 'sm_01d', 'sm_01e', 'sm_01f',
+    )
+}
+TARGETS = CONIFERS | PALMS
 
 
 def entries(data, base=0):
@@ -47,9 +60,11 @@ def scale(data):
     # Legacy DrawableBase: four model pointers at 0x50, four LOD floats at 0x70.
     tiers = struct.unpack_from('<4Q', data, 0x50)
     high, med, low, last = struct.unpack_from('<4f', data, 0x70)
+    if all(tiers[:2]) and not any(tiers[2:]) and 0 < high <= 200 and med == low == last == 9998:
+        return data[:112] + struct.pack('<f', high * LOD_SCALE) + data[116:]
     if not (all(tiers[:3]) and not tiers[3] and 0 < high < med < 200 and low == last == 9998):
         raise ValueError('Unexpected drawable layout')
-    return data[:112] + struct.pack('<2f', high * 0.75, med * 0.75) + data[120:]
+    return data[:112] + struct.pack('<2f', high * LOD_SCALE, med * LOD_SCALE) + data[120:]
 
 
 def build(installer, output):
@@ -71,8 +86,8 @@ def verify(installed, patch):
         for name, header, drawable in models(installed.read_bytes()):
             raw = package.read('content/' + name)
             if header != raw[:16] or drawable != zlib.decompress(raw[16:], -15):
-                raise ValueError('Installed conifer differs from patch: ' + name)
-    print(f'Verified {len(TARGETS)} installed NVE conifers')
+                raise ValueError('Installed tree differs from patch: ' + name)
+    print(f'Verified {len(CONIFERS)} installed NVE conifers and {len(PALMS)} palms')
 
 
 if __name__ == '__main__':

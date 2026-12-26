@@ -26,13 +26,3 @@ the effect on, but we weren’t sure we’d notice while driving. We didn’t me
 the impact on frame rate.
 
 The full install also includes the [Carbonizzare roof fix](../nve-bugfixes/README.md).
-
-## Forest performance
-
-The [conifer patch](../vegetation/conifers.py) switches 12 NVE pine and cedar
-models to lower detail at 75% of the usual distances. Trees remain visible
-just as far away. On the same daytime forest drive at 4K with ambient occlusion set to Normal, average frame rate
-rose from 23.79 to 25.28 FPS with no visible loss of detail while driving.
-
-`make nve-conifers` always starts from NVE Part One, so reinstalling never
-compounds the reduction.

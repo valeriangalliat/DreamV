@@ -24,6 +24,7 @@ V Remastered and both Forests of San Andreas packs each remove and re-add
 their entry in `dlclist.xml`. CodeWalker processes additions first, so the
 removals erase the new entries. That’s why `make vegetation` installs the
 [registration patch](vegetation/assembly.xml) last to restore all three.
+`make nve` applies the [tree LOD patch](vegetation/README.md) to NVE’s conifers and palms.
 
 ## CrossOver notes
 

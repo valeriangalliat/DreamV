@@ -236,16 +236,16 @@ drivev-nve/DriveV-NVE.oiv: downloads/DriveV downloads/NVE drivev-nve/merge.py dr
 drivev-nve: drivev-nve/DriveV-NVE.oiv downloads/OIVPackageInstaller
 	$(OIV) "Z:$(CURDIR)/$<"
 
-vegetation/NVE-Conifers.oiv: downloads/NVE vegetation/conifers.py vegetation/conifers.xml
-	python3 -B vegetation/conifers.py "$</1. NaturalVision Installer - PART ONE.oiv" $@
+vegetation/NVE-TreeLOD.oiv: downloads/NVE vegetation/tree_lod.py vegetation/tree_lod.xml
+	python3 -B vegetation/tree_lod.py "$</1. NaturalVision Installer - PART ONE.oiv" $@
 
-.PHONY: nve-conifers
-nve-conifers: vegetation/NVE-Conifers.oiv downloads/OIVPackageInstaller
+.PHONY: nve-tree-lod
+nve-tree-lod: vegetation/NVE-TreeLOD.oiv downloads/OIVPackageInstaller
 	test -f "$(GAME)/mods/update/x64/dlcpacks/NVE_vegetation/dlc.rpf"
 	$(OIV) "Z:$(CURDIR)/$<"
-	python3 -B vegetation/conifers.py --verify "$(GAME)/mods/update/x64/dlcpacks/NVE_vegetation/dlc.rpf" $<
+	python3 -B vegetation/tree_lod.py --verify "$(GAME)/mods/update/x64/dlcpacks/NVE_vegetation/dlc.rpf" $<
 
-nve-bugfixes/NVE-Bugfixes.oiv: downloads/NVE nve-bugfixes/patch.py nve-bugfixes/assembly.xml vegetation/conifers.py
+nve-bugfixes/NVE-Bugfixes.oiv: downloads/NVE nve-bugfixes/patch.py nve-bugfixes/assembly.xml vegetation/tree_lod.py
 	python3 -B -m nve-bugfixes.patch "$</1. NaturalVision Installer - PART ONE.oiv" $@
 
 .PHONY: nve-bugfixes
@@ -255,7 +255,7 @@ nve-bugfixes: nve-bugfixes/NVE-Bugfixes.oiv downloads/OIVPackageInstaller
 	python3 -B -m nve-bugfixes.patch --verify "$(GAME)/mods/update/x64/dlcpacks/NVE_vehicles/dlc.rpf" $<
 
 .PHONY: nve
-nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv vegetation/NVE-Conifers.oiv nve-bugfixes/NVE-Bugfixes.oiv
+nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv vegetation/NVE-TreeLOD.oiv nve-bugfixes/NVE-Bugfixes.oiv
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/1. NaturalVision Installer - PART ONE.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/2. NaturalVision Installer - PART TWO.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/3. NaturalVision Installer - PART THREE.oiv"
@@ -264,7 +264,7 @@ nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv vegetation/NVE-Co
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/4. High-Quality Weapon Decals/INSTALL - High-Quality Weapon Decals.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/Optional Add-Ons/5. NaturalVision Sounds Pack/INSTALL - NaturalVision Sounds Pack.oiv"
 	$(MAKE) nve-visualv
-	$(MAKE) nve-conifers
+	$(MAKE) nve-tree-lod
 	$(MAKE) nve-bugfixes
 
 # Install sequentially because all three packages modify dlclist.xml.
