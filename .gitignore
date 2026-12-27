@@ -1,6 +1,7 @@
 /downloads/*
 !/downloads/.gitkeep
 /one-offs/
+/media/
 .DS_Store
 *.dll
 *.oiv

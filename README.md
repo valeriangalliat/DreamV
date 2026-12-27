@@ -5,6 +5,21 @@ These are my favorite GTA V Legacy mods and settings, along with
 
 The name is a nod to DreamIV, a GTA IV graphics and realism mod pack I put together around 2011.
 
+![Car kicking up sand along the coast at sunset](https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/coast.jpg)
+
+<table>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/sawmill.jpg" alt="Pickup approaching the sawmill through the trees"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/downtown.jpg" alt="Driving toward illuminated downtown towers"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/underwater-rays.jpg" alt="Diver swimming through shafts of sunlight"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/helicopter-dusk.jpg" alt="Helicopter silhouetted against the last light over the ocean"></td>
+  </tr>
+</table>
+
+[View all screenshots](https://github.com/valeriangalliat/DreamV/tree/media#readme)
+
 ## Mods
 
 **Graphics and scenery**

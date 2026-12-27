@@ -359,3 +359,6 @@ downloads/VisualV:
 	rm $@.7z
 
 # }}}
+
+media:
+	git worktree add media media
