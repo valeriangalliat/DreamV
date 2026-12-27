@@ -217,8 +217,14 @@ downloads/ScriptHookV-SDK:
 # OIV {{{
 # =======
 
-.PHONY: oiv
-oiv: drivev drivev-optional-ai drivev-bike-tc vegetation nve drivev-nve
+# OIV packages write to the same archives. Either mod overwrites the shared vehicle files.
+.NOTPARALLEL:
+.PHONY: oiv drivev nve
+oiv: drivev-install vegetation nve-install
+drivev: drivev-install
+nve: nve-install
+oiv drivev nve:
+	$(MAKE) drivev-nve
 
 # Razed's November 2026 Legacy single-player release.
 downloads/NVE:
@@ -262,8 +268,8 @@ nve-bugfixes: nve-bugfixes/NVE-Bugfixes.oiv downloads/OIVPackageInstaller
 	$(OIV) "Z:$(CURDIR)/$<"
 	python3 -B -m nve-bugfixes.patch --verify "$(GAME)/mods/update/x64/dlcpacks/NVE_vehicles/dlc.rpf" $<
 
-.PHONY: nve
-nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv vegetation/NVE-TreeLOD.oiv nve-bugfixes/NVE-Bugfixes.oiv
+.PHONY: nve-install
+nve-install: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv vegetation/NVE-TreeLOD.oiv nve-bugfixes/NVE-Bugfixes.oiv
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/1. NaturalVision Installer - PART ONE.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/2. NaturalVision Installer - PART TWO.oiv"
 	$(OIV) "Z:$(CURDIR)/downloads/NVE/3. NaturalVision Installer - PART THREE.oiv"
@@ -275,7 +281,8 @@ nve: downloads/OIVPackageInstaller nve-visualv/NVE-VisualV.oiv vegetation/NVE-Tr
 	$(MAKE) nve-tree-lod
 	$(MAKE) nve-bugfixes
 
-# Install sequentially because all three packages modify dlclist.xml.
+# All three installers remove and re-add their dlclist.xml entries. CodeWalker
+# applies additions first, so the removals undo them. Register all three again last.
 .PHONY: vegetation
 vegetation: downloads/OIVPackageInstaller downloads/VRemastered downloads/ForestsOfSA vegetation/Vegetation-DLC.oiv $(SHVDN3)
 	$(OIV) "Z:$(CURDIR)/downloads/VRemastered/GTA V Remastered Enhanced v5.6.oiv"
@@ -298,7 +305,8 @@ downloads/ForestsOfSA:
 	unzip -joq $@.zip 'GTA V Legacy/*v5.*.oiv' -d $@
 	rm $@.zip
 
-# The entire mods directory belongs to this setup. Review loose files on OIV upgrades.
+# Deletes the entire mods directory. With --skip_backup we can't restore overwritten files.
+# Review loose files on OIV upgrades.
 # ScriptHookV also installs dinput8.dll, so keep it for independently installed ASIs.
 .PHONY: oiv-uninstall
 oiv-uninstall:
@@ -311,9 +319,11 @@ oiv-uninstall:
 			NVE/Libraries/DLSS/nvngx_dlssg.dll NVE/Libraries/XeSS/libxess_fg.dll NVE/Libraries/XeSS/libxell.dll \
 			"GTAV - RPH Launcher - RSG Version.bat" "GTAV - RPH Launcher - STEAM Version.bat"
 
-.PHONY: drivev
-drivev: downloads/OIVPackageInstaller downloads/DriveV
+.PHONY: drivev-install
+drivev-install: downloads/OIVPackageInstaller downloads/DriveV
 	$(OIV) "Z:$(CURDIR)/downloads/DriveV/Install.oiv"
+	$(MAKE) drivev-optional-ai
+	$(MAKE) drivev-bike-tc
 
 .PHONY: drivev-optional-ai
 drivev-optional-ai: drivev-optional-ai/DriveV-Optional-AI.oiv downloads/OIVPackageInstaller
