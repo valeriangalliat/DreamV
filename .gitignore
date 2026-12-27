@@ -1,0 +1,6 @@
+/clips/
+*.png
+*.jpg
+!/screenshots/*.jpg
+*.mp4
+.DS_Store
