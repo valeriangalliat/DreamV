@@ -5,16 +5,20 @@ These are my favorite GTA V Legacy mods and settings, along with
 
 The name is a nod to DreamIV, a GTA IV graphics and realism mod pack I put together around 2011.
 
-![Car kicking up sand along the coast at sunset](https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/coast.jpg)
+![Red sports car on a sunny street in Vespucci](https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/vespucci.jpg)
 
 <table>
   <tr>
     <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/sawmill.jpg" alt="Pickup approaching the sawmill through the trees"></td>
-    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/downtown.jpg" alt="Driving toward illuminated downtown towers"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/lake-parachute.jpg" alt="Blue parachute above a mountain lake"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/underwater-rays.jpg" alt="Diver swimming through shafts of sunlight"></td>
-    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/helicopter-dusk.jpg" alt="Helicopter silhouetted against the last light over the ocean"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/cabins.jpg" alt="Speedboat passing lakeside cabins"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/gas-station.jpg" alt="Car pulling into a brightly lit gas station"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/lakeside.jpg" alt="Car parked by the lake at dusk"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/helicopter-sunset.jpg" alt="Helicopter above the city at sunset"></td>
   </tr>
 </table>
 
