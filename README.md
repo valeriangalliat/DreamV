@@ -1,7 +1,6 @@
 # DreamV
 
-These are my favorite GTA V Legacy mods and settings, along with
-[what I learned running the game on my M1 Pro Mac](#crossover-notes) with CrossOver.
+These are my favorite GTA V Legacy mods and settings. Running on a M1 Pro Mac with [CrossOver](#crossover-notes).
 
 The name is a nod to DreamIV, a GTA IV graphics and realism mod pack I put together around 2011.
 
