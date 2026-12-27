@@ -87,7 +87,7 @@ video:
 	shot  coast                103   4       3; \
 	shot  seaplane              79   4       5; \
 	shot  sawmill              128   4.5     3; \
-	shot  downtown              52   5.2     3; \
+	shot  downtown              52   4.6     3; \
 	shot  desert-flight        153   3       5; \
 	shot  vespucci             426   4       5; \
 	shot  underwater-sunset     33   3.5     5; \
