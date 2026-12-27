@@ -3,7 +3,7 @@
      OpenIV and CodeWalker RPF Explorer both ran unreliably in our CrossOver tests. -->
 <package version="2.0" id="{c96c622d-e81f-40aa-89d6-5016758ad1de}" target="Five">
 <metadata>
-<name>DriveV Optional AI</name>
+<name>Drive V Optional AI</name>
 <version>
 <major>7</major>
 <minor>5</minor>

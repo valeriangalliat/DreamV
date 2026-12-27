@@ -1,6 +1,6 @@
 <package version="2.0" id="{D1DE201E-16F3-492D-BE10-84F6426E334D}" target="Five">
   <metadata>
-    <name>DriveV and NVE compatibility</name>
+    <name>Drive V and NVE compatibility</name>
     <version><major>1</major><minor>0</minor></version>
     <author><displayName>Local</displayName></author>
     <description>Merge Heists vehicle settings and vehicle upgrade stats.</description>

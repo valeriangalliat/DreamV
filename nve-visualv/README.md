@@ -22,7 +22,7 @@ VisualV's emergency lights looked too dim, and NVE's Brighter Emergency
 Lights add-on looked too bright. Stock NVE looked the most natural.
 
 We left out Volumetric Headlights. The beams looked better when we toggled
-the effect on, but we weren’t sure we’d notice while driving. We didn’t measure
+the effect on, but we weren't sure we'd notice while driving. We didn't measure
 the impact on frame rate.
 
 The full install also includes the [Carbonizzare roof fix](../nve-bugfixes/README.md).

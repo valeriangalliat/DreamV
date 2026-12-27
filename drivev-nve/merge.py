@@ -1,4 +1,4 @@
-"""Merge DriveV's vehicle changes into NVE using DriveV's restoration OIV as baseline."""
+"""Merge Drive V's vehicle changes into NVE using Drive V's restoration OIV as baseline."""
 
 from pathlib import Path
 from struct import iter_unpack, pack_into, unpack_from

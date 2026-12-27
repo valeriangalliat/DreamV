@@ -1,11 +1,11 @@
-# DriveV + NVE
+# Drive V + NVE
 
 Both mods replace the Heists DLC's `vehicles.meta` and the global `carcols.ymt`.
-The [merge](merge.py) uses DriveV's `Uninstall.oiv` as the stock reference.
+The [merge](merge.py) uses Drive V's `Uninstall.oiv` as the stock reference.
 It keeps changes from both mods and stops if they disagree on a vehicle
 field or a kit's upgrade stats.
 
-The Gang Burrito keeps DriveV's `GBURRITO` handling profile and NVE's rear
+The Gang Burrito keeps Drive V's `GBURRITO` handling profile and NVE's rear
 plate setting. The Tornado keeps its extra suspension levels.
 
 ## Why patch the binary directly?
