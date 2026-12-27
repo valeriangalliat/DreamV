@@ -1,7 +1,7 @@
 # GTA V Legacy on CrossOver
 
 Close GTA V and run `make install` (or just `make`). This setup uses the
-`Grand Theft Auto V` CrossOver bottle on macOS, Python 3 and `unar` (`brew install unar`).
+`Grand Theft Auto V` CrossOver bottle on macOS, Git, Python 3, Zig and `unar` (`brew install zig unar`).
 The [Makefile](Makefile) lists the mods, install order and settings.
 
 - To update one mod, run its target, e.g. `make ammunation`. Press `]` in Story Mode to reload all .NET scripts. Restart GTA V for ASI changes.
@@ -45,3 +45,4 @@ removals erase the new entries. That’s why `make vegetation` installs the
   Persistence3 identifies cars by plate, so [Random Plates](random-plates/RandomPlates.cs)
   replaces the common trainer plate `46EEK572` when you take the wheel.
 - [Landmarks](landmarks/README.md) marks points of interest on the map and shows nearby ones on the minimap.
+- [Collectibles on Map](collectibles-on-map/README.md) tracks collectibles on the map and minimap.

@@ -196,12 +196,20 @@ downloads/BlipLimitFix:
 	rm $@.zip
 
 .PHONY: collectibles-on-map
-collectibles-on-map: downloads/CollectiblesOnMap
-	cp $</CollectiblesOnMap.asi $</CollectiblesOnMap.ini "$(GAME)/"
+collectibles-on-map: downloads/collectibles-on-map downloads/ScriptHookV-SDK
+	zig c++ -target x86_64-windows-gnu -shared -O2 -std=c++17 -fms-extensions -fno-strict-aliasing \
+		-include collectibles-on-map/compat.h -isystem downloads/ScriptHookV-SDK/inc -I$</src \
+		$</src/*.cpp $</src/*/*.cpp downloads/ScriptHookV-SDK/lib/ScriptHookV.lib -luser32 \
+		-o downloads/CollectiblesOnMap.asi
+	cp downloads/CollectiblesOnMap.asi $</config/CollectiblesOnMap.ini "$(GAME)/"
 
-downloads/CollectiblesOnMap:
-	curl -fL https://github.com/rootBrz/collectibles-on-map-gta-5/releases/download/v1.1/Release.zip -o $@.zip
-	unzip -o $@.zip -d $@
+downloads/collectibles-on-map:
+	git clone --depth 1 --branch val https://github.com/valeriangalliat/collectibles-on-map-gta-5.git $@
+
+downloads/ScriptHookV-SDK:
+	curl -fL -e https://www.dev-c.com/gtav/scripthookv/ https://www.dev-c.com/files/ScriptHookV_SDK_1.0.617.1a.zip -o $@.zip
+	echo "56b6ad265b2b93aa4e73f79f97949d72f3683a35576b977e63dde91c6485fe22  $@.zip" | shasum -a 256 -c -
+	unzip -o $@.zip 'inc/*' 'lib/*' -d $@
 	rm $@.zip
 
 # }}}
