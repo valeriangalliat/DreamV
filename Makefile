@@ -1,5 +1,5 @@
 .DELETE_ON_ERROR:
-.PHONY: all screenshots
+.PHONY: all screenshots thumbnail
 all: screenshots
 
 shots := boulevard.jpg cabins.jpg canyon.jpg canyon-descent.jpg coast.jpg cockpit.jpg \
@@ -54,6 +54,15 @@ screenshots/source/white-bird.png:         clips/white-bird.mp4         Makefile
 $(gallery): screenshots/%.jpg: screenshots/source/%.png screenshots/patches/%.png Makefile
 	magick $< screenshots/patches/$*.png -composite -filter Lanczos -resize 1920x1080 \
 		-strip -sampling-factor 4:4:4 -quality 92 $@
+
+thumbnail: thumbnail/thumbnail.jpg
+
+thumbnail/m1-pro.png: thumbnail/m1-pro.swift
+	swift $< $@
+
+thumbnail/thumbnail.jpg: screenshots/source/vespucci.png screenshots/patches/vespucci.png thumbnail/m1-pro.png Makefile
+	magick $< screenshots/patches/vespucci.png -composite thumbnail/m1-pro.png \
+		-gravity northwest -geometry +80+72 -composite -strip -quality 91 $@
 
 # Render each shot with uncompressed audio so AAC padding only occurs once.
 .PHONY: video
