@@ -2,5 +2,6 @@
 *.png
 *.jpg
 !/screenshots/*.jpg
+!/thumbnail/preview.jpg
 *.mp4
 .DS_Store

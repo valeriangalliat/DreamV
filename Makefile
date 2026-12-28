@@ -1,6 +1,6 @@
 .DELETE_ON_ERROR:
 .PHONY: all screenshots thumbnail
-all: screenshots
+all: screenshots thumbnail/preview.jpg
 
 shots := boulevard.jpg cabins.jpg canyon.jpg canyon-descent.jpg coast.jpg cockpit.jpg \
      desert-flight.jpg downtown.jpg eastern-motel.jpg forest.jpg gas-station.jpg \
@@ -55,13 +55,22 @@ $(gallery): screenshots/%.jpg: screenshots/source/%.png screenshots/patches/%.pn
 	magick $< screenshots/patches/$*.png -composite -filter Lanczos -resize 1920x1080 \
 		-strip -sampling-factor 4:4:4 -quality 92 $@
 
+vespucci := screenshots/source/vespucci.png screenshots/patches/vespucci.png
+
+# GitHub preview
+thumbnail/preview.jpg: $(vespucci) Makefile
+	magick $(vespucci) -composite -filter Lanczos -resize 1920x1080 \
+		-fill 'rgba(0,0,0,0.72)' -draw 'roundrectangle 58,58 202,159 24,24' \
+		-fill white -draw 'polygon 113,81 113,136 160,108' \
+		-strip -sampling-factor 4:4:4 -quality 92 $@
+
 thumbnail: thumbnail/thumbnail.jpg
 
 thumbnail/m1-pro.png: thumbnail/m1-pro.swift
 	swift $< $@
 
-thumbnail/thumbnail.jpg: screenshots/source/vespucci.png screenshots/patches/vespucci.png thumbnail/m1-pro.png Makefile
-	magick $< screenshots/patches/vespucci.png -composite thumbnail/m1-pro.png \
+thumbnail/thumbnail.jpg: $(vespucci) thumbnail/m1-pro.png Makefile
+	magick $(vespucci) -composite thumbnail/m1-pro.png \
 		-gravity northwest -geometry +80+72 -composite -strip -quality 91 $@
 
 # Render each shot with uncompressed audio so AAC padding only occurs once.
