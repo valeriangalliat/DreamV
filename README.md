@@ -4,7 +4,7 @@ These are my favorite GTA V Legacy mods and settings. Running on a M1 Pro Mac wi
 
 The name is a nod to DreamIV, a GTA IV graphics and realism mod pack I put together around 2011.
 
-![Red sports car on a sunny street in Vespucci](https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/vespucci.jpg)
+[![YouTube showcase](https://raw.githubusercontent.com/valeriangalliat/DreamV/media/thumbnail/preview.jpg)](https://youtu.be/ZUirQRhztTg)
 
 <table>
   <tr>
@@ -21,7 +21,7 @@ The name is a nod to DreamIV, a GTA IV graphics and realism mod pack I put toget
   </tr>
 </table>
 
-[View all screenshots](https://github.com/valeriangalliat/DreamV/tree/media#readme)
+[View all screenshots](https://github.com/valeriangalliat/DreamV/tree/media#readme) | [YouTube showcase](https://youtu.be/ZUirQRhztTg)
 
 ## Mods
 
