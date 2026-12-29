@@ -4,7 +4,7 @@ These are my favorite GTA V Legacy mods and settings. Running on a M1 Pro Mac wi
 
 The name is a nod to DreamIV, a GTA IV graphics and realism mod pack I put together around 2011.
 
-[![YouTube showcase](https://raw.githubusercontent.com/valeriangalliat/DreamV/media/thumbnail/preview.jpg)](https://youtu.be/ZUirQRhztTg)
+[![YouTube showcase](https://raw.githubusercontent.com/valeriangalliat/DreamV/media/preview.jpg)](https://youtu.be/ZUirQRhztTg)
 
 <table>
   <tr>
@@ -13,10 +13,10 @@ The name is a nod to DreamIV, a GTA IV graphics and realism mod pack I put toget
   </tr>
   <tr>
     <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/cabins.jpg" alt="Speedboat passing lakeside cabins"></td>
-    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/gas-station.jpg" alt="Car pulling into a brightly lit gas station"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/colored-reflections.jpg" alt="Colorful facade reflected on North Rockford Drive"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/lakeside.jpg" alt="Car parked by the lake at dusk"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/valley-sunrise.jpg" alt="White station wagon overlooking a forested valley at sunrise"></td>
     <td width="50%"><img src="https://raw.githubusercontent.com/valeriangalliat/DreamV/media/screenshots/helicopter-sunset.jpg" alt="Helicopter above the city at sunset"></td>
   </tr>
 </table>
