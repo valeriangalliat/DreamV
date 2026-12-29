@@ -3,7 +3,7 @@
     <name>NVE with VisualV lighting and native clouds</name>
     <version><major>1</major><minor>0</minor></version>
     <author><displayName>Local</displayName></author>
-    <description>VisualV atmosphere and weather rotation with NVE weather effects, water and puddles.</description>
+    <description>VisualV atmosphere, lightning, underwater lighting and weather rotation with NVE rain and puddles.</description>
   </metadata>
   <content>
     <archive path="update/update.rpf" createIfNotExist="False" type="RPF7"/>

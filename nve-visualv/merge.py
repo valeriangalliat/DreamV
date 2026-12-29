@@ -10,7 +10,8 @@ HERE = Path(__file__).resolve().parent
 DATA = "common/data/"
 LEVELS = DATA + "levels/gta5/"
 TC = DATA + "timecycle/"
-NVE_LIGHTING_KEYS = (
+NVE_SETTINGS_KEYS = (
+    b"rain.NumberParticles",
     b"car.sirens.SpecularFade",
     b"car.sirens.ShadowFade",
     b"vehicle.lights.fadeDistance.sirens",
@@ -63,11 +64,11 @@ def settings(nve, visualv):
     if not values or len(nve_fields) != len(values) or len(keys) != len(values) or set(keys) != values.keys():
         raise ValueError("Expected matching, unique puddle settings in NVE and VisualV")
     result = puddles.sub(lambda m: m[1] + m[2] + values[m[1].lower()], visualv)
-    for key in NVE_LIGHTING_KEYS:
+    for key in NVE_SETTINGS_KEYS:
         field = re.compile(rb"(?m)^(" + re.escape(key) + rb"[ \t]+)([^\s#]+)")
         matches = field.findall(nve)
         if len(matches) != 1 or len(field.findall(result)) != 1:
-            raise ValueError(f"Expected one lighting setting for {key!r}")
+            raise ValueError(f"Expected one setting for {key!r}")
         result = field.sub(lambda m: m[1] + matches[0][1], result)
     fix = ET.parse(HERE.parent / "underwater-perf-fix/assembly.xml")
     line = fix.findtext(".//replace[@line='bokeh.cocThreshold']").encode()
@@ -85,7 +86,9 @@ def build(nve, visualv, output):
         return visualv.read("content/update.rpf/" + path)
 
     paths = [DATA + "clouds.xml", DATA + "cloudkeyframes.xml", LEVELS + "time.xml",
+             DATA + "effects/vfxlightningsettings.xml", DATA + "watertune.xml", TC + "underwater_deep.xml",
              "x64/levels/gta5/cloudhats/v_clouds.rpf"]
+    paths.extend(DATA + f"lensflare_{character}.xml" for character in ("f", "m", "t"))
     paths.extend(TC + f"w_{sky}.xml" for sky in CYCLES)
     files = {path: read_visualv(path) for path in paths}
     files["x64/textures/graphics.ytd"] = read_nve("graphics.ytd")
@@ -96,13 +99,18 @@ def build(nve, visualv, output):
         read_nve("weather.xml"), read_visualv(weather_path), files[DATA + "cloudkeyframes.xml"]
     )
 
-    # Names can move between modifier files. VisualV wins across all four.
+    # A shared modifier can live in different files in the two mods.
     names = [f"timecycle_mods_{i}.xml" for i in range(1, 5)]
     mods = {name: ET.fromstring(read_visualv(TC + name)) for name in names}
     known = {m.attrib["name"].lower() for doc in mods.values() for m in doc}
     for name, doc in mods.items():
-        nve_mods = ET.fromstring(read_nve(name))
-        doc.extend(m for m in nve_mods if m.attrib["name"].lower() not in known)
+        for modifier in ET.fromstring(read_nve(name)):
+            key = modifier.attrib["name"]
+            if key.lower() in known:
+                continue
+            if key == "WATER_lab_cooling":  # NVE declares 95 fields but supplies 96.
+                modifier.set("numMods", str(len(modifier)))
+            doc.append(modifier)
         files[TC + name] = xml(doc)
 
     manifest = ET.parse(HERE / "assembly.xml").getroot()

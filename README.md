@@ -27,7 +27,7 @@ The name is a nod to DreamIV, a GTA IV graphics and realism mod pack I put toget
 
 **Graphics and scenery**
 
-- [VisualV](https://www.gta5-mods.com/misc/visualv) sets the overall atmosphere through lighting, clouds and fog.
+- [VisualV](https://www.gta5-mods.com/misc/visualv) sets the overall atmosphere through lighting, clouds, fog, lightning and underwater visibility.
 - [NaturalVision Evolved](https://razedmods.com/gtavlegacy) overhauls world textures, models and vegetation. The [merge with VisualV](nve-visualv/README.md) keeps NVE's rain and vehicle lighting.
   - My [tree LOD patch](vegetation/README.md) switches distant trees to simpler models sooner to improve performance in forests.
 - [GTA V Remastered: Enhanced](https://www.gta5-mods.com/maps/gta-v-remastered-enhanced) adds trees and other vegetation around Los Santos.
