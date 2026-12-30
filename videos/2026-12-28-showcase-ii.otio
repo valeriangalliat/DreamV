@@ -40,18 +40,18 @@
                                 "Link Group ID": 1
                             }
                         },
-                        "name": "2026-12-28 19-13-57.mp4",
+                        "name": "2026-12-28 16-36-49.mp4",
                         "source_range": {
                             "OTIO_SCHEMA": "TimeRange.1",
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 144.0
+                                "value": 126.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 119808.0
+                                "value": 49368.0
                             }
                         },
                         "effects": [
@@ -70,14 +70,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "-118808": {
+                                                    "-48368": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "-119808": {
+                                                    "-49368": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -95,11 +95,11 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "-118808": {
+                                                    "-48368": {
                                                         "Value": 1.0,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "-119808": {
+                                                    "-49368": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     }
@@ -124,13 +124,13 @@
                             "DEFAULT_MEDIA": {
                                 "OTIO_SCHEMA": "ExternalReference.1",
                                 "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
+                                "name": "2026-12-28 16-36-49.mp4",
                                 "available_range": {
                                     "OTIO_SCHEMA": "TimeRange.1",
                                     "duration": {
                                         "OTIO_SCHEMA": "RationalTime.1",
                                         "rate": 30.0,
-                                        "value": 127670.0
+                                        "value": 78748.0
                                     },
                                     "start_time": {
                                         "OTIO_SCHEMA": "RationalTime.1",
@@ -139,7 +139,7 @@
                                     }
                                 },
                                 "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
+                                "target_url": "/Users/val/Movies/2026-12-28 16-36-49.mp4"
                             }
                         },
                         "active_media_reference_key": "DEFAULT_MEDIA"
@@ -157,12 +157,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 122.0
+                                "value": 162.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 112239.0
+                                "value": 30534.0
                             }
                         },
                         "effects": [
@@ -181,14 +181,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "-111239": {
+                                                    "-29498": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "-112239": {
+                                                    "-30499": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -206,11 +206,11 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "-111239": {
+                                                    "-29498": {
                                                         "Value": 1.0,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "-112239": {
+                                                    "-30499": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     }
@@ -260,450 +260,6 @@
                         "metadata": {
                             "Resolve_OTIO": {
                                 "Link Group ID": 3
-                            }
-                        },
-                        "name": "2026-12-28 19-13-57.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 114.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 116775.0
-                            }
-                        },
-                        "effects": [
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Display Type": 1,
-                                        "Effect Name": "Dynamic Zoom",
-                                        "Enabled": false,
-                                        "Name": "Dynamic Zoom",
-                                        "Parameters": [
-                                            {
-                                                "Default Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Key Frames": {
-                                                    "-115775": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    },
-                                                    "-116775": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomCenter",
-                                                "Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Variant Type": "POINTF"
-                                            },
-                                            {
-                                                "Default Parameter Value": 1.0,
-                                                "Key Frames": {
-                                                    "-115775": {
-                                                        "Value": 1.0,
-                                                        "Variant Type": "Double"
-                                                    },
-                                                    "-116775": {
-                                                        "Value": 0.8,
-                                                        "Variant Type": "Double"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomScale",
-                                                "Parameter Value": 1.0,
-                                                "Variant Type": "Double",
-                                                "maxValue": 100.0,
-                                                "minValue": 0.01
-                                            }
-                                        ],
-                                        "Type": 59
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            }
-                        ],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 127670.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Link Group ID": 4
-                            }
-                        },
-                        "name": "2026-12-28 19-13-57.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 129.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 26829.0
-                            }
-                        },
-                        "effects": [
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Display Type": 1,
-                                        "Effect Name": "Dynamic Zoom",
-                                        "Enabled": false,
-                                        "Name": "Dynamic Zoom",
-                                        "Parameters": [
-                                            {
-                                                "Default Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Key Frames": {
-                                                    "-25829": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    },
-                                                    "-26829": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomCenter",
-                                                "Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Variant Type": "POINTF"
-                                            },
-                                            {
-                                                "Default Parameter Value": 1.0,
-                                                "Key Frames": {
-                                                    "-25829": {
-                                                        "Value": 1.0,
-                                                        "Variant Type": "Double"
-                                                    },
-                                                    "-26829": {
-                                                        "Value": 0.8,
-                                                        "Variant Type": "Double"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomScale",
-                                                "Parameter Value": 1.0,
-                                                "Variant Type": "Double",
-                                                "maxValue": 100.0,
-                                                "minValue": 0.01
-                                            }
-                                        ],
-                                        "Type": 59
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            }
-                        ],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 127670.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Link Group ID": 5
-                            }
-                        },
-                        "name": "2026-12-28 19-13-57.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 102.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 31749.0
-                            }
-                        },
-                        "effects": [
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Display Type": 1,
-                                        "Effect Name": "Dynamic Zoom",
-                                        "Enabled": false,
-                                        "Name": "Dynamic Zoom",
-                                        "Parameters": [
-                                            {
-                                                "Default Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Key Frames": {
-                                                    "-30749": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    },
-                                                    "-31749": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomCenter",
-                                                "Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Variant Type": "POINTF"
-                                            },
-                                            {
-                                                "Default Parameter Value": 1.0,
-                                                "Key Frames": {
-                                                    "-30749": {
-                                                        "Value": 1.0,
-                                                        "Variant Type": "Double"
-                                                    },
-                                                    "-31749": {
-                                                        "Value": 0.8,
-                                                        "Variant Type": "Double"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomScale",
-                                                "Parameter Value": 1.0,
-                                                "Variant Type": "Double",
-                                                "maxValue": 100.0,
-                                                "minValue": 0.01
-                                            }
-                                        ],
-                                        "Type": 59
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            }
-                        ],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 127670.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Link Group ID": 6
-                            }
-                        },
-                        "name": "2026-12-28 19-13-57.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 117.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 120441.0
-                            }
-                        },
-                        "effects": [
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Display Type": 1,
-                                        "Effect Name": "Dynamic Zoom",
-                                        "Enabled": false,
-                                        "Name": "Dynamic Zoom",
-                                        "Parameters": [
-                                            {
-                                                "Default Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Key Frames": {
-                                                    "-119441": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    },
-                                                    "-120441": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomCenter",
-                                                "Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Variant Type": "POINTF"
-                                            },
-                                            {
-                                                "Default Parameter Value": 1.0,
-                                                "Key Frames": {
-                                                    "-119441": {
-                                                        "Value": 1.0,
-                                                        "Variant Type": "Double"
-                                                    },
-                                                    "-120441": {
-                                                        "Value": 0.8,
-                                                        "Variant Type": "Double"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomScale",
-                                                "Parameter Value": 1.0,
-                                                "Variant Type": "Double",
-                                                "maxValue": 100.0,
-                                                "minValue": 0.01
-                                            }
-                                        ],
-                                        "Type": 59
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            }
-                        ],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 127670.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Link Group ID": 7
                             }
                         },
                         "name": "2026-12-28 19-13-57.mp4",
@@ -814,7 +370,7 @@
                         "OTIO_SCHEMA": "Clip.2",
                         "metadata": {
                             "Resolve_OTIO": {
-                                "Link Group ID": 8
+                                "Link Group ID": 4
                             }
                         },
                         "name": "2026-12-28 19-13-57.mp4",
@@ -823,12 +379,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 123.0
+                                "value": 138.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 1932.0000000000003
+                                "value": 1899.0
                             }
                         },
                         "effects": [
@@ -847,14 +403,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "-1932": {
+                                                    "-1899": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "-932": {
+                                                    "-899": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -872,12 +428,456 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "-1932": {
+                                                    "-1899": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "-932": {
+                                                    "-899": {
                                                         "Value": 1.0,
+                                                        "Variant Type": "Double"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomScale",
+                                                "Parameter Value": 1.0,
+                                                "Variant Type": "Double",
+                                                "maxValue": 100.0,
+                                                "minValue": 0.01
+                                            }
+                                        ],
+                                        "Type": 59
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            }
+                        ],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "2026-12-28 19-13-57.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 127670.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Link Group ID": 5
+                            }
+                        },
+                        "name": "2026-12-28 16-36-49.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 117.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 65688.0
+                            }
+                        },
+                        "effects": [
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Display Type": 1,
+                                        "Effect Name": "Dynamic Zoom",
+                                        "Enabled": false,
+                                        "Name": "Dynamic Zoom",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Key Frames": {
+                                                    "-64688": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    },
+                                                    "-65688": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomCenter",
+                                                "Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Variant Type": "POINTF"
+                                            },
+                                            {
+                                                "Default Parameter Value": 1.0,
+                                                "Key Frames": {
+                                                    "-64688": {
+                                                        "Value": 1.0,
+                                                        "Variant Type": "Double"
+                                                    },
+                                                    "-65688": {
+                                                        "Value": 0.8,
+                                                        "Variant Type": "Double"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomScale",
+                                                "Parameter Value": 1.0,
+                                                "Variant Type": "Double",
+                                                "maxValue": 100.0,
+                                                "minValue": 0.01
+                                            }
+                                        ],
+                                        "Type": 59
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            }
+                        ],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "2026-12-28 16-36-49.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 78748.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "/Users/val/Movies/2026-12-28 16-36-49.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Link Group ID": 6
+                            }
+                        },
+                        "name": "2026-12-28 19-13-57.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 129.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 26829.0
+                            }
+                        },
+                        "effects": [
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Display Type": 1,
+                                        "Effect Name": "Dynamic Zoom",
+                                        "Enabled": false,
+                                        "Name": "Dynamic Zoom",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Key Frames": {
+                                                    "-25829": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    },
+                                                    "-26829": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomCenter",
+                                                "Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Variant Type": "POINTF"
+                                            },
+                                            {
+                                                "Default Parameter Value": 1.0,
+                                                "Key Frames": {
+                                                    "-25829": {
+                                                        "Value": 1.0,
+                                                        "Variant Type": "Double"
+                                                    },
+                                                    "-26829": {
+                                                        "Value": 0.8,
+                                                        "Variant Type": "Double"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomScale",
+                                                "Parameter Value": 1.0,
+                                                "Variant Type": "Double",
+                                                "maxValue": 100.0,
+                                                "minValue": 0.01
+                                            }
+                                        ],
+                                        "Type": 59
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            }
+                        ],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "2026-12-28 19-13-57.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 127670.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Link Group ID": 7
+                            }
+                        },
+                        "name": "2026-12-28 19-13-57.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 132.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 36282.0
+                            }
+                        },
+                        "effects": [
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Display Type": 1,
+                                        "Effect Name": "Dynamic Zoom",
+                                        "Enabled": false,
+                                        "Name": "Dynamic Zoom",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Key Frames": {
+                                                    "-35282": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    },
+                                                    "-36282": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomCenter",
+                                                "Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Variant Type": "POINTF"
+                                            },
+                                            {
+                                                "Default Parameter Value": 1.0,
+                                                "Key Frames": {
+                                                    "-35282": {
+                                                        "Value": 1.0,
+                                                        "Variant Type": "Double"
+                                                    },
+                                                    "-36282": {
+                                                        "Value": 0.8,
+                                                        "Variant Type": "Double"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomScale",
+                                                "Parameter Value": 1.0,
+                                                "Variant Type": "Double",
+                                                "maxValue": 100.0,
+                                                "minValue": 0.01
+                                            }
+                                        ],
+                                        "Type": 59
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            }
+                        ],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "2026-12-28 19-13-57.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 127670.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Link Group ID": 8
+                            }
+                        },
+                        "name": "2026-12-28 19-13-57.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 102.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 45321.0
+                            }
+                        },
+                        "effects": [
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Display Type": 1,
+                                        "Effect Name": "Dynamic Zoom",
+                                        "Enabled": false,
+                                        "Name": "Dynamic Zoom",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Key Frames": {
+                                                    "-44321": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    },
+                                                    "-45321": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomCenter",
+                                                "Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Variant Type": "POINTF"
+                                            },
+                                            {
+                                                "Default Parameter Value": 1.0,
+                                                "Key Frames": {
+                                                    "-44321": {
+                                                        "Value": 1.0,
+                                                        "Variant Type": "Double"
+                                                    },
+                                                    "-45321": {
+                                                        "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     }
                                                 },
@@ -934,12 +934,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 207.0
+                                "value": 123.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 7578.0
+                                "value": 110985.0
                             }
                         },
                         "effects": [
@@ -958,14 +958,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "-6578": {
+                                                    "-109985": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "-7578": {
+                                                    "-110985": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -983,11 +983,11 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "-6578": {
+                                                    "-109985": {
                                                         "Value": 1.0,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "-7578": {
+                                                    "-110985": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     }
@@ -1045,12 +1045,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 144.0
+                                "value": 120.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 17847.0
+                                "value": 119922.0
                             }
                         },
                         "effects": [
@@ -1069,14 +1069,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "-16847": {
+                                                    "-118922": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "-17847": {
+                                                    "-119922": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -1094,11 +1094,11 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "-16847": {
+                                                    "-118922": {
                                                         "Value": 1.0,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "-17847": {
+                                                    "-119922": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     }
@@ -1148,117 +1148,6 @@
                         "metadata": {
                             "Resolve_OTIO": {
                                 "Link Group ID": 11
-                            }
-                        },
-                        "name": "2026-12-28 19-13-57.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 93.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 45336.0
-                            }
-                        },
-                        "effects": [
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Display Type": 1,
-                                        "Effect Name": "Dynamic Zoom",
-                                        "Enabled": false,
-                                        "Name": "Dynamic Zoom",
-                                        "Parameters": [
-                                            {
-                                                "Default Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Key Frames": {
-                                                    "-44336": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    },
-                                                    "-45336": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomCenter",
-                                                "Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Variant Type": "POINTF"
-                                            },
-                                            {
-                                                "Default Parameter Value": 1.0,
-                                                "Key Frames": {
-                                                    "-44336": {
-                                                        "Value": 1.0,
-                                                        "Variant Type": "Double"
-                                                    },
-                                                    "-45336": {
-                                                        "Value": 0.8,
-                                                        "Variant Type": "Double"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomScale",
-                                                "Parameter Value": 1.0,
-                                                "Variant Type": "Double",
-                                                "maxValue": 100.0,
-                                                "minValue": 0.01
-                                            }
-                                        ],
-                                        "Type": 59
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            }
-                        ],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 127670.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Link Group ID": 12
                             }
                         },
                         "name": "2026-12-28 19-13-57.mp4",
@@ -1369,7 +1258,7 @@
                         "OTIO_SCHEMA": "Clip.2",
                         "metadata": {
                             "Resolve_OTIO": {
-                                "Link Group ID": 13
+                                "Link Group ID": 12
                             }
                         },
                         "name": "2026-12-28 19-13-57.mp4",
@@ -1378,12 +1267,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 105.0
+                                "value": 90.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 56541.0
+                                "value": 51834.0
                             }
                         },
                         "effects": [
@@ -1402,14 +1291,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "-55541": {
+                                                    "-50834": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "-56541": {
+                                                    "-51834": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -1427,11 +1316,122 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "-55541": {
+                                                    "-50834": {
                                                         "Value": 1.0,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "-56541": {
+                                                    "-51834": {
+                                                        "Value": 0.8,
+                                                        "Variant Type": "Double"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomScale",
+                                                "Parameter Value": 1.0,
+                                                "Variant Type": "Double",
+                                                "maxValue": 100.0,
+                                                "minValue": 0.01
+                                            }
+                                        ],
+                                        "Type": 59
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            }
+                        ],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "2026-12-28 19-13-57.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 127670.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Link Group ID": 13
+                            }
+                        },
+                        "name": "2026-12-28 19-13-57.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 132.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 59223.0
+                            }
+                        },
+                        "effects": [
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Display Type": 1,
+                                        "Effect Name": "Dynamic Zoom",
+                                        "Enabled": false,
+                                        "Name": "Dynamic Zoom",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Key Frames": {
+                                                    "-58223": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    },
+                                                    "-59223": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomCenter",
+                                                "Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Variant Type": "POINTF"
+                                            },
+                                            {
+                                                "Default Parameter Value": 1.0,
+                                                "Key Frames": {
+                                                    "-58223": {
+                                                        "Value": 1.0,
+                                                        "Variant Type": "Double"
+                                                    },
+                                                    "-59223": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     }
@@ -1489,12 +1489,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 132.0
+                                "value": 135.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 60216.0
+                                "value": 60249.0
                             }
                         },
                         "effects": [
@@ -1513,14 +1513,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "-59216": {
+                                                    "-59249": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "-60216": {
+                                                    "-60249": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -1538,11 +1538,11 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "-59216": {
+                                                    "-59249": {
                                                         "Value": 1.0,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "-60216": {
+                                                    "-60249": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     }
@@ -1600,12 +1600,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 144.0
+                                "value": 150.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 115683.0
+                                "value": 115695.0
                             }
                         },
                         "effects": [
@@ -1624,14 +1624,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "-114683": {
+                                                    "-114695": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "-115683": {
+                                                    "-115695": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -1649,11 +1649,11 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "-114683": {
+                                                    "-114695": {
                                                         "Value": 1.0,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "-115683": {
+                                                    "-115695": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     }
@@ -1733,18 +1733,18 @@
                                 "Link Group ID": 1
                             }
                         },
-                        "name": "2026-12-28 19-13-57.mp4",
+                        "name": "2026-12-28 16-36-49.mp4",
                         "source_range": {
                             "OTIO_SCHEMA": "TimeRange.1",
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 144.0
+                                "value": 126.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 119808.0
+                                "value": 49368.0
                             }
                         },
                         "effects": [],
@@ -1754,13 +1754,13 @@
                             "DEFAULT_MEDIA": {
                                 "OTIO_SCHEMA": "ExternalReference.1",
                                 "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
+                                "name": "2026-12-28 16-36-49.mp4",
                                 "available_range": {
                                     "OTIO_SCHEMA": "TimeRange.1",
                                     "duration": {
                                         "OTIO_SCHEMA": "RationalTime.1",
                                         "rate": 30.0,
-                                        "value": 127670.0
+                                        "value": 78748.0
                                     },
                                     "start_time": {
                                         "OTIO_SCHEMA": "RationalTime.1",
@@ -1769,7 +1769,7 @@
                                     }
                                 },
                                 "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
+                                "target_url": "/Users/val/Movies/2026-12-28 16-36-49.mp4"
                             }
                         },
                         "active_media_reference_key": "DEFAULT_MEDIA"
@@ -1825,12 +1825,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 122.0
+                                "value": 162.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 112239.0
+                                "value": 30534.0
                             }
                         },
                         "effects": [],
@@ -1903,350 +1903,6 @@
                                     }
                                 ],
                                 "Link Group ID": 3
-                            }
-                        },
-                        "name": "2026-12-28 19-13-57.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 114.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 116775.0
-                            }
-                        },
-                        "effects": [],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 127670.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Transition.1",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Effects": {
-                                    "Display Type": 1,
-                                    "Effect Name": "Cross Fade 0 dB",
-                                    "Enabled": true,
-                                    "Name": "Cross Fade",
-                                    "Parameters": [],
-                                    "Type": 40
-                                },
-                                "Transition Type": "Cross Fade 0DB"
-                            }
-                        },
-                        "name": "Cross Fade 0 dB",
-                        "in_offset": {
-                            "OTIO_SCHEMA": "RationalTime.1",
-                            "rate": 30.0,
-                            "value": 2.0
-                        },
-                        "out_offset": {
-                            "OTIO_SCHEMA": "RationalTime.1",
-                            "rate": 30.0,
-                            "value": 2.0
-                        },
-                        "transition_type": "SMPTE_Dissolve"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Channels": [
-                                    {
-                                        "Source Channel ID": 0,
-                                        "Source Track ID": 0
-                                    },
-                                    {
-                                        "Source Channel ID": 1,
-                                        "Source Track ID": 0
-                                    }
-                                ],
-                                "Link Group ID": 4
-                            }
-                        },
-                        "name": "2026-12-28 19-13-57.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 129.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 26829.0
-                            }
-                        },
-                        "effects": [],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 127670.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Transition.1",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Effects": {
-                                    "Display Type": 1,
-                                    "Effect Name": "Cross Fade 0 dB",
-                                    "Enabled": true,
-                                    "Name": "Cross Fade",
-                                    "Parameters": [],
-                                    "Type": 40
-                                },
-                                "Transition Type": "Cross Fade 0DB"
-                            }
-                        },
-                        "name": "Cross Fade 0 dB",
-                        "in_offset": {
-                            "OTIO_SCHEMA": "RationalTime.1",
-                            "rate": 30.0,
-                            "value": 2.0
-                        },
-                        "out_offset": {
-                            "OTIO_SCHEMA": "RationalTime.1",
-                            "rate": 30.0,
-                            "value": 2.0
-                        },
-                        "transition_type": "SMPTE_Dissolve"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Channels": [
-                                    {
-                                        "Source Channel ID": 0,
-                                        "Source Track ID": 0
-                                    },
-                                    {
-                                        "Source Channel ID": 1,
-                                        "Source Track ID": 0
-                                    }
-                                ],
-                                "Link Group ID": 5
-                            }
-                        },
-                        "name": "2026-12-28 19-13-57.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 102.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 31749.0
-                            }
-                        },
-                        "effects": [],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 127670.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Transition.1",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Effects": {
-                                    "Display Type": 1,
-                                    "Effect Name": "Cross Fade 0 dB",
-                                    "Enabled": true,
-                                    "Name": "Cross Fade",
-                                    "Parameters": [],
-                                    "Type": 40
-                                },
-                                "Transition Type": "Cross Fade 0DB"
-                            }
-                        },
-                        "name": "Cross Fade 0 dB",
-                        "in_offset": {
-                            "OTIO_SCHEMA": "RationalTime.1",
-                            "rate": 30.0,
-                            "value": 2.0
-                        },
-                        "out_offset": {
-                            "OTIO_SCHEMA": "RationalTime.1",
-                            "rate": 30.0,
-                            "value": 2.0
-                        },
-                        "transition_type": "SMPTE_Dissolve"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Channels": [
-                                    {
-                                        "Source Channel ID": 0,
-                                        "Source Track ID": 0
-                                    },
-                                    {
-                                        "Source Channel ID": 1,
-                                        "Source Track ID": 0
-                                    }
-                                ],
-                                "Link Group ID": 6
-                            }
-                        },
-                        "name": "2026-12-28 19-13-57.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 117.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 120441.0
-                            }
-                        },
-                        "effects": [],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 127670.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Transition.1",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Effects": {
-                                    "Display Type": 1,
-                                    "Effect Name": "Cross Fade 0 dB",
-                                    "Enabled": true,
-                                    "Name": "Cross Fade",
-                                    "Parameters": [],
-                                    "Type": 40
-                                },
-                                "Transition Type": "Cross Fade 0DB"
-                            }
-                        },
-                        "name": "Cross Fade 0 dB",
-                        "in_offset": {
-                            "OTIO_SCHEMA": "RationalTime.1",
-                            "rate": 30.0,
-                            "value": 2.0
-                        },
-                        "out_offset": {
-                            "OTIO_SCHEMA": "RationalTime.1",
-                            "rate": 30.0,
-                            "value": 2.0
-                        },
-                        "transition_type": "SMPTE_Dissolve"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Channels": [
-                                    {
-                                        "Source Channel ID": 0,
-                                        "Source Track ID": 0
-                                    },
-                                    {
-                                        "Source Channel ID": 1,
-                                        "Source Track ID": 0
-                                    }
-                                ],
-                                "Link Group ID": 7
                             }
                         },
                         "name": "2026-12-28 19-13-57.mp4",
@@ -2332,6 +1988,350 @@
                                         "Source Track ID": 0
                                     }
                                 ],
+                                "Link Group ID": 4
+                            }
+                        },
+                        "name": "2026-12-28 19-13-57.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 138.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 1899.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "2026-12-28 19-13-57.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 127670.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Display Type": 1,
+                                    "Effect Name": "Cross Fade 0 dB",
+                                    "Enabled": true,
+                                    "Name": "Cross Fade",
+                                    "Parameters": [],
+                                    "Type": 40
+                                },
+                                "Transition Type": "Cross Fade 0DB"
+                            }
+                        },
+                        "name": "Cross Fade 0 dB",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 30.0,
+                            "value": 2.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 30.0,
+                            "value": 2.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Channels": [
+                                    {
+                                        "Source Channel ID": 0,
+                                        "Source Track ID": 0
+                                    },
+                                    {
+                                        "Source Channel ID": 1,
+                                        "Source Track ID": 0
+                                    }
+                                ],
+                                "Link Group ID": 5
+                            }
+                        },
+                        "name": "2026-12-28 16-36-49.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 117.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 65688.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "2026-12-28 16-36-49.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 78748.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "/Users/val/Movies/2026-12-28 16-36-49.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Display Type": 1,
+                                    "Effect Name": "Cross Fade 0 dB",
+                                    "Enabled": true,
+                                    "Name": "Cross Fade",
+                                    "Parameters": [],
+                                    "Type": 40
+                                },
+                                "Transition Type": "Cross Fade 0DB"
+                            }
+                        },
+                        "name": "Cross Fade 0 dB",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 30.0,
+                            "value": 2.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 30.0,
+                            "value": 2.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Channels": [
+                                    {
+                                        "Source Channel ID": 0,
+                                        "Source Track ID": 0
+                                    },
+                                    {
+                                        "Source Channel ID": 1,
+                                        "Source Track ID": 0
+                                    }
+                                ],
+                                "Link Group ID": 6
+                            }
+                        },
+                        "name": "2026-12-28 19-13-57.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 129.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 26829.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "2026-12-28 19-13-57.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 127670.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Display Type": 1,
+                                    "Effect Name": "Cross Fade 0 dB",
+                                    "Enabled": true,
+                                    "Name": "Cross Fade",
+                                    "Parameters": [],
+                                    "Type": 40
+                                },
+                                "Transition Type": "Cross Fade 0DB"
+                            }
+                        },
+                        "name": "Cross Fade 0 dB",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 30.0,
+                            "value": 2.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 30.0,
+                            "value": 2.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Channels": [
+                                    {
+                                        "Source Channel ID": 0,
+                                        "Source Track ID": 0
+                                    },
+                                    {
+                                        "Source Channel ID": 1,
+                                        "Source Track ID": 0
+                                    }
+                                ],
+                                "Link Group ID": 7
+                            }
+                        },
+                        "name": "2026-12-28 19-13-57.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 132.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 36282.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "2026-12-28 19-13-57.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 127670.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Display Type": 1,
+                                    "Effect Name": "Cross Fade 0 dB",
+                                    "Enabled": true,
+                                    "Name": "Cross Fade",
+                                    "Parameters": [],
+                                    "Type": 40
+                                },
+                                "Transition Type": "Cross Fade 0DB"
+                            }
+                        },
+                        "name": "Cross Fade 0 dB",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 30.0,
+                            "value": 2.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 30.0,
+                            "value": 2.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Channels": [
+                                    {
+                                        "Source Channel ID": 0,
+                                        "Source Track ID": 0
+                                    },
+                                    {
+                                        "Source Channel ID": 1,
+                                        "Source Track ID": 0
+                                    }
+                                ],
                                 "Link Group ID": 8
                             }
                         },
@@ -2341,12 +2341,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 123.0
+                                "value": 102.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 1932.0000000000003
+                                "value": 45321.0
                             }
                         },
                         "effects": [],
@@ -2427,12 +2427,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 207.0
+                                "value": 123.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 7578.0
+                                "value": 110985.0
                             }
                         },
                         "effects": [],
@@ -2513,12 +2513,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 144.0
+                                "value": 120.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 17847.0
+                                "value": 119922.0
                             }
                         },
                         "effects": [],
@@ -2591,92 +2591,6 @@
                                     }
                                 ],
                                 "Link Group ID": 11
-                            }
-                        },
-                        "name": "2026-12-28 19-13-57.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 93.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 30.0,
-                                "value": 45336.0
-                            }
-                        },
-                        "effects": [],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "2026-12-28 19-13-57.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 127670.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 30.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Transition.1",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Effects": {
-                                    "Display Type": 1,
-                                    "Effect Name": "Cross Fade 0 dB",
-                                    "Enabled": true,
-                                    "Name": "Cross Fade",
-                                    "Parameters": [],
-                                    "Type": 40
-                                },
-                                "Transition Type": "Cross Fade 0DB"
-                            }
-                        },
-                        "name": "Cross Fade 0 dB",
-                        "in_offset": {
-                            "OTIO_SCHEMA": "RationalTime.1",
-                            "rate": 30.0,
-                            "value": 2.0
-                        },
-                        "out_offset": {
-                            "OTIO_SCHEMA": "RationalTime.1",
-                            "rate": 30.0,
-                            "value": 2.0
-                        },
-                        "transition_type": "SMPTE_Dissolve"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {
-                                "Channels": [
-                                    {
-                                        "Source Channel ID": 0,
-                                        "Source Track ID": 0
-                                    },
-                                    {
-                                        "Source Channel ID": 1,
-                                        "Source Track ID": 0
-                                    }
-                                ],
-                                "Link Group ID": 12
                             }
                         },
                         "name": "2026-12-28 19-13-57.mp4",
@@ -2762,6 +2676,92 @@
                                         "Source Track ID": 0
                                     }
                                 ],
+                                "Link Group ID": 12
+                            }
+                        },
+                        "name": "2026-12-28 19-13-57.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 90.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 30.0,
+                                "value": 51834.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "2026-12-28 19-13-57.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 127670.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 30.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "/Users/val/Movies/2026-12-28 19-13-57.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Display Type": 1,
+                                    "Effect Name": "Cross Fade 0 dB",
+                                    "Enabled": true,
+                                    "Name": "Cross Fade",
+                                    "Parameters": [],
+                                    "Type": 40
+                                },
+                                "Transition Type": "Cross Fade 0DB"
+                            }
+                        },
+                        "name": "Cross Fade 0 dB",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 30.0,
+                            "value": 2.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 30.0,
+                            "value": 2.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Channels": [
+                                    {
+                                        "Source Channel ID": 0,
+                                        "Source Track ID": 0
+                                    },
+                                    {
+                                        "Source Channel ID": 1,
+                                        "Source Track ID": 0
+                                    }
+                                ],
                                 "Link Group ID": 13
                             }
                         },
@@ -2771,12 +2771,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 105.0
+                                "value": 132.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 56541.0
+                                "value": 59223.0
                             }
                         },
                         "effects": [],
@@ -2857,12 +2857,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 132.0
+                                "value": 135.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 60216.0
+                                "value": 60249.0
                             }
                         },
                         "effects": [],
@@ -2943,12 +2943,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 144.0
+                                "value": 150.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 115683.0
+                                "value": 115695.0
                             }
                         },
                         "effects": [
@@ -2963,6 +2963,7 @@
                                         "Parameters": [
                                             {
                                                 "Default Parameter Value": 0.0,
+                                                "Key Frames": {},
                                                 "Parameter ID": "faderOut",
                                                 "Parameter Value": 30.0,
                                                 "Variant Type": "Double",
