@@ -157,12 +157,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 831.0
+                                "value": 928.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 28819.0
+                                "value": 28722.0
                             }
                         },
                         "effects": [
@@ -181,14 +181,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "-27819": {
+                                                    "-27722": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "-28819": {
+                                                    "-28722": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -206,11 +206,11 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "-27819": {
+                                                    "-27722": {
                                                         "Value": 1.0,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "-28819": {
+                                                    "-28722": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     }
@@ -1270,12 +1270,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 831.0
+                                "value": 928.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 30.0,
-                                "value": 28819.0
+                                "value": 28722.0
                             }
                         },
                         "effects": [],
